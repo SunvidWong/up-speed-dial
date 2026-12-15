@@ -86,11 +86,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "Chrome, Edge ve Firefox için modern bir yeni sekme sayfası"
+    "message": "macOS tarzı buzlu cam, açık kaynak duvar kâğıtları, sayfa ekran görüntüsü küçük resimleri, şifreli Google Drive yedeği ve senkronizasyon içeren modern yeni sekme sayfası."
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "Yet Another Speed Dial"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "Yardım"
@@ -108,7 +108,7 @@
     "message": "Ayarları İçe Aktar..."
   },
   "importExport": {
-    "message": "Bu işlem YASD yer imlerini, küçük resimlerini ve ayarlarını yedekler veya geri yükler.\n\nYer imlerinizi tarayıcı aracılığıyla ayrıca yedeklemeniz de iyi bir fikirdir.\n\nYASD; Speed Dial 2 ve FVD gibi yaygın hızlı arama araçlarından içe aktarabilir (destek değişiklik gösterebilir)."
+    "message": "Bu işlem Up Speed Dial yer imlerini, küçük resimlerini ve ayarlarını yedekler veya geri yükler.\n\nYer imlerinizi tarayıcı aracılığıyla ayrıca yedeklemeniz de iyi bir fikirdir.\n\nUp Speed Dial; Speed Dial 2 ve FVD gibi yaygın hızlı arama araçlarından içe aktarabilir (destek değişiklik gösterebilir)."
   },
   "importExportTitle": {
     "message": "İçe Aktar ve Dışa Aktar"
@@ -141,7 +141,7 @@
     "message": "Başlamak için"
   },
   "newInstallTitleLine2": {
-    "message": "Yet Another Speed Dial!"
+    "message": "Up Speed Dial!"
   },
   "newInstall2": {
     "message": "Yer imlerini Hızlı Arama klasörüne eklemeniz yeterli; burada görünürler"
@@ -159,7 +159,7 @@
     "message": "İçe Aktar"
   },
   "newInstallImportDescription": {
-    "message": "Yer imlerinizi, küçük resimlerinizi ve ayarlarınızı bir YASD yedekleme dosyasından geri yükleyin. YASD ayrıca Opera, Speed Dial 2 ve FVD gibi diğer popüler hızlı arama araçlarından da içe aktarabilir (destek değişiklik gösterebilir)."
+    "message": "Yer imlerinizi, küçük resimlerinizi ve ayarlarınızı bir Up Speed Dial yedekleme dosyasından geri yükleyin. Up Speed Dial ayrıca Opera, Speed Dial 2 ve FVD gibi diğer popüler hızlı arama araçlarından da içe aktarabilir (destek değişiklik gösterebilir)."
   },
   "newInstallUseExistingFolder": {
     "message": "Mevcut bir yer imi klasörünü kullan"
@@ -280,5 +280,185 @@
   },
   "optionFolderDials": {
     "message": "Kısayollar"
+  },
+  "macosTheme": {
+    "message": "macOS Teması",
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme"
+  },
+  "wallpaperSource": {
+    "message": "Duvar kâğıdı kaynağı"
+  },
+  "wallpaperSourceDefault": {
+    "message": "Varsayılan"
+  },
+  "wallpaperSourceCustom": {
+    "message": "Özel görsel"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "Açık (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "Duvar kâğıdını otomatik değiştir"
+  },
+  "wallpaperRotateInterval": {
+    "message": "Değiştirme aralığı"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "Saatlik"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "Günlük"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "Her yeni sekmede"
+  },
+  "rotateWallpaperNow": {
+    "message": "Şimdi yeni duvar kâğıdı"
+  },
+  "wallpaperFetching": {
+    "message": "Duvar kâğıdı getiriliyor…"
+  },
+  "wallpaperUpdated": {
+    "message": "Duvar kâğıdı güncellendi"
+  },
+  "syncHeading": {
+    "message": "Yedekleme ve Senkronizasyon"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "Bağlan…"
+  },
+  "disconnectDrive": {
+    "message": "Bağlantıyı kes"
+  },
+  "autoBackup": {
+    "message": "Otomatik yedekleme"
+  },
+  "autoBackupInterval": {
+    "message": "Yedekleme aralığı"
+  },
+  "backupInterval6h": {
+    "message": "Her 6 saatte bir"
+  },
+  "backupIntervalDaily": {
+    "message": "Günlük"
+  },
+  "backupIntervalWeekly": {
+    "message": "Haftalık"
+  },
+  "autoSync": {
+    "message": "Cihazlar arası otomatik senkronizasyon"
+  },
+  "backupNow": {
+    "message": "Şimdi yedekle"
+  },
+  "restoreLatest": {
+    "message": "Son yedeği geri yükle"
+  },
+  "syncStatusIdle": {
+    "message": "Bağlı değil"
+  },
+  "syncConnecting": {
+    "message": "Bağlanıyor…"
+  },
+  "syncConnected": {
+    "message": "Google Drive’a bağlı"
+  },
+  "syncConnectFailed": {
+    "message": "Bağlantı başarısız"
+  },
+  "syncDisconnected": {
+    "message": "Bağlantı kesildi"
+  },
+  "syncBackingUp": {
+    "message": "Yedekleniyor…"
+  },
+  "syncBackupUploaded": {
+    "message": "Yedek Drive’a yüklendi"
+  },
+  "syncBackupDownloaded": {
+    "message": "Yedek indirildi (Drive bağlı değil)"
+  },
+  "syncBackupFailed": {
+    "message": "Yedekleme başarısız"
+  },
+  "syncRestoring": {
+    "message": "Geri yükleniyor…"
+  },
+  "syncRestored": {
+    "message": "Geri yüklendi"
+  },
+  "syncRestoreFailed": {
+    "message": "Geri yükleme başarısız"
+  },
+  "syncNoBackups": {
+    "message": "Yedek bulunamadı"
+  },
+  "syncLastBackup": {
+    "message": "Son yedek"
+  },
+  "screenshot": {
+    "message": "Ekran görüntüsü",
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail"
+  },
+  "screenshotFailed": {
+    "message": "Ekran görüntüsü alınamadı"
+  },
+  "createDialScreenshot": {
+    "message": "Simge olarak sayfa ekran görüntüsünü kullan",
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon"
+  },
+  "screenshotFallback": {
+    "message": "Ekran görüntüsü alınamadı, sayfa görselleri kullanılıyor"
+  },
+  "encryptBackups": {
+    "message": "Yedekleri şifrele"
+  },
+  "backupPassword": {
+    "message": "Yedekleme parolası"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "Parola…"
+  },
+  "keepBackups": {
+    "message": "Saklanacak yedek sayısı"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "Yerel anlık görüntüyü geri yükle"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "Unsplash API anahtarı"
+  },
+  "pexelsKey": {
+    "message": "Pexels API anahtarı"
+  },
+  "apiKeyPlaceholder": {
+    "message": "API anahtarı (isteğe bağlı)"
+  },
+  "favoriteWallpaper": {
+    "message": "Geçerli duvar kâğıdını favorilere ekle"
+  },
+  "wallpaperFavorited": {
+    "message": "Duvar kâğıdı favorilere eklendi"
+  },
+  "wallpaperUnfavorited": {
+    "message": "Duvar kâğıdı favorilerden kaldırıldı"
   }
 }

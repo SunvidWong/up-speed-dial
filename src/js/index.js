@@ -1,5 +1,5 @@
-// yet another speed dial
-// copyright 2019 dev@conceptualspace.net
+// Up Speed Dial — a new speed dial / new-tab plugin
+// Based on Yet Another Speed Dial, copyright 2019 dev@conceptualspace.net (MIT)
 // absolutely no warranty is expressed or implied
 
 'use strict';
@@ -49,6 +49,7 @@ const createDialModal = document.getElementById('createDialModal');
 const createDialModalContent = document.getElementById('createDialModalContent');
 const createDialModalURL = document.getElementById('createDialModalURL');
 const createDialModalSave = document.getElementById('createDialModalSave');
+const createDialScreenshotInput = document.getElementById('createDialScreenshot');
 
 const createFolderModal = document.getElementById('createFolderModal');
 const createFolderModalContent = document.getElementById('createFolderModalContent');
@@ -95,6 +96,7 @@ const modalImgInput = document.getElementById("modalImgFile");
 const modalImgBtn = document.getElementById("modalImgBtn");
 const modalBtnContainer = document.getElementById("modalBtnContainer");
 const modalImgUrlBtn = document.getElementById("modalImgUrlBtn");
+const modalScreenshotBtn = document.getElementById("modalScreenshotBtn");
 const imageUrlContainer = document.getElementById("imageUrlContainer");
 const modalImageURLInput = document.getElementById("modalImageURLInput");
 const closeImgUrlBtn = document.getElementById("closeImgUrlBtn");
@@ -111,6 +113,7 @@ const textColor_picker = document.getElementById("textColor-picker");
 const textColor_picker_wrapper = document.getElementById("textColor-picker-wrapper");
 const imgInput = document.getElementById("file");
 const imgPreview = document.getElementById("preview");
+const wallpaperLayer = document.getElementById("wallpaperLayer");
 const previewOverlay = document.getElementById("previewOverlay");
 const switchesContainer = document.getElementById("switchesContainer");
 const wallPaperEnabled = document.getElementById("wallpaper");
@@ -137,6 +140,27 @@ const dialSizeInput = document.getElementById("dialSize");
 const dialRatioInput = document.getElementById("dialRatio");
 const folderStyleInput = document.getElementById("folderStyle");
 
+// macOS theme + wallpaper source + backup/sync controls
+const macosThemeInput = document.getElementById('macosTheme');
+const wallpaperSourceInput = document.getElementById('wallpaperSource');
+const wallpaperRotateInput = document.getElementById('wallpaperRotate');
+const wallpaperRotateIntervalInput = document.getElementById('wallpaperRotateInterval');
+const rotateWallpaperBtn = document.getElementById('rotateWallpaperBtn');
+const unsplashKeyInput = document.getElementById('unsplashKey');
+const pexelsKeyInput = document.getElementById('pexelsKey');
+const favoriteWallpaperBtn = document.getElementById('favoriteWallpaperBtn');
+const connectDriveBtn = document.getElementById('connectDriveBtn');
+const autoBackupInput = document.getElementById('autoBackup');
+const autoBackupIntervalInput = document.getElementById('autoBackupInterval');
+const autoSyncInput = document.getElementById('autoSync');
+const encryptBackupsInput = document.getElementById('encryptBackups');
+const backupPasswordInput = document.getElementById('backupPassword');
+const keepBackupsInput = document.getElementById('keepBackups');
+const backupNowBtn = document.getElementById('backupNowBtn');
+const restoreLatestBtn = document.getElementById('restoreLatestBtn');
+const restoreLocalBtn = document.getElementById('restoreLocalBtn');
+const syncStatusEl = document.getElementById('syncStatus');
+
 const searchInput = document.getElementById('searchInput');
 const searchContainer = document.getElementById('searchContainer');
 const searchBtn = document.getElementById('searchBtn');
@@ -154,6 +178,7 @@ let cache = {};
 let settings = null;
 const DEFAULT_WALLPAPER_SRC = 'img/bg.jpg';
 let wallpaperSrc = DEFAULT_WALLPAPER_SRC;
+let lastAppliedWallpaperSrc = null;
 // storage key holding the id of a bookmarks folder adopted as the speed dial root
 const SPEED_DIAL_FOLDER_KEY = 'speedDialFolderId';
 let speedDialId = null;
@@ -234,7 +259,7 @@ const TITLE_TOGGLE_STAGGER_WINDOW = 0;
 let hourCycle = 'h12';
 const locale = navigator.language;
 const imageRatio = 1.54;
-const helpUrl = 'https://conceptualspace.github.io/yet-another-speed-dial/';
+const helpUrl = 'https://github.com/SunvidWong/up-speed-dial';
 let isToastVisible = false;
 
 let defaults = {
@@ -255,6 +280,8 @@ let defaults = {
     dialRatio: 'wide',
     folderStyle: 'tabs',
     currentFolder: null,
+    macosTheme: false,
+    wallpaperSource: 'default',
 };
 
 // Create an invisible overlay to absorb outside clicks when Coloris is open
@@ -1123,12 +1150,7 @@ async function printNewSetup() {
     noBookmarksDiv.id = 'noBookmarks';
     noBookmarksDiv.innerHTML = `
         <div class="welcome-card">
-            <svg class="welcome-logo" viewBox="0 0 128 128" width="72" height="72" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-                <rect class="welcome-logo-tile" style="--i:0" x="5" y="6" width="40" height="40" rx="3"/>
-                <rect class="welcome-logo-tile" style="--i:1" x="83" y="6" width="40" height="40" rx="3"/>
-                <rect class="welcome-logo-tile" style="--i:2" x="44" y="44" width="40" height="40" rx="3"/>
-                <rect class="welcome-logo-tile" style="--i:3" x="5" y="82" width="40" height="40" rx="3"/>
-            </svg>
+            <img class="welcome-logo" src="icons/icon128.png" width="72" height="72" alt="Up Speed Dial" aria-hidden="true">
             <h1 class="welcome-title"><span>${chrome.i18n.getMessage('newInstallTitleLine1')}</span><span>${chrome.i18n.getMessage('newInstallTitleLine2')}</span></h1>
             <ul class="welcome-features">
                 <li class="welcome-feature">${featureIcons[0]}<span>${chrome.i18n.getMessage('newInstall2')}</span></li>
@@ -1503,6 +1525,7 @@ function showToast(message) {
 function buildCreateDialModal(parentId) {
     createDialModalURL.value = '';
     createDialModalURL.parentId = parentId ? parentId : speedDialId;
+    createDialScreenshotInput.checked = false;
     createDialModalURL.focus();
 }
 
@@ -1842,6 +1865,7 @@ function rectifyUrl(url) {
 
 function createDial() {
     let url = rectifyUrl(createDialModalURL.value.trim());
+    const useScreenshot = createDialScreenshotInput.checked;
 
     chrome.bookmarks.create({
         title: url,
@@ -1850,6 +1874,14 @@ function createDial() {
     }).then(node => {
         hideModals();
         showToast(capturingImagesMessage)
+        if (useScreenshot) {
+            // replace the default Open Graph capture with a live page screenshot
+            chrome.runtime.sendMessage({
+                target: 'background',
+                type: 'captureScreenshotForDial',
+                data: { url, id: node.id, parentId: node.parentId }
+            }).catch(() => {});
+        }
     });
 }
 
@@ -2644,6 +2676,27 @@ function addImage(image) {
     }
 }
 
+// cross-fade the wallpaper layer between images (background-image can't transition)
+function fadeWallpaperLayer(src) {
+    if (!wallpaperLayer) return;
+    if (!src) {
+        wallpaperLayer.style.opacity = '0';
+        lastAppliedWallpaperSrc = null;
+        setTimeout(() => { wallpaperLayer.style.backgroundImage = ''; }, 620);
+        return;
+    }
+    if (src === lastAppliedWallpaperSrc) {
+        wallpaperLayer.style.opacity = '1';
+        return;
+    }
+    wallpaperLayer.style.opacity = '0';
+    setTimeout(() => {
+        wallpaperLayer.style.backgroundImage = `url("${src}")`;
+        wallpaperLayer.style.opacity = '1';
+        lastAppliedWallpaperSrc = src;
+    }, 300);
+}
+
 function applySettings(options = {}) {
     return new Promise(function (resolve, reject) {
         // apply settings to speed dial
@@ -2655,16 +2708,19 @@ function applySettings(options = {}) {
                 document.body.style.background = '';
                 document.body.style.backgroundSize = '';
                 document.body.classList.add('gradientBackground');
+                fadeWallpaperLayer(null);
             } else {
-                // Remove the gradient class and apply custom background
+                // Remove the gradient class and apply custom background via the
+                // cross-fade layer (background-image is not itself transitionable)
                 document.body.classList.remove('gradientBackground');
-                document.body.style.background = `url("${wallpaperSrc}") no-repeat top center`;
-                document.body.style.backgroundSize = 'cover';
+                document.body.style.background = '';
+                fadeWallpaperLayer(wallpaperSrc);
             }
         } else {
             // Remove the gradient class and apply solid background color
             document.body.classList.remove('gradientBackground');
             document.body.style.background = settings.backgroundColor;
+            fadeWallpaperLayer(null);
         }
 
         if (settings.textColor) {
@@ -2850,6 +2906,13 @@ function applySettings(options = {}) {
             document.documentElement.classList.remove('hide-titles');
         }
 
+        // macOS frosted-glass theme: a body class drives all the styling so the
+        // existing layout, FLIP animation and color logic stay untouched.
+        if (settings.macosTheme) {
+            document.body.classList.add('macos-theme');
+        } else {
+            document.body.classList.remove('macos-theme');
+        }
 
         resolve();
 
@@ -2872,6 +2935,9 @@ function applySettings(options = {}) {
         folderStyleInput.value = settings.folderStyle;
         defaultSortInput.value = settings.defaultSort;
         rememberFolderInput.checked = settings.rememberFolder;
+        macosThemeInput.checked = settings.macosTheme;
+        wallpaperSourceInput.value = settings.wallpaperSource || 'default';
+        wallpaperRotateIntervalInput.value = settings.wallpaperRotateInterval || 'daily';
 
         if (wallpaperSrc) {
             //imgPreview.style.display = 'block';
@@ -2925,6 +2991,9 @@ function saveSettings(nextWallpaperSrc) {
     settings.defaultSort = defaultSortInput.value;
     settings.rememberFolder = rememberFolderInput.checked;
     settings.currentFolder = currentFolder ? currentFolder : speedDialId;
+    settings.macosTheme = macosThemeInput.checked;
+    settings.wallpaperSource = wallpaperSourceInput.value;
+    settings.wallpaperRotateInterval = wallpaperRotateIntervalInput.value;
 
     applySettings({
         scaleTiles: !showTitlesChanged,
@@ -2939,6 +3008,8 @@ function saveSettings(nextWallpaperSrc) {
 
     chrome.storage.local.set(storageUpdates)
         .then(() => {
+            // keep settings mirrored into sync storage for multi-device parity
+            chrome.storage.sync.set({ yasdSettings: settings }).catch(() => {});
             /*
             settingsToast.style.opacity = "1";
             setTimeout(function () {
@@ -3216,6 +3287,43 @@ modalImgBtn.addEventListener('click', function () {
     document.getElementById('modalImgFile').click();
 });
 
+modalScreenshotBtn.addEventListener('click', function () {
+    captureDialScreenshot();
+});
+
+// FVD-style "screenshot" thumbnail: open the dial's page in a hidden popup,
+// capture the rendered page, resize it, and add it as the active tile image.
+async function captureDialScreenshot() {
+    // prefer whatever URL is currently in the modal, so the screenshot matches edits
+    const rawUrl = modalURL.value.trim();
+    const url = rawUrl ? rectifyUrl(rawUrl) : targetTileHref;
+    if (!url) return;
+
+    showToast(capturingImagesMessage);
+    modalScreenshotBtn.disabled = true;
+    try {
+        const res = await requestFromBackground('captureScreenshot', {
+            url,
+            id: targetTileId,
+            parentId: targetTileParentId
+        });
+        if (res && res.ok && res.screenshot) {
+            const resized = await resizeThumb(res.screenshot);
+            addImage(resized);
+            hideToast();
+        } else {
+            // screenshot unavailable: background already triggered an Open Graph refresh
+            hideToast();
+            showToast(chrome.i18n.getMessage('screenshotFallback') || 'Screenshot unavailable, using page images');
+        }
+    } catch (err) {
+        hideToast();
+        showToast(chrome.i18n.getMessage('screenshotFailed') || 'Screenshot failed');
+    } finally {
+        modalScreenshotBtn.disabled = false;
+    }
+}
+
 modalImgInput.onchange = function () {
     readImage(this).then(image => {
         resizeThumb(image).then(resizedImage => {
@@ -3294,6 +3402,204 @@ showSettingsBtnInput.oninput = function (e) {
 
 showSearchBtnInput.oninput = function (e) {
     saveSettings()
+}
+
+// --- macOS theme + wallpaper source + backup/sync controls ---
+
+macosThemeInput.oninput = function (e) {
+    saveSettings()
+}
+
+// helper: one-liner for fire-and-forget messages to the service worker
+function sendToBackground(type, data) {
+    chrome.runtime.sendMessage({ target: 'background', type, data }).catch(() => {});
+}
+
+// helper: request a value back from the worker
+function requestFromBackground(type, data) {
+    return new Promise(resolve => {
+        chrome.runtime.sendMessage({ target: 'background', type, data }, resolve);
+    });
+}
+
+wallpaperSourceInput.onchange = function () {
+    const source = wallpaperSourceInput.value;
+    settings.wallpaperSource = source;
+    saveSettings();
+
+    if (source === 'picsum' || source === 'unsplash' || source === 'pexels') {
+        // fetch a fresh open-source wallpaper now; the worker will broadcast it back
+        sendToBackground('setWallpaperSource', { source, keys: currentWallpaperKeys() });
+        setSyncStatus(chrome.i18n.getMessage('wallpaperFetching') || 'Fetching wallpaper…');
+    } else if (source === 'default') {
+        wallpaperSrc = DEFAULT_WALLPAPER_SRC;
+        chrome.storage.local.set({ wallpaperSrc });
+        applySettings();
+        sendToBackground('setWallpaperSource', { source: 'default' });
+    } else {
+        // custom: keep the currently selected image; rotation is effectively off
+        sendToBackground('setWallpaperSource', { source: 'custom' });
+    }
+};
+
+function currentWallpaperKeys() {
+    return { unsplash: unsplashKeyInput.value.trim(), pexels: pexelsKeyInput.value.trim() };
+}
+
+unsplashKeyInput.onchange = function () {
+    sendToBackground('setWallpaperKeys', { keys: currentWallpaperKeys() });
+};
+
+pexelsKeyInput.onchange = function () {
+    sendToBackground('setWallpaperKeys', { keys: currentWallpaperKeys() });
+};
+
+wallpaperRotateInput.oninput = function () {
+    sendToBackground('setWallpaperRotate', {
+        enabled: wallpaperRotateInput.checked,
+        interval: wallpaperRotateIntervalInput.value
+    });
+};
+
+wallpaperRotateIntervalInput.onchange = function () {
+    saveSettings();
+    sendToBackground('setWallpaperRotate', {
+        enabled: wallpaperRotateInput.checked,
+        interval: wallpaperRotateIntervalInput.value
+    });
+};
+
+rotateWallpaperBtn.onclick = function () {
+    sendToBackground('rotateWallpaperNow', {});
+    setSyncStatus(chrome.i18n.getMessage('wallpaperFetching') || 'Fetching wallpaper…');
+};
+
+favoriteWallpaperBtn.onclick = async function () {
+    const res = await requestFromBackground('toggleWallpaperFavorite', {});
+    setSyncStatus(chrome.i18n.getMessage(res && res.isFavorite ? 'wallpaperFavorited' : 'wallpaperUnfavorited') || 'Updated');
+};
+
+let driveConnected = false;
+
+connectDriveBtn.onclick = async function () {
+    if (driveConnected) {
+        await requestFromBackground('disconnectDrive', {});
+        driveConnected = false;
+        connectDriveBtn.textContent = chrome.i18n.getMessage('connectDrive');
+        setSyncStatus(chrome.i18n.getMessage('syncDisconnected') || 'Disconnected');
+        return;
+    }
+    setSyncStatus(chrome.i18n.getMessage('syncConnecting') || 'Connecting…');
+    const res = await requestFromBackground('connectDrive', {});
+    if (res && res.ok) {
+        driveConnected = true;
+        connectDriveBtn.textContent = chrome.i18n.getMessage('disconnectDrive');
+        setSyncStatus(chrome.i18n.getMessage('syncConnected') || 'Connected to Google Drive');
+    } else {
+        setSyncStatus(chrome.i18n.getMessage('syncConnectFailed') || 'Connect failed');
+    }
+    refreshSyncStatus();
+};
+
+autoBackupInput.oninput = function () {
+    sendToBackground('setAutoBackup', {
+        autoBackup: autoBackupInput.checked,
+        autoBackupIntervalMinutes: Number(autoBackupIntervalInput.value) || 1440
+    });
+};
+
+autoBackupIntervalInput.onchange = function () {
+    sendToBackground('setAutoBackup', {
+        autoBackup: autoBackupInput.checked,
+        autoBackupIntervalMinutes: Number(autoBackupIntervalInput.value) || 1440
+    });
+};
+
+autoSyncInput.oninput = function () {
+    sendToBackground('setAutoBackup', { autoSync: autoSyncInput.checked });
+};
+
+encryptBackupsInput.oninput = function () {
+    sendToBackground('setAutoBackup', { encryptBackups: encryptBackupsInput.checked, backupPassword: backupPasswordInput.value });
+};
+
+backupPasswordInput.onchange = function () {
+    sendToBackground('setAutoBackup', { encryptBackups: encryptBackupsInput.checked, backupPassword: backupPasswordInput.value });
+};
+
+keepBackupsInput.onchange = function () {
+    sendToBackground('setAutoBackup', { keepBackups: Number(keepBackupsInput.value) || 5 });
+};
+
+backupNowBtn.onclick = async function () {
+    setSyncStatus(chrome.i18n.getMessage('syncBackingUp') || 'Backing up…');
+    const res = await requestFromBackground('backupNow', {});
+    if (res && res.ok) {
+        setSyncStatus((res.uploaded ? chrome.i18n.getMessage('syncBackupUploaded')
+            : chrome.i18n.getMessage('syncBackupDownloaded')) || 'Backup complete');
+    } else {
+        setSyncStatus(chrome.i18n.getMessage('syncBackupFailed') || 'Backup failed');
+    }
+    refreshSyncStatus();
+};
+
+restoreLatestBtn.onclick = async function () {
+    setSyncStatus(chrome.i18n.getMessage('syncRestoring') || 'Restoring…');
+    const list = await requestFromBackground('listBackups', {});
+    if (list && list.ok && list.files && list.files.length) {
+        const res = await requestFromBackground('restoreBackup', { fileId: list.files[0].id, password: backupPasswordInput.value });
+        setSyncStatus(res && res.ok
+            ? (chrome.i18n.getMessage('syncRestored') || 'Restored')
+            : (chrome.i18n.getMessage('syncRestoreFailed') || 'Restore failed'));
+        processRefresh();
+    } else {
+        setSyncStatus(chrome.i18n.getMessage('syncNoBackups') || 'No backups found');
+    }
+};
+
+restoreLocalBtn.onclick = async function () {
+    setSyncStatus(chrome.i18n.getMessage('syncRestoring') || 'Restoring…');
+    const res = await requestFromBackground('restoreLocalBackup', { index: 0, password: backupPasswordInput.value });
+    setSyncStatus(res && res.ok
+        ? (chrome.i18n.getMessage('syncRestored') || 'Restored')
+        : (chrome.i18n.getMessage('syncRestoreFailed') || 'Restore failed'));
+    processRefresh();
+};
+
+function setSyncStatus(text) {
+    if (syncStatusEl) syncStatusEl.textContent = text;
+}
+
+async function refreshSyncStatus() {
+    const res = await requestFromBackground('getSyncStatus', {});
+    if (!res || !res.ok) return;
+
+    // reflect worker state into the toggles without firing their handlers
+    if (res.cfg) {
+        autoBackupInput.checked = !!res.cfg.autoBackup;
+        autoSyncInput.checked = !!res.cfg.autoSync;
+        autoBackupIntervalInput.value = String(res.cfg.autoBackupIntervalMinutes || 1440);
+        encryptBackupsInput.checked = !!res.cfg.encryptBackups;
+        keepBackupsInput.value = String(res.cfg.keepBackups || 5);
+        driveConnected = !!res.authorized;
+        connectDriveBtn.textContent = chrome.i18n.getMessage(res.authorized ? 'disconnectDrive' : 'connectDrive');
+    }
+    if (res.lastBackup && res.lastBackup.at) {
+        setSyncStatus(`${chrome.i18n.getMessage('syncLastBackup') || 'Last backup'}: ${new Date(res.lastBackup.at).toLocaleString()}`);
+    } else if (res.authorized) {
+        setSyncStatus(chrome.i18n.getMessage('syncConnected') || 'Connected to Google Drive');
+    }
+}
+
+// "rotate on each new tab" fires a fresh wallpaper fetch when the source is Picsum
+function maybeRotateOnNewTab() {
+    chrome.storage.local.get(['wallpaperRotate', 'settings']).then(result => {
+        const rotate = result.wallpaperRotate || {};
+        const stored = result.settings || {};
+        if (rotate.enabled && rotate.interval === 'newtab' && stored.wallpaperSource === 'picsum') {
+            sendToBackground('rotateWallpaperNow', { silent: true });
+        }
+    });
 }
 
 reader.onload = function (e) {
@@ -3496,7 +3802,7 @@ function prepareExport() {
         }
     };
 
-    // Get bookmarks and folders that YASD renders within the speed dial folder
+    // Get bookmarks and folders that Up Speed Dial renders within the speed dial folder
     chrome.bookmarks.getSubTree(speedDialId).then(bookmarkTreeNodes => {
         let speedDialChildren = bookmarkTreeNodes[0].children || [];
 
@@ -3524,7 +3830,7 @@ function prepareExport() {
 
         exportNodes(speedDialChildren);
 
-        // Get YASD settings and thumbnails from storage
+        // Get Up Speed Dial settings and thumbnails from storage
         chrome.storage.local.get(null).then(items => {
             for (const [key, value] of Object.entries(items)) {
                 if (key === 'settings') {
@@ -4808,6 +5114,17 @@ function handleMessages(message) {
         // todo: background not working?
         setBackgroundImages(message.data);
         hideToast();
+    } else if (message.type === 'wallpaperChanged') {
+        // the worker swapped in a new (e.g. Picsum) wallpaper: re-read and re-apply
+        chrome.storage.local.get('wallpaperSrc').then(result => {
+            if (result.wallpaperSrc && result.wallpaperSrc !== wallpaperSrc) {
+                wallpaperSrc = result.wallpaperSrc;
+                applySettings();
+                setSyncStatus(chrome.i18n.getMessage('wallpaperUpdated') || 'Wallpaper updated');
+            }
+        });
+    } else if (message.type === 'syncStatus') {
+        refreshSyncStatus();
     }
 }
 
@@ -4855,7 +5172,7 @@ function init() {
     // init what used to be background work"
     // build a thumbnail cache of url:thumbUrl pairs
     // todo: slow; lets get the current tab first
-    chrome.storage.local.get(['settings', 'wallpaperSrc']).then(async result => {
+    chrome.storage.local.get(['settings', 'wallpaperSrc', 'wallpaperRotate', 'wallpaperKeys']).then(async result => {
         if (result) {
             if (result.settings) {
                 settings = Object.assign({}, defaults, result.settings);
@@ -4869,6 +5186,16 @@ function init() {
                 delete settings.wallpaperSrc;
                 await chrome.storage.local.set({ settings, wallpaperSrc });
             }
+
+            // reflect the wallpaper-rotation policy from the worker
+            const rotate = result.wallpaperRotate || {};
+            wallpaperRotateInput.checked = !!rotate.enabled;
+            if (rotate.interval) wallpaperRotateIntervalInput.value = rotate.interval;
+
+            // reflect any saved provider API keys
+            const keys = result.wallpaperKeys || {};
+            unsplashKeyInput.value = keys.unsplash || '';
+            pexelsKeyInput.value = keys.pexels || '';
             /*
             const entries = Object.entries(result);
             for (let e of entries) {
@@ -4897,6 +5224,10 @@ function init() {
             console.log(error);
         });
     });
+
+    // reflect sync state and handle "rotate on new tab" once the page is live
+    refreshSyncStatus();
+    maybeRotateOnNewTab();
 
 
 

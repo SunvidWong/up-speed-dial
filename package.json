@@ -1,0 +1,14 @@
+{
+  "name": "up-speed-dial",
+  "version": "3.16.6",
+  "private": true,
+  "description": "Up Speed Dial — a modern macOS-styled new tab page / speed dial with screenshots, wallpapers, encrypted Google Drive backup and sync (Manifest V3).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint src tools test"
+  },
+  "devDependencies": {
+    "eslint": "^9.16.0"
+  }
+}

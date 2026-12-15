@@ -86,11 +86,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "Chrome、Edge、Firefox向けの最新スピードダイヤル"
+    "message": "macOS風のすりガラス、オープンソース壁紙、ページスクリーンショット、暗号化されたGoogleドライブのバックアップと同期を備えた新しいタブページ。"
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "Yet Another Speed Dial"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "ヘルプ"
@@ -108,7 +108,7 @@
     "message": "設定をインポート..."
   },
   "importExport": {
-    "message": "YASDの設定とサムネイルをバックアップまたは復元します。\n\nブラウザのブックマークは、ブックマークマネージャーまたは同期機能を使用して別途バックアップしてください。インポートすると現在の設定が上書きされます！\n\nYASDは、Speed Dial 2やFVDのバックアップファイルからのインポートも試みることができます（現在は実験的機能）"
+    "message": "Up Speed Dialの設定とサムネイルをバックアップまたは復元します。\n\nブラウザのブックマークは、ブックマークマネージャーまたは同期機能を使用して別途バックアップしてください。インポートすると現在の設定が上書きされます！\n\nUp Speed Dialは、Speed Dial 2やFVDのバックアップファイルからのインポートも試みることができます（現在は実験的機能）"
   },
   "importExportTitle": {
     "message": "インポートとエクスポート"
@@ -138,7 +138,7 @@
     "message": "新しいフォルダ..."
   },
   "newInstallTitleLine1": {
-    "message": "Yet Another Speed Dialを"
+    "message": "Up Speed Dialを"
   },
   "newInstallTitleLine2": {
     "message": "始めましょう！"
@@ -159,7 +159,7 @@
     "message": "インポート"
   },
   "newInstallImportDescription": {
-    "message": "YASDのバックアップファイルからブックマーク、サムネイル、設定を復元します。YASDは、Opera、Speed Dial 2、FVDなど、他の一般的なスピードダイヤルからもインポートできます（対応状況は異なる場合があります）。"
+    "message": "Up Speed Dialのバックアップファイルからブックマーク、サムネイル、設定を復元します。Up Speed Dialは、Opera、Speed Dial 2、FVDなど、他の一般的なスピードダイヤルからもインポートできます（対応状況は異なる場合があります）。"
   },
   "newInstallUseExistingFolder": {
     "message": "既存のブックマークフォルダを使用"
@@ -280,5 +280,185 @@
   },
   "optionFolderDials": {
     "message": "ダイヤル"
+  },
+  "macosTheme": {
+    "message": "macOS テーマ",
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme"
+  },
+  "wallpaperSource": {
+    "message": "壁紙ソース"
+  },
+  "wallpaperSourceDefault": {
+    "message": "デフォルト"
+  },
+  "wallpaperSourceCustom": {
+    "message": "カスタム画像"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "オープン (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "壁紙を自動変更"
+  },
+  "wallpaperRotateInterval": {
+    "message": "変更間隔"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "毎時間"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "毎日"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "新しいタブごと"
+  },
+  "rotateWallpaperNow": {
+    "message": "壁紙を今すぐ変更"
+  },
+  "wallpaperFetching": {
+    "message": "壁紙を取得中…"
+  },
+  "wallpaperUpdated": {
+    "message": "壁紙を更新しました"
+  },
+  "syncHeading": {
+    "message": "バックアップと同期"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "接続…"
+  },
+  "disconnectDrive": {
+    "message": "切断"
+  },
+  "autoBackup": {
+    "message": "自動バックアップ"
+  },
+  "autoBackupInterval": {
+    "message": "バックアップ間隔"
+  },
+  "backupInterval6h": {
+    "message": "6 時間ごと"
+  },
+  "backupIntervalDaily": {
+    "message": "毎日"
+  },
+  "backupIntervalWeekly": {
+    "message": "毎週"
+  },
+  "autoSync": {
+    "message": "デバイス間の自動同期"
+  },
+  "backupNow": {
+    "message": "今すぐバックアップ"
+  },
+  "restoreLatest": {
+    "message": "最新のバックアップを復元"
+  },
+  "syncStatusIdle": {
+    "message": "未接続"
+  },
+  "syncConnecting": {
+    "message": "接続中…"
+  },
+  "syncConnected": {
+    "message": "Google Drive に接続済み"
+  },
+  "syncConnectFailed": {
+    "message": "接続に失敗しました"
+  },
+  "syncDisconnected": {
+    "message": "切断済み"
+  },
+  "syncBackingUp": {
+    "message": "バックアップ中…"
+  },
+  "syncBackupUploaded": {
+    "message": "Drive にアップロードしました"
+  },
+  "syncBackupDownloaded": {
+    "message": "バックアップをダウンロードしました（Drive 未接続）"
+  },
+  "syncBackupFailed": {
+    "message": "バックアップに失敗しました"
+  },
+  "syncRestoring": {
+    "message": "復元中…"
+  },
+  "syncRestored": {
+    "message": "復元しました"
+  },
+  "syncRestoreFailed": {
+    "message": "復元に失敗しました"
+  },
+  "syncNoBackups": {
+    "message": "バックアップが見つかりません"
+  },
+  "syncLastBackup": {
+    "message": "最終バックアップ"
+  },
+  "screenshot": {
+    "message": "スクリーンショット",
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail"
+  },
+  "screenshotFailed": {
+    "message": "スクリーンショットに失敗しました"
+  },
+  "createDialScreenshot": {
+    "message": "ページのスクリーンショットをアイコンにする",
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon"
+  },
+  "screenshotFallback": {
+    "message": "スクリーンショットを取得できません。ページ画像を使用します"
+  },
+  "encryptBackups": {
+    "message": "バックアップを暗号化"
+  },
+  "backupPassword": {
+    "message": "バックアップパスワード"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "パスフレーズ…"
+  },
+  "keepBackups": {
+    "message": "保持するバックアップ数"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "ローカルスナップショットを復元"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "Unsplash API キー"
+  },
+  "pexelsKey": {
+    "message": "Pexels API キー"
+  },
+  "apiKeyPlaceholder": {
+    "message": "API キー（任意）"
+  },
+  "favoriteWallpaper": {
+    "message": "現在の壁紙をお気に入りに追加"
+  },
+  "wallpaperFavorited": {
+    "message": "壁紙をお気に入りに追加しました"
+  },
+  "wallpaperUnfavorited": {
+    "message": "壁紙をお気に入りから削除しました"
   }
 }

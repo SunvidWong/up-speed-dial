@@ -20,21 +20,6 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
   });
 
-  // Point the review link at the correct store for the current browser
-  const reviewLink = document.getElementById('reviewLink');
-  if (reviewLink) {
-    const ua = navigator.userAgent;
-    if (/Edg\//.test(ua)) {
-      reviewLink.href = 'https://microsoftedge.microsoft.com/addons/detail/yet-another-speed-dial/kachajgmekhiajhbbfpfhbmonmpnpiee';
-    } else if (typeof navigator.userAgentData !== 'undefined' && navigator.userAgentData.brands && navigator.userAgentData.brands.some(b => b.brand === 'Microsoft Edge')) {
-      reviewLink.href = 'https://microsoftedge.microsoft.com/addons/detail/yet-another-speed-dial/kachajgmekhiajhbbfpfhbmonmpnpiee';
-    } else if (/Firefox\//.test(ua)) {
-      reviewLink.href = 'https://addons.mozilla.org/firefox/addon/yet-another-speed-dial/';
-    } else {
-      reviewLink.href = 'https://chrome.google.com/webstore/detail/yet-another-speed-dial/imohnlganmafcmidafklgkgfgaagiohn';
-    }
-  }
-
   // Add event listener for copy button
   const copyButton = document.getElementById('copyButton');
   if (copyButton) {
@@ -47,9 +32,9 @@ document.addEventListener('DOMContentLoaded', async function() {
     shareLink.addEventListener('click', async (event) => {
       event.preventDefault();
       const shareData = {
-        title: 'Yet Another Speed Dial',
-        text: 'Yet Another Speed Dial - an open source customizable new tab page for Chrome and Firefox.',
-        url: 'https://www.yetanotherspeeddial.com'
+        title: 'Up Speed Dial',
+        text: 'Up Speed Dial - an open source customizable new tab page for Chrome and Firefox.',
+        url: 'https://github.com/SunvidWong/up-speed-dial'
       };
       if (navigator.share && navigator.canShare(shareData)) {
         try {
@@ -67,7 +52,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
 // Copy to clipboard function for share buttons
 function copyToClipboard() {
-  const url = 'www.yetanotherspeeddial.com';
+  const url = 'https://github.com/SunvidWong/up-speed-dial';
   const button = document.getElementById('copyButton');
   
   navigator.clipboard.writeText(url).then(function() {

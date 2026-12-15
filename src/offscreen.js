@@ -22,6 +22,7 @@ async function handleMessages(message) {
     let screenshot = message.data.screenshot;
     let quickRefresh = message.data.quickRefresh;
     let forcePageReload = message.data.forcePageReload;
+    let screenshotPrimary = message.data.screenshotPrimary;
     let id = message.data.id;
     let parentId = message.data.parentId;
     let resizedImages = [];
@@ -55,11 +56,16 @@ async function handleMessages(message) {
         });
     }
 
-    if (resizedImages && resizedImages.length) {
-        // If we have a screenshot, reserve the last spot for it and only take 4 webpage images
+    const ogImages = (resizedImages || []).filter(item => item);
+
+    if (processedScreenshot && screenshotPrimary) {
+        // FVD-style: the live screenshot becomes the primary thumbnail; page images are candidates
+        thumbs = [processedScreenshot, ...ogImages.slice(0, 5)];
+    } else if (ogImages.length) {
+        // If we have a screenshot, reserve the last spot for it and only take 5 webpage images
         const maxWebpageImages = processedScreenshot ? 5 : 6;
-        thumbs = resizedImages.filter(item => item).slice(0, maxWebpageImages);
-        
+        thumbs = ogImages.slice(0, maxWebpageImages);
+
         // Always add the screenshot as the last image if available
         if (processedScreenshot) {
             thumbs.push(processedScreenshot);

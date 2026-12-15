@@ -90,11 +90,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "a better new tab page for chrome, edge, and firefox"
+    "message": "A modern new tab page: macOS-style frosted glass, open-source wallpapers, page screenshot thumbnails, encrypted Google Drive backup and sync."
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "yet another speed dial"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "Help"
@@ -112,7 +112,7 @@
     "message": "Import Settings..."
   },
   "importExport": {
-    "message": "This will backup or restore YASD bookmarks, thumbnails, and settings.\n\nIt's also a good idea to backup your bookmarks separately via the browser.\n\nNote that YASD can import from other popular speed dials, like Speed Dial 2 and FVD (support may vary)."
+    "message": "This will backup or restore Up Speed Dial bookmarks, thumbnails, and settings.\n\nIt's also a good idea to backup your bookmarks separately via the browser.\n\nNote that Up Speed Dial can import from other popular speed dials, like Speed Dial 2 and FVD (support may vary)."
   },
   "importExportTitle": {
     "message": "Import / Export"
@@ -145,7 +145,7 @@
     "message": "Get started with"
   },
   "newInstallTitleLine2": {
-    "message": "Yet Another Speed Dial!"
+    "message": "Up Speed Dial!"
   },
   "newInstall2": {
     "message": "Just add bookmarks to the Speed Dial folder and they will appear here"
@@ -163,7 +163,7 @@
     "message": "Import"
   },
   "newInstallImportDescription": {
-    "message": "Restore your bookmarks, thumbnails, and settings from a YASD backup file. YASD can also import from other popular speed dials, like Opera, Speed Dial 2 and FVD (support may vary)."
+    "message": "Restore your bookmarks, thumbnails, and settings from a Up Speed Dial backup file. Up Speed Dial can also import from other popular speed dials, like Opera, Speed Dial 2 and FVD (support may vary)."
   },
   "newInstallUseExistingFolder": {
     "message": "Use an existing bookmarks folder"
@@ -287,5 +287,185 @@
   "optionFolderDials": {
     "description": "Folder style option that displays folders as speed-dial tiles",
     "message": "Dials"
+  },
+  "macosTheme": {
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme",
+    "message": "macOS Theme"
+  },
+  "wallpaperSource": {
+    "message": "Wallpaper Source"
+  },
+  "wallpaperSourceDefault": {
+    "message": "Default"
+  },
+  "wallpaperSourceCustom": {
+    "message": "Custom Image"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "Open (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "Auto-rotate Wallpaper"
+  },
+  "wallpaperRotateInterval": {
+    "message": "Rotate Interval"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "Hourly"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "Daily"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "Each new tab"
+  },
+  "rotateWallpaperNow": {
+    "message": "New Wallpaper Now"
+  },
+  "wallpaperFetching": {
+    "message": "Fetching wallpaper…"
+  },
+  "wallpaperUpdated": {
+    "message": "Wallpaper updated"
+  },
+  "syncHeading": {
+    "message": "Backup & Sync"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "Connect…"
+  },
+  "disconnectDrive": {
+    "message": "Disconnect"
+  },
+  "autoBackup": {
+    "message": "Auto Backup"
+  },
+  "autoBackupInterval": {
+    "message": "Backup Interval"
+  },
+  "backupInterval6h": {
+    "message": "Every 6 hours"
+  },
+  "backupIntervalDaily": {
+    "message": "Daily"
+  },
+  "backupIntervalWeekly": {
+    "message": "Weekly"
+  },
+  "autoSync": {
+    "message": "Auto Sync Across Devices"
+  },
+  "backupNow": {
+    "message": "Backup Now"
+  },
+  "restoreLatest": {
+    "message": "Restore Latest Backup"
+  },
+  "syncStatusIdle": {
+    "message": "Not connected"
+  },
+  "syncConnecting": {
+    "message": "Connecting…"
+  },
+  "syncConnected": {
+    "message": "Connected to Google Drive"
+  },
+  "syncConnectFailed": {
+    "message": "Connect failed"
+  },
+  "syncDisconnected": {
+    "message": "Disconnected"
+  },
+  "syncBackingUp": {
+    "message": "Backing up…"
+  },
+  "syncBackupUploaded": {
+    "message": "Backup uploaded to Drive"
+  },
+  "syncBackupDownloaded": {
+    "message": "Backup downloaded (Drive not connected)"
+  },
+  "syncBackupFailed": {
+    "message": "Backup failed"
+  },
+  "syncRestoring": {
+    "message": "Restoring…"
+  },
+  "syncRestored": {
+    "message": "Restored"
+  },
+  "syncRestoreFailed": {
+    "message": "Restore failed"
+  },
+  "syncNoBackups": {
+    "message": "No backups found"
+  },
+  "syncLastBackup": {
+    "message": "Last backup"
+  },
+  "screenshot": {
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail",
+    "message": "Screenshot"
+  },
+  "screenshotFailed": {
+    "message": "Screenshot failed"
+  },
+  "createDialScreenshot": {
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon",
+    "message": "Use page screenshot as icon"
+  },
+  "screenshotFallback": {
+    "message": "Screenshot unavailable, using page images"
+  },
+  "encryptBackups": {
+    "message": "Encrypt Backups"
+  },
+  "backupPassword": {
+    "message": "Backup Password"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "Passphrase…"
+  },
+  "keepBackups": {
+    "message": "Keep Backups"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "Restore Local Snapshot"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "Unsplash API Key"
+  },
+  "pexelsKey": {
+    "message": "Pexels API Key"
+  },
+  "apiKeyPlaceholder": {
+    "message": "API key (optional)"
+  },
+  "favoriteWallpaper": {
+    "message": "Favorite Current Wallpaper"
+  },
+  "wallpaperFavorited": {
+    "message": "Wallpaper favorited"
+  },
+  "wallpaperUnfavorited": {
+    "message": "Wallpaper removed from favorites"
   }
 }

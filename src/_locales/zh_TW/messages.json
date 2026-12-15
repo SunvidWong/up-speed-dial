@@ -86,11 +86,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "適用於 Chrome、Edge 和 Firefox 的現代新分頁"
+    "message": "現代新分頁 / 快速撥號：macOS 風格毛玻璃、開源桌布自動更換、頁面截圖縮圖、加密 Google 雲端備份與多裝置同步。"
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "Yet Another Speed Dial"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "說明"
@@ -108,7 +108,7 @@
     "message": "匯入設定..."
   },
   "importExport": {
-    "message": "這會備份或還原 YASD 的書籤、縮圖和設定。\n\n建議您也透過瀏覽器另外備份書籤。\n\n請注意，YASD 可從 Speed Dial 2 和 FVD 等常見快速撥號工具匯入（支援情況可能有所不同）。"
+    "message": "這會備份或還原 Up Speed Dial 的書籤、縮圖和設定。\n\n建議您也透過瀏覽器另外備份書籤。\n\n請注意，Up Speed Dial 可從 Speed Dial 2 和 FVD 等常見快速撥號工具匯入（支援情況可能有所不同）。"
   },
   "importExportTitle": {
     "message": "匯入與匯出"
@@ -141,7 +141,7 @@
     "message": "開始使用"
   },
   "newInstallTitleLine2": {
-    "message": "Yet Another Speed Dial！"
+    "message": "Up Speed Dial！"
   },
   "newInstall2": {
     "message": "只要將書籤新增至快速撥號資料夾，它們就會顯示在這裡"
@@ -159,7 +159,7 @@
     "message": "匯入"
   },
   "newInstallImportDescription": {
-    "message": "從 YASD 備份檔案還原您的書籤、縮圖和設定。YASD 也可以從其他常見的快速撥號工具（例如 Opera、Speed Dial 2 和 FVD）匯入資料（支援情況可能有所不同）。"
+    "message": "從 Up Speed Dial 備份檔案還原您的書籤、縮圖和設定。Up Speed Dial 也可以從其他常見的快速撥號工具（例如 Opera、Speed Dial 2 和 FVD）匯入資料（支援情況可能有所不同）。"
   },
   "newInstallUseExistingFolder": {
     "message": "使用現有的書籤資料夾"
@@ -280,5 +280,185 @@
   },
   "optionFolderDials": {
     "message": "快速撥號"
+  },
+  "macosTheme": {
+    "message": "macOS 主題",
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme"
+  },
+  "wallpaperSource": {
+    "message": "桌布來源"
+  },
+  "wallpaperSourceDefault": {
+    "message": "預設"
+  },
+  "wallpaperSourceCustom": {
+    "message": "自訂圖片"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "開放 (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "自動更換桌布"
+  },
+  "wallpaperRotateInterval": {
+    "message": "更換間隔"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "每小時"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "每天"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "每次開啟新分頁"
+  },
+  "rotateWallpaperNow": {
+    "message": "立即更換桌布"
+  },
+  "wallpaperFetching": {
+    "message": "取得桌布中…"
+  },
+  "wallpaperUpdated": {
+    "message": "桌布已更新"
+  },
+  "syncHeading": {
+    "message": "備份與同步"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "連線…"
+  },
+  "disconnectDrive": {
+    "message": "中斷連線"
+  },
+  "autoBackup": {
+    "message": "自動備份"
+  },
+  "autoBackupInterval": {
+    "message": "備份間隔"
+  },
+  "backupInterval6h": {
+    "message": "每 6 小時"
+  },
+  "backupIntervalDaily": {
+    "message": "每天"
+  },
+  "backupIntervalWeekly": {
+    "message": "每週"
+  },
+  "autoSync": {
+    "message": "跨裝置自動同步"
+  },
+  "backupNow": {
+    "message": "立即備份"
+  },
+  "restoreLatest": {
+    "message": "還原最新備份"
+  },
+  "syncStatusIdle": {
+    "message": "未連線"
+  },
+  "syncConnecting": {
+    "message": "連線中…"
+  },
+  "syncConnected": {
+    "message": "已連線至 Google Drive"
+  },
+  "syncConnectFailed": {
+    "message": "連線失敗"
+  },
+  "syncDisconnected": {
+    "message": "已中斷連線"
+  },
+  "syncBackingUp": {
+    "message": "備份中…"
+  },
+  "syncBackupUploaded": {
+    "message": "已上傳至雲端硬碟"
+  },
+  "syncBackupDownloaded": {
+    "message": "已下載備份（未連線雲端硬碟）"
+  },
+  "syncBackupFailed": {
+    "message": "備份失敗"
+  },
+  "syncRestoring": {
+    "message": "還原中…"
+  },
+  "syncRestored": {
+    "message": "已還原"
+  },
+  "syncRestoreFailed": {
+    "message": "還原失敗"
+  },
+  "syncNoBackups": {
+    "message": "找不到備份"
+  },
+  "syncLastBackup": {
+    "message": "上次備份"
+  },
+  "screenshot": {
+    "message": "畫面截圖",
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail"
+  },
+  "screenshotFailed": {
+    "message": "截圖失敗"
+  },
+  "createDialScreenshot": {
+    "message": "使用頁面截圖作為圖示",
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon"
+  },
+  "screenshotFallback": {
+    "message": "截圖不可用，改用頁面圖片"
+  },
+  "encryptBackups": {
+    "message": "加密備份"
+  },
+  "backupPassword": {
+    "message": "備份密碼"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "密碼短語…"
+  },
+  "keepBackups": {
+    "message": "保留備份數量"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "還原本機快照"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "Unsplash API 金鑰"
+  },
+  "pexelsKey": {
+    "message": "Pexels API 金鑰"
+  },
+  "apiKeyPlaceholder": {
+    "message": "API 金鑰（選填）"
+  },
+  "favoriteWallpaper": {
+    "message": "收藏目前桌布"
+  },
+  "wallpaperFavorited": {
+    "message": "已收藏桌布"
+  },
+  "wallpaperUnfavorited": {
+    "message": "已取消收藏桌布"
   }
 }

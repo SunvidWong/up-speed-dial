@@ -86,11 +86,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "современный быстрый набор для Firefox и Chrome"
+    "message": "Современная новая вкладка: матовое стекло в стиле macOS, открытые обои, миниатюры-скриншоты, зашифрованная резервная копия и синхронизация с Google Drive."
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "еще один быстрый набор"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "Помощь"
@@ -108,7 +108,7 @@
     "message": "Импорт настроек..."
   },
   "importExport": {
-    "message": "Это создаст резервную копию или восстановит настройки и миниатюры YASD.\n\nОбратите внимание, что все номера быстрого набора управляются браузером как закладки. Убедитесь, что они сохранены отдельно через диспетчер закладок или синхронизацию.\n\nВНИМАНИЕ: Импорт заменит ваши текущие настройки."
+    "message": "Это создаст резервную копию или восстановит настройки и миниатюры Up Speed Dial.\n\nОбратите внимание, что все номера быстрого набора управляются браузером как закладки. Убедитесь, что они сохранены отдельно через диспетчер закладок или синхронизацию.\n\nВНИМАНИЕ: Импорт заменит ваши текущие настройки."
   },
   "importExportTitle": {
     "message": "Импорт и экспорт"
@@ -141,7 +141,7 @@
     "message": "Начните с"
   },
   "newInstallTitleLine2": {
-    "message": "Yet Another Speed Dial!"
+    "message": "Up Speed Dial!"
   },
   "newInstall2": {
     "message": "Просто добавьте закладки в папку «Быстрый набор», и они появятся здесь"
@@ -159,7 +159,7 @@
     "message": "Импорт"
   },
   "newInstallImportDescription": {
-    "message": "Восстановите закладки, миниатюры и настройки из файла резервной копии YASD. YASD также может импортировать данные из других популярных инструментов быстрого набора, таких как Opera, Speed Dial 2 и FVD (поддержка может различаться)."
+    "message": "Восстановите закладки, миниатюры и настройки из файла резервной копии Up Speed Dial. Up Speed Dial также может импортировать данные из других популярных инструментов быстрого набора, таких как Opera, Speed Dial 2 и FVD (поддержка может различаться)."
   },
   "newInstallUseExistingFolder": {
     "message": "Использовать существующую папку закладок"
@@ -280,5 +280,185 @@
   },
   "optionFolderDials": {
     "message": "Плитки"
+  },
+  "macosTheme": {
+    "message": "Тема macOS",
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme"
+  },
+  "wallpaperSource": {
+    "message": "Источник обоев"
+  },
+  "wallpaperSourceDefault": {
+    "message": "По умолчанию"
+  },
+  "wallpaperSourceCustom": {
+    "message": "Своё изображение"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "Открытый (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "Автоматически менять обои"
+  },
+  "wallpaperRotateInterval": {
+    "message": "Интервал смены"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "Каждый час"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "Ежедневно"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "При каждой новой вкладке"
+  },
+  "rotateWallpaperNow": {
+    "message": "Новые обои сейчас"
+  },
+  "wallpaperFetching": {
+    "message": "Загрузка обоев…"
+  },
+  "wallpaperUpdated": {
+    "message": "Обои обновлены"
+  },
+  "syncHeading": {
+    "message": "Резервное копирование и синхронизация"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "Подключить…"
+  },
+  "disconnectDrive": {
+    "message": "Отключить"
+  },
+  "autoBackup": {
+    "message": "Автоматическое резервное копирование"
+  },
+  "autoBackupInterval": {
+    "message": "Интервал резервного копирования"
+  },
+  "backupInterval6h": {
+    "message": "Каждые 6 часов"
+  },
+  "backupIntervalDaily": {
+    "message": "Ежедневно"
+  },
+  "backupIntervalWeekly": {
+    "message": "Еженедельно"
+  },
+  "autoSync": {
+    "message": "Автосинхронизация между устройствами"
+  },
+  "backupNow": {
+    "message": "Создать резервную копию"
+  },
+  "restoreLatest": {
+    "message": "Восстановить последнюю копию"
+  },
+  "syncStatusIdle": {
+    "message": "Не подключено"
+  },
+  "syncConnecting": {
+    "message": "Подключение…"
+  },
+  "syncConnected": {
+    "message": "Подключено к Google Drive"
+  },
+  "syncConnectFailed": {
+    "message": "Не удалось подключиться"
+  },
+  "syncDisconnected": {
+    "message": "Отключено"
+  },
+  "syncBackingUp": {
+    "message": "Создание резервной копии…"
+  },
+  "syncBackupUploaded": {
+    "message": "Копия загружена на Drive"
+  },
+  "syncBackupDownloaded": {
+    "message": "Копия загружена (Drive не подключен)"
+  },
+  "syncBackupFailed": {
+    "message": "Не удалось создать копию"
+  },
+  "syncRestoring": {
+    "message": "Восстановление…"
+  },
+  "syncRestored": {
+    "message": "Восстановлено"
+  },
+  "syncRestoreFailed": {
+    "message": "Не удалось восстановить"
+  },
+  "syncNoBackups": {
+    "message": "Резервные копии не найдены"
+  },
+  "syncLastBackup": {
+    "message": "Последняя копия"
+  },
+  "screenshot": {
+    "message": "Снимок экрана",
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail"
+  },
+  "screenshotFailed": {
+    "message": "Не удалось сделать снимок"
+  },
+  "createDialScreenshot": {
+    "message": "Использовать снимок страницы как значок",
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon"
+  },
+  "screenshotFallback": {
+    "message": "Снимок недоступен, используются изображения страницы"
+  },
+  "encryptBackups": {
+    "message": "Шифровать резервные копии"
+  },
+  "backupPassword": {
+    "message": "Пароль резервной копии"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "Парольная фраза…"
+  },
+  "keepBackups": {
+    "message": "Хранить копий"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "Восстановить локальный снимок"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "API-ключ Unsplash"
+  },
+  "pexelsKey": {
+    "message": "API-ключ Pexels"
+  },
+  "apiKeyPlaceholder": {
+    "message": "API-ключ (необязательно)"
+  },
+  "favoriteWallpaper": {
+    "message": "Добавить текущие обои в избранное"
+  },
+  "wallpaperFavorited": {
+    "message": "Обои добавлены в избранное"
+  },
+  "wallpaperUnfavorited": {
+    "message": "Обои удалены из избранного"
   }
 }

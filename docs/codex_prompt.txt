@@ -1,0 +1,31 @@
+You have computer-use available. Chrome is open and logged into the user's Google account.
+
+The user has EXPLICITLY CONSENTED to accepting the "Google API Services User Data Policy" on their behalf. Do not stop to ask — the acceptance is authorized.
+
+CURRENT STATE (already done, do NOT redo):
+- Unpacked extension loaded. Extension ID = neahgacmfpgbfglljfifhojhhkkboalg
+- Google Cloud project "up-speed-dial" exists and is selected.
+- Google Drive API enabled.
+- Chrome is currently on the OAuth consent screen "Finish" page, with the required policy checkbox UNCHECKED.
+
+DO EXACTLY THIS, never stopping to ask:
+
+1. On the OAuth consent screen "Finish" page (https://console.cloud.google.com/auth/audience or wherever it currently is):
+   - CHECK the checkbox "I agree to the API Services User Data Policy" (Chinese: 我同意《Google API 服务用户数据政策》/ 我同意 API 服务用户数据政策). This acceptance is authorized by the user.
+   - Click the final submit button (Continue / Create / 完成).
+   - After finishing, if there is an "Audience" / "Test users" tab, add the currently logged-in Google email as a test user.
+
+2. Create the OAuth client ID:
+   - https://console.cloud.google.com/apis/credentials → "+ CREATE CREDENTIALS" → "OAuth client ID"
+   - Application type = "Chrome extension"
+   - Name = "up-speed-dial"
+   - Item ID / Extension ID = neahgacmfpgbfglljfifhojhhkkboalg
+   - Click "Create", copy the "Client ID" (ends with .apps.googleusercontent.com).
+
+3. Edit /Users/mini/Desktop/harness/浏览器快速拨号/repo/src/manifest.json: replace oauth2.client_id value "REPLACE_WITH_YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com" with the real Client ID.
+
+4. Verify: cd /Users/mini/Desktop/harness/浏览器快速拨号/repo && node tools/check_manifest_oauth.mjs → must exit 0.
+
+5. Report clearly: the Client ID, the changed manifest line, and the full output of node tools/check_manifest_oauth.mjs.
+
+CONSTRAINTS: never stop to ask. Use computer-use for all GUI actions. The policy-checkbox acceptance is already authorized by the user — check it and submit without pausing.

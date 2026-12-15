@@ -86,11 +86,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "Eine moderne Kurzwahl für Firefox und Chrome"
+    "message": "Ein moderner Neuer-Tab: macOS-Glasdesign, Open-Source-Hintergründe, Seiten-Screenshots, verschlüsselte Google-Drive-Sicherung und Synchronisierung."
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "Yet Another Speed Dial"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "Hilfe"
@@ -108,7 +108,7 @@
     "message": "Importeinstellungen..."
   },
   "importExport": {
-    "message": "Dadurch werden YASD-Einstellungen und Miniaturansichten gesichert oder wiederhergestellt.\n\nBeachten Sie, dass alle Kurzwahlen vom Browser als Lesezeichen verwaltet werden. Stellen Sie sicher, dass sie separat über den Lesezeichen-Manager gesichert oder synchronisiert werden.\n\nWARNUNG: Durch das Importieren werden Ihre aktuellen Einstellungen ersetzt."
+    "message": "Dadurch werden Up Speed Dial-Einstellungen und Miniaturansichten gesichert oder wiederhergestellt.\n\nBeachten Sie, dass alle Kurzwahlen vom Browser als Lesezeichen verwaltet werden. Stellen Sie sicher, dass sie separat über den Lesezeichen-Manager gesichert oder synchronisiert werden.\n\nWARNUNG: Durch das Importieren werden Ihre aktuellen Einstellungen ersetzt."
   },
   "importExportTitle": {
     "message": "Import und Export"
@@ -141,7 +141,7 @@
     "message": "Erste Schritte mit"
   },
   "newInstallTitleLine2": {
-    "message": "Yet Another Speed Dial"
+    "message": "Up Speed Dial"
   },
   "newInstall2": {
     "message": "Fügen Sie einfach Lesezeichen zum Speed Dial Ordner hinzu und sie erscheinen hier"
@@ -159,7 +159,7 @@
     "message": "Importieren"
   },
   "newInstallImportDescription": {
-    "message": "Stellen Sie Ihre Lesezeichen, Miniaturansichten und Einstellungen aus einer YASD-Sicherungsdatei wieder her. YASD kann auch aus anderen beliebten Kurzwahlen wie Opera, Speed Dial 2 und FVD importieren (Unterstützung kann variieren)."
+    "message": "Stellen Sie Ihre Lesezeichen, Miniaturansichten und Einstellungen aus einer Up Speed Dial-Sicherungsdatei wieder her. Up Speed Dial kann auch aus anderen beliebten Kurzwahlen wie Opera, Speed Dial 2 und FVD importieren (Unterstützung kann variieren)."
   },
   "newInstallUseExistingFolder": {
     "message": "Vorhandenen Lesezeichenordner verwenden"
@@ -203,7 +203,7 @@
   "scaleImages": {
     "message": "Bilder skalieren"
   },
-   "searchButton": {
+  "searchButton": {
     "message": "Suchschaltfläche"
   },
   "searchPlaceholder": {
@@ -280,5 +280,185 @@
   },
   "optionFolderDials": {
     "message": "Kacheln"
+  },
+  "macosTheme": {
+    "message": "macOS-Design",
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme"
+  },
+  "wallpaperSource": {
+    "message": "Hintergrundbildquelle"
+  },
+  "wallpaperSourceDefault": {
+    "message": "Standard"
+  },
+  "wallpaperSourceCustom": {
+    "message": "Eigenes Bild"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "Offen (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "Hintergrundbild automatisch wechseln"
+  },
+  "wallpaperRotateInterval": {
+    "message": "Wechselintervall"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "Stündlich"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "Täglich"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "Bei jedem neuen Tab"
+  },
+  "rotateWallpaperNow": {
+    "message": "Neues Hintergrundbild jetzt"
+  },
+  "wallpaperFetching": {
+    "message": "Hintergrundbild wird geladen…"
+  },
+  "wallpaperUpdated": {
+    "message": "Hintergrundbild aktualisiert"
+  },
+  "syncHeading": {
+    "message": "Sicherung & Synchronisierung"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "Verbinden…"
+  },
+  "disconnectDrive": {
+    "message": "Trennen"
+  },
+  "autoBackup": {
+    "message": "Automatische Sicherung"
+  },
+  "autoBackupInterval": {
+    "message": "Sicherungsintervall"
+  },
+  "backupInterval6h": {
+    "message": "Alle 6 Stunden"
+  },
+  "backupIntervalDaily": {
+    "message": "Täglich"
+  },
+  "backupIntervalWeekly": {
+    "message": "Wöchentlich"
+  },
+  "autoSync": {
+    "message": "Automatische Synchronisierung über Geräte"
+  },
+  "backupNow": {
+    "message": "Jetzt sichern"
+  },
+  "restoreLatest": {
+    "message": "Neueste Sicherung wiederherstellen"
+  },
+  "syncStatusIdle": {
+    "message": "Nicht verbunden"
+  },
+  "syncConnecting": {
+    "message": "Verbinde…"
+  },
+  "syncConnected": {
+    "message": "Mit Google Drive verbunden"
+  },
+  "syncConnectFailed": {
+    "message": "Verbinden fehlgeschlagen"
+  },
+  "syncDisconnected": {
+    "message": "Getrennt"
+  },
+  "syncBackingUp": {
+    "message": "Sicherung läuft…"
+  },
+  "syncBackupUploaded": {
+    "message": "Sicherung auf Drive hochgeladen"
+  },
+  "syncBackupDownloaded": {
+    "message": "Sicherung heruntergeladen (Drive nicht verbunden)"
+  },
+  "syncBackupFailed": {
+    "message": "Sicherung fehlgeschlagen"
+  },
+  "syncRestoring": {
+    "message": "Wiederherstellung…"
+  },
+  "syncRestored": {
+    "message": "Wiederhergestellt"
+  },
+  "syncRestoreFailed": {
+    "message": "Wiederherstellung fehlgeschlagen"
+  },
+  "syncNoBackups": {
+    "message": "Keine Sicherungen gefunden"
+  },
+  "syncLastBackup": {
+    "message": "Letzte Sicherung"
+  },
+  "screenshot": {
+    "message": "Screenshot",
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail"
+  },
+  "screenshotFailed": {
+    "message": "Screenshot fehlgeschlagen"
+  },
+  "createDialScreenshot": {
+    "message": "Seiten-Screenshot als Symbol verwenden",
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon"
+  },
+  "screenshotFallback": {
+    "message": "Screenshot nicht verfügbar, Seitenbilder werden verwendet"
+  },
+  "encryptBackups": {
+    "message": "Sicherungen verschlüsseln"
+  },
+  "backupPassword": {
+    "message": "Sicherungspasswort"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "Passphrase…"
+  },
+  "keepBackups": {
+    "message": "Sicherungen aufbewahren"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "Lokalen Schnappschuss wiederherstellen"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "Unsplash-API-Schlüssel"
+  },
+  "pexelsKey": {
+    "message": "Pexels-API-Schlüssel"
+  },
+  "apiKeyPlaceholder": {
+    "message": "API-Schlüssel (optional)"
+  },
+  "favoriteWallpaper": {
+    "message": "Aktuelles Hintergrundbild favorisieren"
+  },
+  "wallpaperFavorited": {
+    "message": "Hintergrundbild favorisiert"
+  },
+  "wallpaperUnfavorited": {
+    "message": "Hintergrundbild aus Favoriten entfernt"
   }
 }

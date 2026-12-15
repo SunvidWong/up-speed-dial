@@ -4,7 +4,7 @@
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
   "version": "3.16.6",
-  "author": "dev@conceptualspace.net",
+  "author": "Up Speed Dial contributors",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -19,16 +19,26 @@
     "offscreen",
     "storage",
     "tabs",
-    "unlimitedStorage"
+    "unlimitedStorage",
+    "alarms",
+    "identity",
+    "downloads"
   ],
   "host_permissions": [
     "<all_urls>"
   ],
+  "oauth2": {
+    "client_id": "23826484677-hohpact4nrcn532ekhin6fbrckoe4gt2.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.file"
+    ]
+  },
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
   "action": {
     "default_icon": {
@@ -36,11 +46,11 @@
       "24": "icons/action-icon24.png",
       "32": "icons/action-icon32.png"
     },
-    "default_title": "Add Site to Yet Another Speed Dial"
+    "default_title": "Add Site to Up Speed Dial"
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "yet_another_speed_dial@conceptualspace.net",
+      "id": "up-speed-dial@sunvidwong.github.io",
       "strict_min_version": "59.0"
     }
   }

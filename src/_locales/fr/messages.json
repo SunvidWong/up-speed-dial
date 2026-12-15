@@ -86,11 +86,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "un cadran de vitesse moderne pour firefox et chrome"
+    "message": "Un nouvel onglet moderne : verre dépoli style macOS, fonds open source, miniatures par capture, sauvegarde chiffrée et synchronisation Google Drive."
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "encore un autre speed dial"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "Aide"
@@ -108,7 +108,7 @@
     "message": "Importer les paramètres..."
   },
   "importExport": {
-    "message": "Cela sauvegardera ou restaurera les paramètres et les vignettes YASD.\n\nNotez que tous les numéros abrégés sont gérés par le navigateur sous forme de signets. Assurez-vous qu'ils sont sauvegardés séparément via le gestionnaire de signets ou la synchronisation.\n\nAVERTISSEMENT : L'importation remplacera vos paramètres actuels."
+    "message": "Cela sauvegardera ou restaurera les paramètres et les vignettes Up Speed Dial.\n\nNotez que tous les numéros abrégés sont gérés par le navigateur sous forme de signets. Assurez-vous qu'ils sont sauvegardés séparément via le gestionnaire de signets ou la synchronisation.\n\nAVERTISSEMENT : L'importation remplacera vos paramètres actuels."
   },
   "importExportTitle": {
     "message": "Importer et exporter"
@@ -141,7 +141,7 @@
     "message": "Lancez-vous avec"
   },
   "newInstallTitleLine2": {
-    "message": "Yet Another Speed Dial!"
+    "message": "Up Speed Dial!"
   },
   "newInstall2": {
     "message": "Ajoutez simplement des favoris au dossier Speed Dial et ils apparaîtront ici"
@@ -159,7 +159,7 @@
     "message": "Importer"
   },
   "newInstallImportDescription": {
-    "message": "Restaurez vos favoris, vignettes et paramètres à partir d'un fichier de sauvegarde YASD. YASD peut également importer depuis d'autres outils de numérotation abrégée populaires, comme Opera, Speed Dial 2 et FVD (la prise en charge peut varier)."
+    "message": "Restaurez vos favoris, vignettes et paramètres à partir d'un fichier de sauvegarde Up Speed Dial. Up Speed Dial peut également importer depuis d'autres outils de numérotation abrégée populaires, comme Opera, Speed Dial 2 et FVD (la prise en charge peut varier)."
   },
   "newInstallUseExistingFolder": {
     "message": "Utiliser un dossier de favoris existant"
@@ -280,5 +280,185 @@
   },
   "optionFolderDials": {
     "message": "Vignettes"
+  },
+  "macosTheme": {
+    "message": "Thème macOS",
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme"
+  },
+  "wallpaperSource": {
+    "message": "Source du fond"
+  },
+  "wallpaperSourceDefault": {
+    "message": "Par défaut"
+  },
+  "wallpaperSourceCustom": {
+    "message": "Image personnalisée"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "Ouvert (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "Rotation automatique du fond"
+  },
+  "wallpaperRotateInterval": {
+    "message": "Intervalle de rotation"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "Toutes les heures"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "Quotidienne"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "À chaque nouvel onglet"
+  },
+  "rotateWallpaperNow": {
+    "message": "Nouveau fond maintenant"
+  },
+  "wallpaperFetching": {
+    "message": "Récupération du fond…"
+  },
+  "wallpaperUpdated": {
+    "message": "Fond mis à jour"
+  },
+  "syncHeading": {
+    "message": "Sauvegarde et synchronisation"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "Connecter…"
+  },
+  "disconnectDrive": {
+    "message": "Déconnecter"
+  },
+  "autoBackup": {
+    "message": "Sauvegarde automatique"
+  },
+  "autoBackupInterval": {
+    "message": "Intervalle de sauvegarde"
+  },
+  "backupInterval6h": {
+    "message": "Toutes les 6 heures"
+  },
+  "backupIntervalDaily": {
+    "message": "Quotidienne"
+  },
+  "backupIntervalWeekly": {
+    "message": "Hebdomadaire"
+  },
+  "autoSync": {
+    "message": "Synchronisation auto entre appareils"
+  },
+  "backupNow": {
+    "message": "Sauvegarder maintenant"
+  },
+  "restoreLatest": {
+    "message": "Restaurer la dernière sauvegarde"
+  },
+  "syncStatusIdle": {
+    "message": "Non connecté"
+  },
+  "syncConnecting": {
+    "message": "Connexion…"
+  },
+  "syncConnected": {
+    "message": "Connecté à Google Drive"
+  },
+  "syncConnectFailed": {
+    "message": "Échec de la connexion"
+  },
+  "syncDisconnected": {
+    "message": "Déconnecté"
+  },
+  "syncBackingUp": {
+    "message": "Sauvegarde…"
+  },
+  "syncBackupUploaded": {
+    "message": "Sauvegarde envoyée sur Drive"
+  },
+  "syncBackupDownloaded": {
+    "message": "Sauvegarde téléchargée (Drive non connecté)"
+  },
+  "syncBackupFailed": {
+    "message": "Échec de la sauvegarde"
+  },
+  "syncRestoring": {
+    "message": "Restauration…"
+  },
+  "syncRestored": {
+    "message": "Restauré"
+  },
+  "syncRestoreFailed": {
+    "message": "Échec de la restauration"
+  },
+  "syncNoBackups": {
+    "message": "Aucune sauvegarde trouvée"
+  },
+  "syncLastBackup": {
+    "message": "Dernière sauvegarde"
+  },
+  "screenshot": {
+    "message": "Capture",
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail"
+  },
+  "screenshotFailed": {
+    "message": "Échec de la capture"
+  },
+  "createDialScreenshot": {
+    "message": "Utiliser une capture de la page comme icône",
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon"
+  },
+  "screenshotFallback": {
+    "message": "Capture indisponible, utilisation des images de la page"
+  },
+  "encryptBackups": {
+    "message": "Chiffrer les sauvegardes"
+  },
+  "backupPassword": {
+    "message": "Mot de passe de sauvegarde"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "Phrase secrète…"
+  },
+  "keepBackups": {
+    "message": "Conserver les sauvegardes"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "Restaurer un instantané local"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "Clé API Unsplash"
+  },
+  "pexelsKey": {
+    "message": "Clé API Pexels"
+  },
+  "apiKeyPlaceholder": {
+    "message": "Clé API (facultatif)"
+  },
+  "favoriteWallpaper": {
+    "message": "Ajouter le fond actuel aux favoris"
+  },
+  "wallpaperFavorited": {
+    "message": "Fond ajouté aux favoris"
+  },
+  "wallpaperUnfavorited": {
+    "message": "Fond retiré des favoris"
   }
 }

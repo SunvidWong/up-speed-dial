@@ -16,6 +16,7 @@
 </head>
 
 <body>
+<div id="wallpaperLayer" aria-hidden="true"></div>
 <!--
 <div id="foldersContainer" style="position:absolute; top:0; left:0"><span id="folders"></span><a title="Add Folder" class="tile folderTitle" style="padding-left: 12px; font-size: large; transform: matrix(1, 0, 0, 1, 0, 0);">+</a></div>
 -->
@@ -115,6 +116,12 @@
                 
                 <div class="buttonContainer" id="modalBtnContainer">
                     <div class="formItem">
+                        <button class="action" id="modalScreenshotBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M480-260q72 0 121-49t49-121q0-72-49-121t-121-49q-72 0-121 49t-49 121q0 72 49 121t121 49Zm0-80q-38 0-64-26t-26-64q0-38 26-64t64-26q38 0 64 26t26 64q0 38-26 64t-64 26ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l74-80h240l74 80h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H160v480Zm320-240Z"/></svg>
+                            <span data-locale="screenshot">Screenshot</span>
+                        </button>
+                    </div>
+                    <div class="formItem">
                         <button class="action" id="modalImgBtn">
                             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M440-320v-326L336-542l-56-58 200-200 200 200-56 58-104-104v326h-80ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>
                             <span data-locale="image">Image File</span>
@@ -156,6 +163,12 @@
             <div class="formItem"><input id="createDialModalURL" type="text"></div>
             <div class="formItem"><p style="color:grey;"><em data-locale="captureMessage">This will temporarily open the
                 site in a new tab to capture the image</em></p></div>
+            <div class="formItem">
+                <label class="createDialScreenshotOption">
+                    <input type="checkbox" id="createDialScreenshot">
+                    <span data-locale="createDialScreenshot">Use page screenshot as icon</span>
+                </label>
+            </div>
             <div class="formItem">
                 <button class="save" data-locale="addTo" id="createDialModalSave">Add to Speed Dial</button>
             </div>
@@ -242,7 +255,7 @@
             <div id="importExportModalName"><strong id="importExportModalTitle" data-locale="importExportTitle">Import / Export</strong><span class="close closeBtn">✕</span></div>
 
             <div class="formItem"><br/><label id="importExportDescription" data-locale="importExport">
-                This will backup or restore YASD bookmarks, thumbnails, and settings. Note, all speed dials are managed by the
+                This will backup or restore Up Speed Dial bookmarks, thumbnails, and settings. Note, all speed dials are managed by the
                 browser as bookmarks. Make sure they are backed up separately via the bookmarks manager or sync. WARNING:
                 Importing will replace your current settings.
             </label><br/><br/><span id="statusMessage"></span><br></div>
@@ -510,6 +523,188 @@
                         <input class="settingsCtl" id="showClock" type="checkbox">
                         <span class="slider round settingsCtl"></span>
                     </label>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="macosTheme">macOS Theme</label>
+                </div>
+                <div class='column controls'>
+                    <label class="switch">
+                        <input class="settingsCtl" id="macosTheme" type="checkbox">
+                        <span class="slider round settingsCtl"></span>
+                    </label>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="wallpaperSource">Wallpaper Source</label>
+                </div>
+                <div class='column controls'>
+                    <select class="settingsCtl" id="wallpaperSource" name="wallpaperSource">
+                        <option value="default" data-locale="wallpaperSourceDefault">Default</option>
+                        <option value="custom" data-locale="wallpaperSourceCustom">Custom Image</option>
+                        <option value="picsum" data-locale="wallpaperSourcePicsum">Open (Picsum)</option>
+                        <option value="unsplash" data-locale="wallpaperSourceUnsplash">Unsplash</option>
+                        <option value="pexels" data-locale="wallpaperSourcePexels">Pexels</option>
+                    </select>
+                </div>
+            </div>
+            <div class='row' id="wallpaperKeysRow">
+                <div class='column'>
+                    <label data-locale="unsplashKey">Unsplash API Key</label>
+                </div>
+                <div class='column controls'>
+                    <input class="settingsCtl" id="unsplashKey" type="text" autocomplete="off" data-locale-placeholder="apiKeyPlaceholder" placeholder="API key (optional)">
+                </div>
+            </div>
+            <div class='row' id="wallpaperPexelsKeyRow">
+                <div class='column'>
+                    <label data-locale="pexelsKey">Pexels API Key</label>
+                </div>
+                <div class='column controls'>
+                    <input class="settingsCtl" id="pexelsKey" type="text" autocomplete="off" data-locale-placeholder="apiKeyPlaceholder" placeholder="API key (optional)">
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="wallpaperRotate">Auto-rotate Wallpaper</label>
+                </div>
+                <div class='column controls'>
+                    <label class="switch">
+                        <input class="settingsCtl" id="wallpaperRotate" type="checkbox">
+                        <span class="slider round settingsCtl"></span>
+                    </label>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="wallpaperRotateInterval">Rotate Interval</label>
+                </div>
+                <div class='column controls'>
+                    <select class="settingsCtl" id="wallpaperRotateInterval" name="wallpaperRotateInterval">
+                        <option value="hourly" data-locale="wallpaperIntervalHourly">Hourly</option>
+                        <option value="daily" data-locale="wallpaperIntervalDaily">Daily</option>
+                        <option value="newtab" data-locale="wallpaperIntervalNewTab">Each new tab</option>
+                    </select>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'></div>
+                <div class='column controls'>
+                    <button class="button settingsCtl" id="rotateWallpaperBtn" type="button" data-locale="rotateWallpaperNow">New Wallpaper Now</button>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'></div>
+                <div class='column controls'>
+                    <button class="button settingsCtl" id="favoriteWallpaperBtn" type="button" data-locale="favoriteWallpaper">Favorite Current Wallpaper</button>
+                </div>
+            </div>
+
+            <hr>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="syncHeading">Backup &amp; Sync</label>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="googleDrive">Google Drive</label>
+                </div>
+                <div class='column controls'>
+                    <button class="button settingsCtl" id="connectDriveBtn" type="button" data-locale="connectDrive">Connect…</button>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="autoBackup">Auto Backup</label>
+                </div>
+                <div class='column controls'>
+                    <label class="switch">
+                        <input class="settingsCtl" id="autoBackup" type="checkbox">
+                        <span class="slider round settingsCtl"></span>
+                    </label>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="autoBackupInterval">Backup Interval</label>
+                </div>
+                <div class='column controls'>
+                    <select class="settingsCtl" id="autoBackupInterval" name="autoBackupInterval">
+                        <option value="360" data-locale="backupInterval6h">Every 6 hours</option>
+                        <option value="1440" data-locale="backupIntervalDaily">Daily</option>
+                        <option value="10080" data-locale="backupIntervalWeekly">Weekly</option>
+                    </select>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="autoSync">Auto Sync Across Devices</label>
+                </div>
+                <div class='column controls'>
+                    <label class="switch">
+                        <input class="settingsCtl" id="autoSync" type="checkbox">
+                        <span class="slider round settingsCtl"></span>
+                    </label>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="encryptBackups">Encrypt Backups</label>
+                </div>
+                <div class='column controls'>
+                    <label class="switch">
+                        <input class="settingsCtl" id="encryptBackups" type="checkbox">
+                        <span class="slider round settingsCtl"></span>
+                    </label>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="backupPassword">Backup Password</label>
+                </div>
+                <div class='column controls'>
+                    <input class="settingsCtl" id="backupPassword" type="password" autocomplete="off" data-locale-placeholder="backupPasswordPlaceholder" placeholder="Passphrase…">
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="keepBackups">Keep Backups</label>
+                </div>
+                <div class='column controls'>
+                    <select class="settingsCtl" id="keepBackups" name="keepBackups">
+                        <option value="3" data-locale="keepBackups3">3</option>
+                        <option value="5" data-locale="keepBackups5">5</option>
+                        <option value="10" data-locale="keepBackups10">10</option>
+                    </select>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'></div>
+                <div class='column controls'>
+                    <button class="button settingsCtl" id="backupNowBtn" type="button" data-locale="backupNow">Backup Now</button>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'></div>
+                <div class='column controls'>
+                    <button class="button settingsCtl" id="restoreLatestBtn" type="button" data-locale="restoreLatest">Restore Latest Backup</button>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'></div>
+                <div class='column controls'>
+                    <button class="button settingsCtl" id="restoreLocalBtn" type="button" data-locale="restoreLocal">Restore Local Snapshot</button>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column controls' style="flex:1 1 100%;">
+                    <span id="syncStatus" class="syncStatus" data-locale="syncStatusIdle"></span>
                 </div>
             </div>
 

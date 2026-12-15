@@ -1679,3 +1679,175 @@ body:not(:has(.folderTitle)) #tileContainer {
     padding-left: 10px;
 }
 
+
+/* ============================================================================
+   macOS THEME — frosted glass, rounded corners, spring hover
+   Applied only when <body class="macos-theme"> is present (Settings → macOS Theme)
+   ============================================================================ */
+
+body.macos-theme {
+    /* soften the wallpaper with a gentle macOS-like dim + vignette */
+    background-color: #1c1c1e;
+}
+
+body.macos-theme #tileContainer {
+    padding-top: 6px;
+}
+
+/* frosted translucent surfaces */
+body.macos-theme #foldersContainer,
+body.macos-theme .expandable-search,
+body.macos-theme .sidenav,
+body.macos-theme .menu,
+body.macos-theme .modal-content {
+    background: rgba(28, 28, 30, 0.55);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+body.macos-theme #foldersContainer {
+    margin: 12px 20px 0 20px;
+    border-radius: 18px;
+    padding: 10px 18px;
+}
+
+body.macos-theme .menu {
+    border-radius: 14px;
+}
+
+body.macos-theme .modal-content {
+    border-radius: 20px;
+}
+
+body.macos-theme .sidenav {
+    border-radius: 20px 0 0 20px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.macos-theme .expandable-search {
+    border-radius: 999px;
+    margin: 0 20px;
+    width: calc(100% - 40px);
+}
+
+/* macOS-style rounded tiles */
+body.macos-theme .tile,
+body.macos-theme .tile-main,
+body.macos-theme .tile-content {
+    border-radius: 14px;
+}
+
+body.macos-theme .folderTitle,
+body.macos-theme .folderBreadcrumbLink {
+    border-radius: 999px;
+    padding: 6px 14px;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+body.macos-theme .folderTitle:hover,
+body.macos-theme .folderBreadcrumbLink:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* spring hover on tiles: animate the inner frame so FLIP's per-frame
+   transform on .tile is never disturbed */
+body.macos-theme .tile-main {
+    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 300ms ease,
+                box-shadow 320ms ease;
+    will-change: transform;
+}
+
+body.macos-theme .tile:hover .tile-main {
+    transform: scale(1.045) translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    z-index: 1;
+}
+
+body.macos-theme .tile:active .tile-main {
+    transform: scale(0.985);
+}
+
+body.macos-theme .folderDial:hover {
+    transform: scale(1.03);
+}
+
+/* macOS-style clock */
+body.macos-theme #clock {
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* settings panel frosted-glass refinements */
+body.macos-theme .sidenav select {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+}
+
+body.macos-theme .sidenav button {
+    border-radius: 10px;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+body.macos-theme .sidenav button:hover {
+    transform: translateY(-1px);
+}
+
+body.macos-theme .sidenav .switch .slider {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+body.macos-theme .sidenav input:checked + .slider {
+    background-color: #0a84ff;
+}
+
+/* ---- backup & sync status line ---- */
+.syncStatus {
+    display: block;
+    width: 100%;
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: #9edcff;
+    word-break: break-word;
+    padding: 0.4em 0;
+}
+
+#syncStatus:empty {
+    display: none;
+}
+
+/* ---- create-dial screenshot option ---- */
+.createDialScreenshotOption {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    color: #fff;
+    cursor: default;
+    font-size: small;
+    line-height: 1.4;
+}
+
+.createDialScreenshotOption input[type="checkbox"] {
+    width: auto;
+    height: auto;
+    margin: 0;
+    accent-color: #1692EA;
+    cursor: default;
+}
+
+/* ---- wallpaper cross-fade layer ---- */
+#wallpaperLayer {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity 600ms ease;
+    pointer-events: none;
+}

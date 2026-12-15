@@ -86,11 +86,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "nowoczesne szybkie wybieranie dla chrome, edge i firefox"
+    "message": "Nowoczesna nowa karta: efekt szkła w stylu macOS, tapety open source, miniatury ze zrzutów ekranu, szyfrowana kopia zapasowa i synchronizacja z Google Drive."
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "kolejne szybkie wybieranie"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "Pomoc"
@@ -108,7 +108,7 @@
     "message": "Importuj ustawienia..."
   },
   "importExport": {
-    "message": "To utworzy kopię zapasową lub przywróci ustawienia YASD i miniatury.\n\nUpewnij się, że zakładki przeglądarki są oddzielnie zabezpieczone przez menedżera zakładek lub synchronizację. Uwaga: import zastąpi bieżące ustawienia!\n\nYASD może również spróbować importować z plików kopii zapasowych Speed Dial 2 i FVD (obecnie eksperymentalne)"
+    "message": "To utworzy kopię zapasową lub przywróci ustawienia Up Speed Dial i miniatury.\n\nUpewnij się, że zakładki przeglądarki są oddzielnie zabezpieczone przez menedżera zakładek lub synchronizację. Uwaga: import zastąpi bieżące ustawienia!\n\nUp Speed Dial może również spróbować importować z plików kopii zapasowych Speed Dial 2 i FVD (obecnie eksperymentalne)"
   },
   "importExportTitle": {
     "message": "Import i eksport"
@@ -141,7 +141,7 @@
     "message": "Zacznij korzystać z"
   },
   "newInstallTitleLine2": {
-    "message": "Yet Another Speed Dial!"
+    "message": "Up Speed Dial!"
   },
   "newInstall2": {
     "message": "Po prostu dodaj zakładki do folderu Szybkie wybieranie, a pojawią się tutaj"
@@ -159,7 +159,7 @@
     "message": "Importuj"
   },
   "newInstallImportDescription": {
-    "message": "Przywróć zakładki, miniatury i ustawienia z pliku kopii zapasowej YASD. YASD może także importować dane z innych popularnych narzędzi szybkiego wybierania, takich jak Opera, Speed Dial 2 i FVD (obsługa może się różnić)."
+    "message": "Przywróć zakładki, miniatury i ustawienia z pliku kopii zapasowej Up Speed Dial. Up Speed Dial może także importować dane z innych popularnych narzędzi szybkiego wybierania, takich jak Opera, Speed Dial 2 i FVD (obsługa może się różnić)."
   },
   "newInstallUseExistingFolder": {
     "message": "Użyj istniejącego folderu zakładek"
@@ -280,5 +280,185 @@
   },
   "optionFolderDials": {
     "message": "Kafelki"
+  },
+  "macosTheme": {
+    "message": "Motyw macOS",
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme"
+  },
+  "wallpaperSource": {
+    "message": "Źródło tapety"
+  },
+  "wallpaperSourceDefault": {
+    "message": "Domyślne"
+  },
+  "wallpaperSourceCustom": {
+    "message": "Własny obraz"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "Otwarte (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "Automatycznie zmieniaj tapetę"
+  },
+  "wallpaperRotateInterval": {
+    "message": "Interwał zmiany"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "Co godzinę"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "Codziennie"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "Przy każdej nowej karcie"
+  },
+  "rotateWallpaperNow": {
+    "message": "Nowa tapeta teraz"
+  },
+  "wallpaperFetching": {
+    "message": "Pobieranie tapety…"
+  },
+  "wallpaperUpdated": {
+    "message": "Tapeta zaktualizowana"
+  },
+  "syncHeading": {
+    "message": "Kopia i synchronizacja"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "Połącz…"
+  },
+  "disconnectDrive": {
+    "message": "Rozłącz"
+  },
+  "autoBackup": {
+    "message": "Automatyczna kopia zapasowa"
+  },
+  "autoBackupInterval": {
+    "message": "Interwał kopii"
+  },
+  "backupInterval6h": {
+    "message": "Co 6 godzin"
+  },
+  "backupIntervalDaily": {
+    "message": "Codziennie"
+  },
+  "backupIntervalWeekly": {
+    "message": "Co tydzień"
+  },
+  "autoSync": {
+    "message": "Automatyczna synchronizacja między urządzeniami"
+  },
+  "backupNow": {
+    "message": "Utwórz kopię teraz"
+  },
+  "restoreLatest": {
+    "message": "Przywróć najnowszą kopię"
+  },
+  "syncStatusIdle": {
+    "message": "Nie połączono"
+  },
+  "syncConnecting": {
+    "message": "Łączenie…"
+  },
+  "syncConnected": {
+    "message": "Połączono z Google Drive"
+  },
+  "syncConnectFailed": {
+    "message": "Połączenie nie powiodło się"
+  },
+  "syncDisconnected": {
+    "message": "Rozłączono"
+  },
+  "syncBackingUp": {
+    "message": "Tworzenie kopii…"
+  },
+  "syncBackupUploaded": {
+    "message": "Kopia wysłana na Drive"
+  },
+  "syncBackupDownloaded": {
+    "message": "Kopia pobrana (Drive niepołączony)"
+  },
+  "syncBackupFailed": {
+    "message": "Kopia nie powiodła się"
+  },
+  "syncRestoring": {
+    "message": "Przywracanie…"
+  },
+  "syncRestored": {
+    "message": "Przywrócono"
+  },
+  "syncRestoreFailed": {
+    "message": "Przywracanie nie powiodło się"
+  },
+  "syncNoBackups": {
+    "message": "Nie znaleziono kopii"
+  },
+  "syncLastBackup": {
+    "message": "Ostatnia kopia"
+  },
+  "screenshot": {
+    "message": "Zrzut ekranu",
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail"
+  },
+  "screenshotFailed": {
+    "message": "Zrzut nie powiódł się"
+  },
+  "createDialScreenshot": {
+    "message": "Użyj zrzutu strony jako ikony",
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon"
+  },
+  "screenshotFallback": {
+    "message": "Zrzut niedostępny, użyto obrazów strony"
+  },
+  "encryptBackups": {
+    "message": "Szyfruj kopie zapasowe"
+  },
+  "backupPassword": {
+    "message": "Hasło kopii"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "Hasło…"
+  },
+  "keepBackups": {
+    "message": "Zachowaj kopie"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "Przywróć lokalną migawkę"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "Klucz API Unsplash"
+  },
+  "pexelsKey": {
+    "message": "Klucz API Pexels"
+  },
+  "apiKeyPlaceholder": {
+    "message": "Klucz API (opcjonalnie)"
+  },
+  "favoriteWallpaper": {
+    "message": "Dodaj bieżącą tapetę do ulubionych"
+  },
+  "wallpaperFavorited": {
+    "message": "Tapeta dodana do ulubionych"
+  },
+  "wallpaperUnfavorited": {
+    "message": "Usunięto tapetę z ulubionych"
   }
 }

@@ -86,11 +86,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "Сучасна сторінка нової вкладки для Chrome, Edge і Firefox"
+    "message": "Сучасна нова вкладка: матове скло в стилі macOS, відкриті шпалери, мініатюри-скріншоти, зашифрована резервна копія та синхронізація з Google Drive."
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "Yet Another Speed Dial"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "Довідка"
@@ -108,7 +108,7 @@
     "message": "Імпортувати налаштування..."
   },
   "importExport": {
-    "message": "Це створить резервну копію або відновить закладки, мініатюри та налаштування YASD.\n\nРадимо також окремо створити резервну копію закладок у браузері.\n\nЗверніть увагу: YASD може імпортувати дані з більшості популярних панелей швидкого доступу, як-от Speed Dial 2 і FVD (підтримка може відрізнятися)."
+    "message": "Це створить резервну копію або відновить закладки, мініатюри та налаштування Up Speed Dial.\n\nРадимо також окремо створити резервну копію закладок у браузері.\n\nЗверніть увагу: Up Speed Dial може імпортувати дані з більшості популярних панелей швидкого доступу, як-от Speed Dial 2 і FVD (підтримка може відрізнятися)."
   },
   "importExportTitle": {
     "message": "Імпорт та експорт"
@@ -141,7 +141,7 @@
     "message": "Почніть роботу з"
   },
   "newInstallTitleLine2": {
-    "message": "Yet Another Speed Dial!"
+    "message": "Up Speed Dial!"
   },
   "newInstall2": {
     "message": "Просто додайте закладки до папки швидкого набору, і вони з’являться тут"
@@ -159,7 +159,7 @@
     "message": "Імпорт"
   },
   "newInstallImportDescription": {
-    "message": "Відновіть закладки, мініатюри та налаштування з файлу резервної копії YASD. YASD також може імпортувати дані з інших популярних панелей швидкого доступу, як-от Opera, Speed Dial 2 і FVD (підтримка може відрізнятися)."
+    "message": "Відновіть закладки, мініатюри та налаштування з файлу резервної копії Up Speed Dial. Up Speed Dial також може імпортувати дані з інших популярних панелей швидкого доступу, як-от Opera, Speed Dial 2 і FVD (підтримка може відрізнятися)."
   },
   "newInstallUseExistingFolder": {
     "message": "Використовувати наявну папку закладок"
@@ -280,5 +280,185 @@
   },
   "optionFolderDials": {
     "message": "Плитки"
+  },
+  "macosTheme": {
+    "message": "Тема macOS",
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme"
+  },
+  "wallpaperSource": {
+    "message": "Джерело шпалер"
+  },
+  "wallpaperSourceDefault": {
+    "message": "Типово"
+  },
+  "wallpaperSourceCustom": {
+    "message": "Власне зображення"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "Відкрите (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "Автоматично змінювати шпалери"
+  },
+  "wallpaperRotateInterval": {
+    "message": "Інтервал зміни"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "Щогодини"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "Щодня"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "У кожній новій вкладці"
+  },
+  "rotateWallpaperNow": {
+    "message": "Нові шпалери зараз"
+  },
+  "wallpaperFetching": {
+    "message": "Завантаження шпалер…"
+  },
+  "wallpaperUpdated": {
+    "message": "Шпалери оновлено"
+  },
+  "syncHeading": {
+    "message": "Резервне копіювання та синхронізація"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "Під’єднати…"
+  },
+  "disconnectDrive": {
+    "message": "Від’єднати"
+  },
+  "autoBackup": {
+    "message": "Автоматичне резервне копіювання"
+  },
+  "autoBackupInterval": {
+    "message": "Інтервал резервного копіювання"
+  },
+  "backupInterval6h": {
+    "message": "Кожні 6 годин"
+  },
+  "backupIntervalDaily": {
+    "message": "Щодня"
+  },
+  "backupIntervalWeekly": {
+    "message": "Щотижня"
+  },
+  "autoSync": {
+    "message": "Автосинхронізація між пристроями"
+  },
+  "backupNow": {
+    "message": "Створити копію зараз"
+  },
+  "restoreLatest": {
+    "message": "Відновити останню копію"
+  },
+  "syncStatusIdle": {
+    "message": "Не під’єднано"
+  },
+  "syncConnecting": {
+    "message": "Під’єднання…"
+  },
+  "syncConnected": {
+    "message": "Під’єднано до Google Drive"
+  },
+  "syncConnectFailed": {
+    "message": "Не вдалося під’єднатися"
+  },
+  "syncDisconnected": {
+    "message": "Від’єднано"
+  },
+  "syncBackingUp": {
+    "message": "Створення копії…"
+  },
+  "syncBackupUploaded": {
+    "message": "Копію завантажено на Drive"
+  },
+  "syncBackupDownloaded": {
+    "message": "Копію завантажено (Drive не під’єднано)"
+  },
+  "syncBackupFailed": {
+    "message": "Не вдалося створити копію"
+  },
+  "syncRestoring": {
+    "message": "Відновлення…"
+  },
+  "syncRestored": {
+    "message": "Відновлено"
+  },
+  "syncRestoreFailed": {
+    "message": "Не вдалося відновити"
+  },
+  "syncNoBackups": {
+    "message": "Резервні копії не знайдено"
+  },
+  "syncLastBackup": {
+    "message": "Остання копія"
+  },
+  "screenshot": {
+    "message": "Знімок екрана",
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail"
+  },
+  "screenshotFailed": {
+    "message": "Не вдалося зробити знімок"
+  },
+  "createDialScreenshot": {
+    "message": "Використовувати знімок сторінки як значок",
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon"
+  },
+  "screenshotFallback": {
+    "message": "Знімок недоступний, використовуються зображення сторінки"
+  },
+  "encryptBackups": {
+    "message": "Шифрувати резервні копії"
+  },
+  "backupPassword": {
+    "message": "Пароль резервної копії"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "Парольна фраза…"
+  },
+  "keepBackups": {
+    "message": "Зберігати копій"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "Відновити локальний знімок"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "API-ключ Unsplash"
+  },
+  "pexelsKey": {
+    "message": "API-ключ Pexels"
+  },
+  "apiKeyPlaceholder": {
+    "message": "API-ключ (необов’язково)"
+  },
+  "favoriteWallpaper": {
+    "message": "Додати поточні шпалери до обраного"
+  },
+  "wallpaperFavorited": {
+    "message": "Шпалери додано до обраного"
+  },
+  "wallpaperUnfavorited": {
+    "message": "Шпалери видалено з обраного"
   }
 }

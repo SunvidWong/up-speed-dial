@@ -86,11 +86,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "适用于 Chrome、Edge 和 Firefox 的现代快速拨号"
+    "message": "现代新标签页 / 快速拨号：macOS 风格毛玻璃、开源壁纸自动更换、页面截图缩略图、加密 Google 云端备份与多设备同步。"
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "Yet Another Speed Dial"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "帮助"
@@ -108,7 +108,7 @@
     "message": "导入设置..."
   },
   "importExport": {
-    "message": "这将备份或恢复 YASD 设置和缩略图。\n\n请确保您的浏览器书签已通过书签管理器或同步功能单独备份。请注意，导入将替换您当前的设置！\n\nYASD 还可以尝试从 Speed Dial 2 和 FVD 备份文件导入（目前为实验功能）"
+    "message": "这将备份或恢复 Up Speed Dial 设置和缩略图。\n\n请确保您的浏览器书签已通过书签管理器或同步功能单独备份。请注意，导入将替换您当前的设置！\n\nUp Speed Dial 还可以尝试从 Speed Dial 2 和 FVD 备份文件导入（目前为实验功能）"
   },
   "importExportTitle": {
     "message": "导入和导出"
@@ -141,7 +141,7 @@
     "message": "开始使用"
   },
   "newInstallTitleLine2": {
-    "message": "Yet Another Speed Dial！"
+    "message": "Up Speed Dial！"
   },
   "newInstall2": {
     "message": "只需将书签添加到快速拨号文件夹，它们就会出现在这里"
@@ -159,7 +159,7 @@
     "message": "导入"
   },
   "newInstallImportDescription": {
-    "message": "从 YASD 备份文件恢复您的书签、缩略图和设置。YASD 还可以从其他常用快速拨号工具（如 Opera、Speed Dial 2 和 FVD）导入数据（支持情况可能有所不同）。"
+    "message": "从 Up Speed Dial 备份文件恢复您的书签、缩略图和设置。Up Speed Dial 还可以从其他常用快速拨号工具（如 Opera、Speed Dial 2 和 FVD）导入数据（支持情况可能有所不同）。"
   },
   "newInstallUseExistingFolder": {
     "message": "使用现有书签文件夹"
@@ -280,5 +280,182 @@
   },
   "optionFolderDials": {
     "message": "快速拨号"
+  },
+  "macosTheme": {
+    "message": "macOS 主题"
+  },
+  "wallpaperSource": {
+    "message": "壁纸来源"
+  },
+  "wallpaperSourceDefault": {
+    "message": "默认"
+  },
+  "wallpaperSourceCustom": {
+    "message": "自定义图片"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "开源图库 (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "自动更换壁纸"
+  },
+  "wallpaperRotateInterval": {
+    "message": "更换间隔"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "每小时"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "每天"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "每次打开新标签页"
+  },
+  "rotateWallpaperNow": {
+    "message": "立即更换壁纸"
+  },
+  "wallpaperFetching": {
+    "message": "正在获取壁纸…"
+  },
+  "wallpaperUpdated": {
+    "message": "壁纸已更新"
+  },
+  "syncHeading": {
+    "message": "备份与同步"
+  },
+  "googleDrive": {
+    "message": "谷歌云端硬盘"
+  },
+  "connectDrive": {
+    "message": "连接…"
+  },
+  "disconnectDrive": {
+    "message": "断开连接"
+  },
+  "autoBackup": {
+    "message": "自动备份"
+  },
+  "autoBackupInterval": {
+    "message": "备份间隔"
+  },
+  "backupInterval6h": {
+    "message": "每 6 小时"
+  },
+  "backupIntervalDaily": {
+    "message": "每天"
+  },
+  "backupIntervalWeekly": {
+    "message": "每周"
+  },
+  "autoSync": {
+    "message": "跨设备自动同步"
+  },
+  "backupNow": {
+    "message": "立即备份"
+  },
+  "restoreLatest": {
+    "message": "恢复最新备份"
+  },
+  "syncStatusIdle": {
+    "message": "未连接"
+  },
+  "syncConnecting": {
+    "message": "正在连接…"
+  },
+  "syncConnected": {
+    "message": "已连接到谷歌云端硬盘"
+  },
+  "syncConnectFailed": {
+    "message": "连接失败"
+  },
+  "syncDisconnected": {
+    "message": "已断开连接"
+  },
+  "syncBackingUp": {
+    "message": "正在备份…"
+  },
+  "syncBackupUploaded": {
+    "message": "备份已上传到云端硬盘"
+  },
+  "syncBackupDownloaded": {
+    "message": "已下载备份（未连接云端硬盘）"
+  },
+  "syncBackupFailed": {
+    "message": "备份失败"
+  },
+  "syncRestoring": {
+    "message": "正在恢复…"
+  },
+  "syncRestored": {
+    "message": "已恢复"
+  },
+  "syncRestoreFailed": {
+    "message": "恢复失败"
+  },
+  "syncNoBackups": {
+    "message": "未找到备份"
+  },
+  "syncLastBackup": {
+    "message": "上次备份"
+  },
+  "screenshot": {
+    "message": "页面截图"
+  },
+  "screenshotFailed": {
+    "message": "截图失败"
+  },
+  "createDialScreenshot": {
+    "message": "使用页面截图作为图标"
+  },
+  "screenshotFallback": {
+    "message": "截图不可用，改用页面图片"
+  },
+  "encryptBackups": {
+    "message": "加密备份"
+  },
+  "backupPassword": {
+    "message": "备份密码"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "口令…"
+  },
+  "keepBackups": {
+    "message": "保留备份数量"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "恢复本地快照"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "Unsplash API 密钥"
+  },
+  "pexelsKey": {
+    "message": "Pexels API 密钥"
+  },
+  "apiKeyPlaceholder": {
+    "message": "API 密钥（可选）"
+  },
+  "favoriteWallpaper": {
+    "message": "收藏当前壁纸"
+  },
+  "wallpaperFavorited": {
+    "message": "已收藏壁纸"
+  },
+  "wallpaperUnfavorited": {
+    "message": "已取消收藏壁纸"
   }
 }

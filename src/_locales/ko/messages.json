@@ -1,285 +1,464 @@
 {
-    "addFolderButton": {
-      "message": "폴더 추가 버튼"
-    },
-    "address": {
-      "message": "주소"
-    },
-    "addSiteButton": {
-      "message": "사이트 추가 버튼"
-    },
-    "addTo": {
-      "message": "스피드 다이얼에 추가"
-    },
-    "backgroundColor": {
-      "message": "배경색"
-    },
-    "bgColor": {
-      "message": "배경"
-    },
-    "browse": {
-      "message": "찾아보기..."
-    },
-    "cancel": {
-      "message": "취소"
-    },
-    "captureMessage": {
-      "message": "이미지를 캡처하기 위해 사이트를 새 탭에서 일시적으로 엽니다"
-    },
-    "capturingImages": {
-      "message": "이미지를 캡처하는 중..."
-    },
-    "clock": {
-      "message": "시계"
-    },
-    "confirmDelete": {
-      "message": "이 폴더를 영구적으로 삭제하시겠습니까?"
-    },
-    "createFolder": {
-      "message": "폴더 만들기"
-    },
-    "defaultSort": {
-      "message": "기본 정렬"
-    },
-    "delete": {
-      "message": "삭제"
-    },
-    "dialRatio": {
-      "message": "다이얼 형식"
-    },
-    "dialSize": {
-      "message": "다이얼 크기"
-    },
-    "edit": {
-      "message": "편집"
-    },
-    "editFolder": {
-      "message": "폴더 편집..."
-    },
-    "folderPickerTitle": {
-      "description": "Title of the dialog used to pick an existing bookmarks folder as the speed dial folder",
-      "message": "북마크 폴더 선택"
-    },
-    "folderPickerDescription": {
-      "message": "스피드 다이얼로 사용할 기존 폴더를 선택하세요. 해당 폴더의 북마크와 하위 폴더가 이 페이지에 표시됩니다."
-    },
-    "folderPickerConfirm": {
-      "message": "이 폴더 사용"
-    },
-    "folderPickerReset": {
-      "description": "Link that switches back to the default Speed Dial bookmarks folder, creating it if needed",
-      "message": "기본 Speed Dial 폴더 사용"
-    },
-    "folderPickerCurrentFolder": {
-      "description": "Badge shown next to the folder that is already the speed dial folder",
-      "message": "현재"
-    },
-    "folderPickerEmpty": {
-      "message": "북마크 폴더를 찾을 수 없음"
-    },
-    "folderPickerUntitled": {
-      "description": "Label used for a bookmarks folder that has no name",
-      "message": "이름 없는 폴더"
-    },
-    "export": {
-      "message": "설정 내보내기..."
-    },
-    "extensionDescription": {
-      "description": "description of the app, displayed in store",
-      "message": "Chrome, Edge, Firefox용 최신 스피드 다이얼"
-    },
-    "extensionName": {
-      "description": "title of the app, displayed in store",
-      "message": "Yet Another Speed Dial"
-    },
-    "help": {
-      "message": "도움말"
-    },
-    "home": {
-      "message": "홈"
-    },
-    "image": {
-      "message": "이미지 파일"
-    },
-    "imageURL": {
-      "message": "이미지 URL"
-    },
-    "import": {
-      "message": "설정 가져오기..."
-    },
-    "importExport": {
-      "message": "YASD 설정 및 썸네일을 백업하거나 복원합니다.\n\n브라우저 북마크는 북마크 관리자 또는 동기화를 통해 별도로 백업하세요. 가져오기를 하면 현재 설정이 덮어씌워집니다!\n\nYASD는 Speed Dial 2 및 FVD 백업 파일에서 가져오기를 시도할 수도 있습니다 (실험적 기능)"
-    },
-    "importExportTitle": {
-      "message": "가져오기 및 내보내기"
-    },
-    "importExportLink": {
-      "message": "가져오기 및 내보내기..."
-    },
-    "labels": {
-      "message": "라벨"
-    },
-    "largeTiles": {
-      "message": "큰 타일"
-    },
-    "maxColumns": {
-      "message": "최대 열 수"
-    },
-    "name": {
-      "message": "이름"
-    },
-    "newBackgroundTab": {
-      "message": "새 백그라운드 탭에서 열기"
-    },
-    "newDial": {
-      "message": "새 스피드 다이얼..."
-    },
-    "newFolder": {
-      "message": "새 폴더..."
-    },
-    "newInstallTitleLine1": {
-      "message": "Yet Another Speed Dial"
-    },
-    "newInstallTitleLine2": {
-      "message": "시작하기!"
-    },
-    "newInstall2": {
-      "message": "북마크를 스피드 다이얼 폴더에 추가하면 여기에 나타납니다"
-    },
-    "newInstall3": {
-      "message": "북마크를 하위 폴더로 정리할 수 있습니다"
-    },
-    "newInstall4": {
-      "message": "다이얼을 오른쪽 클릭하여 편집하세요. 드래그 앤 드롭으로 정렬하세요"
-    },
-    "newInstallAddSite": {
-      "message": "사이트 추가"
-    },
-    "newInstallImport": {
-      "message": "가져오기"
-    },
-    "newInstallImportDescription": {
-      "message": "YASD 백업 파일에서 북마크, 썸네일 및 설정을 복원합니다. YASD는 Opera, Speed Dial 2, FVD와 같은 다른 인기 스피드 다이얼에서도 가져올 수 있습니다(지원 여부는 다를 수 있음)."
-    },
-    "newInstallUseExistingFolder": {
-      "message": "기존 북마크 폴더 사용"
-    },
-    "newPrivate": {
-      "message": "새 시크릿 창에서 열기"
-    },
-    "newTab": {
-      "message": "새 탭에서 열기"
-    },
-    "newWin": {
-      "message": "새 창에서 열기"
-    },
-    "openAll": {
-      "message": "모두 열기"
-    },
-    "openAllTabGroup": {
-      "message": "새 탭 그룹에서 모두 열기"
-    },
-    "refresh": {
-      "message": "썸네일 새로고침"
-    },
-    "refreshAll": {
-      "message": "모든 썸네일 새로고침..."
-    },
-    "remember": {
-      "message": "마지막 폴더 기억"
-    },
-    "resetSettings": {
-      "message": "설정 초기화"
-    },
-    "remove": {
-      "message": "제거"
-    },
-    "save": {
-      "message": "저장"
-    },
-    "saveToast": {
-      "message": "설정이 저장되었습니다!"
-    },
-    "scaleImages": {
-      "message": "이미지 크기 조정"
-    },
-    "searchButton": {
-      "message": "검색 버튼"
-    },
-    "searchPlaceholder": {
-      "message": "검색..."
-    },
-    "speedDialFolder": {
-      "message": "스피드 다이얼 폴더..."
-    },
-    "settings": {
-      "message": "설정..."
-    },
-    "settingsButton": {
-      "message": "설정 버튼"
-    },
-    "settingsTitle": {
-      "message": "설정"
-    },
-    "textColor": {
-      "message": "텍스트 색상"
-    },
-    "tileTitle": {
-      "message": "제목"
-    },
-    "title": {
-      "message": "스피드 다이얼"
-    },
-    "uploadImage": {
-      "message": "이미지 추가..."
-    },
-    "wallpaper": {
-      "message": "배경화면"
-    },
-    "optionSquare": {
-      "message": "정사각형"
-    },
-    "optionWide": {
-      "message": "가로형"
-    },
-    "optionXXSmall": {
-      "message": "극소"
-    },
-    "optionXSmall": {
-      "message": "최소"
-    },
-    "optionSmall": {
-      "message": "소"
-    },
-    "optionMedium": {
-      "message": "중"
-    },
-    "optionLarge": {
-      "message": "대"
-    },
-    "optionXLarge": {
-      "message": "최대"
-    },
-    "optionXXLarge": {
-      "message": "초대형"
-    },
-    "optionUnlimited": {
-      "message": "무제한"
-    },
-    "optionNewDialsLast": {
-      "message": "새 다이얼을 뒤에"
-    },
-    "optionNewDialsFirst": {
-      "message": "새 다이얼을 앞에"
-    },
-    "folderStyle": {
-      "message": "폴더 스타일"
-    },
-    "optionFolderTabs": {
-      "message": "탭"
-    },
-    "optionFolderDials": {
-      "message": "다이얼"
-    }
+  "addFolderButton": {
+    "message": "폴더 추가 버튼"
+  },
+  "address": {
+    "message": "주소"
+  },
+  "addSiteButton": {
+    "message": "사이트 추가 버튼"
+  },
+  "addTo": {
+    "message": "스피드 다이얼에 추가"
+  },
+  "backgroundColor": {
+    "message": "배경색"
+  },
+  "bgColor": {
+    "message": "배경"
+  },
+  "browse": {
+    "message": "찾아보기..."
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "captureMessage": {
+    "message": "이미지를 캡처하기 위해 사이트를 새 탭에서 일시적으로 엽니다"
+  },
+  "capturingImages": {
+    "message": "이미지를 캡처하는 중..."
+  },
+  "clock": {
+    "message": "시계"
+  },
+  "confirmDelete": {
+    "message": "이 폴더를 영구적으로 삭제하시겠습니까?"
+  },
+  "createFolder": {
+    "message": "폴더 만들기"
+  },
+  "defaultSort": {
+    "message": "기본 정렬"
+  },
+  "delete": {
+    "message": "삭제"
+  },
+  "dialRatio": {
+    "message": "다이얼 형식"
+  },
+  "dialSize": {
+    "message": "다이얼 크기"
+  },
+  "edit": {
+    "message": "편집"
+  },
+  "editFolder": {
+    "message": "폴더 편집..."
+  },
+  "folderPickerTitle": {
+    "description": "Title of the dialog used to pick an existing bookmarks folder as the speed dial folder",
+    "message": "북마크 폴더 선택"
+  },
+  "folderPickerDescription": {
+    "message": "스피드 다이얼로 사용할 기존 폴더를 선택하세요. 해당 폴더의 북마크와 하위 폴더가 이 페이지에 표시됩니다."
+  },
+  "folderPickerConfirm": {
+    "message": "이 폴더 사용"
+  },
+  "folderPickerReset": {
+    "description": "Link that switches back to the default Speed Dial bookmarks folder, creating it if needed",
+    "message": "기본 Speed Dial 폴더 사용"
+  },
+  "folderPickerCurrentFolder": {
+    "description": "Badge shown next to the folder that is already the speed dial folder",
+    "message": "현재"
+  },
+  "folderPickerEmpty": {
+    "message": "북마크 폴더를 찾을 수 없음"
+  },
+  "folderPickerUntitled": {
+    "description": "Label used for a bookmarks folder that has no name",
+    "message": "이름 없는 폴더"
+  },
+  "export": {
+    "message": "설정 내보내기..."
+  },
+  "extensionDescription": {
+    "description": "description of the app, displayed in store",
+    "message": "macOS 스타일 유리 효과, 오픈소스 배경화면, 페이지 스크린샷, 암호화된 Google Drive 백업 및 동기화를 갖춘 현대적인 새 탭 페이지."
+  },
+  "extensionName": {
+    "description": "title of the app, displayed in store",
+    "message": "Up Speed Dial"
+  },
+  "help": {
+    "message": "도움말"
+  },
+  "home": {
+    "message": "홈"
+  },
+  "image": {
+    "message": "이미지 파일"
+  },
+  "imageURL": {
+    "message": "이미지 URL"
+  },
+  "import": {
+    "message": "설정 가져오기..."
+  },
+  "importExport": {
+    "message": "Up Speed Dial 설정 및 썸네일을 백업하거나 복원합니다.\n\n브라우저 북마크는 북마크 관리자 또는 동기화를 통해 별도로 백업하세요. 가져오기를 하면 현재 설정이 덮어씌워집니다!\n\nUp Speed Dial는 Speed Dial 2 및 FVD 백업 파일에서 가져오기를 시도할 수도 있습니다 (실험적 기능)"
+  },
+  "importExportTitle": {
+    "message": "가져오기 및 내보내기"
+  },
+  "importExportLink": {
+    "message": "가져오기 및 내보내기..."
+  },
+  "labels": {
+    "message": "라벨"
+  },
+  "largeTiles": {
+    "message": "큰 타일"
+  },
+  "maxColumns": {
+    "message": "최대 열 수"
+  },
+  "name": {
+    "message": "이름"
+  },
+  "newBackgroundTab": {
+    "message": "새 백그라운드 탭에서 열기"
+  },
+  "newDial": {
+    "message": "새 스피드 다이얼..."
+  },
+  "newFolder": {
+    "message": "새 폴더..."
+  },
+  "newInstallTitleLine1": {
+    "message": "Up Speed Dial"
+  },
+  "newInstallTitleLine2": {
+    "message": "시작하기!"
+  },
+  "newInstall2": {
+    "message": "북마크를 스피드 다이얼 폴더에 추가하면 여기에 나타납니다"
+  },
+  "newInstall3": {
+    "message": "북마크를 하위 폴더로 정리할 수 있습니다"
+  },
+  "newInstall4": {
+    "message": "다이얼을 오른쪽 클릭하여 편집하세요. 드래그 앤 드롭으로 정렬하세요"
+  },
+  "newInstallAddSite": {
+    "message": "사이트 추가"
+  },
+  "newInstallImport": {
+    "message": "가져오기"
+  },
+  "newInstallImportDescription": {
+    "message": "Up Speed Dial 백업 파일에서 북마크, 썸네일 및 설정을 복원합니다. Up Speed Dial는 Opera, Speed Dial 2, FVD와 같은 다른 인기 스피드 다이얼에서도 가져올 수 있습니다(지원 여부는 다를 수 있음)."
+  },
+  "newInstallUseExistingFolder": {
+    "message": "기존 북마크 폴더 사용"
+  },
+  "newPrivate": {
+    "message": "새 시크릿 창에서 열기"
+  },
+  "newTab": {
+    "message": "새 탭에서 열기"
+  },
+  "newWin": {
+    "message": "새 창에서 열기"
+  },
+  "openAll": {
+    "message": "모두 열기"
+  },
+  "openAllTabGroup": {
+    "message": "새 탭 그룹에서 모두 열기"
+  },
+  "refresh": {
+    "message": "썸네일 새로고침"
+  },
+  "refreshAll": {
+    "message": "모든 썸네일 새로고침..."
+  },
+  "remember": {
+    "message": "마지막 폴더 기억"
+  },
+  "resetSettings": {
+    "message": "설정 초기화"
+  },
+  "remove": {
+    "message": "제거"
+  },
+  "save": {
+    "message": "저장"
+  },
+  "saveToast": {
+    "message": "설정이 저장되었습니다!"
+  },
+  "scaleImages": {
+    "message": "이미지 크기 조정"
+  },
+  "searchButton": {
+    "message": "검색 버튼"
+  },
+  "searchPlaceholder": {
+    "message": "검색..."
+  },
+  "speedDialFolder": {
+    "message": "스피드 다이얼 폴더..."
+  },
+  "settings": {
+    "message": "설정..."
+  },
+  "settingsButton": {
+    "message": "설정 버튼"
+  },
+  "settingsTitle": {
+    "message": "설정"
+  },
+  "textColor": {
+    "message": "텍스트 색상"
+  },
+  "tileTitle": {
+    "message": "제목"
+  },
+  "title": {
+    "message": "스피드 다이얼"
+  },
+  "uploadImage": {
+    "message": "이미지 추가..."
+  },
+  "wallpaper": {
+    "message": "배경화면"
+  },
+  "optionSquare": {
+    "message": "정사각형"
+  },
+  "optionWide": {
+    "message": "가로형"
+  },
+  "optionXXSmall": {
+    "message": "극소"
+  },
+  "optionXSmall": {
+    "message": "최소"
+  },
+  "optionSmall": {
+    "message": "소"
+  },
+  "optionMedium": {
+    "message": "중"
+  },
+  "optionLarge": {
+    "message": "대"
+  },
+  "optionXLarge": {
+    "message": "최대"
+  },
+  "optionXXLarge": {
+    "message": "초대형"
+  },
+  "optionUnlimited": {
+    "message": "무제한"
+  },
+  "optionNewDialsLast": {
+    "message": "새 다이얼을 뒤에"
+  },
+  "optionNewDialsFirst": {
+    "message": "새 다이얼을 앞에"
+  },
+  "folderStyle": {
+    "message": "폴더 스타일"
+  },
+  "optionFolderTabs": {
+    "message": "탭"
+  },
+  "optionFolderDials": {
+    "message": "다이얼"
+  },
+  "macosTheme": {
+    "message": "macOS 테마",
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme"
+  },
+  "wallpaperSource": {
+    "message": "배경화면 소스"
+  },
+  "wallpaperSourceDefault": {
+    "message": "기본값"
+  },
+  "wallpaperSourceCustom": {
+    "message": "사용자 이미지"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "오픈 (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "배경화면 자동 변경"
+  },
+  "wallpaperRotateInterval": {
+    "message": "변경 간격"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "매시간"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "매일"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "새 탭마다"
+  },
+  "rotateWallpaperNow": {
+    "message": "지금 새 배경화면"
+  },
+  "wallpaperFetching": {
+    "message": "배경화면 가져오는 중…"
+  },
+  "wallpaperUpdated": {
+    "message": "배경화면 업데이트됨"
+  },
+  "syncHeading": {
+    "message": "백업 및 동기화"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "연결…"
+  },
+  "disconnectDrive": {
+    "message": "연결 해제"
+  },
+  "autoBackup": {
+    "message": "자동 백업"
+  },
+  "autoBackupInterval": {
+    "message": "백업 간격"
+  },
+  "backupInterval6h": {
+    "message": "6시간마다"
+  },
+  "backupIntervalDaily": {
+    "message": "매일"
+  },
+  "backupIntervalWeekly": {
+    "message": "매주"
+  },
+  "autoSync": {
+    "message": "기기 간 자동 동기화"
+  },
+  "backupNow": {
+    "message": "지금 백업"
+  },
+  "restoreLatest": {
+    "message": "최신 백업 복원"
+  },
+  "syncStatusIdle": {
+    "message": "연결 안 됨"
+  },
+  "syncConnecting": {
+    "message": "연결 중…"
+  },
+  "syncConnected": {
+    "message": "Google Drive에 연결됨"
+  },
+  "syncConnectFailed": {
+    "message": "연결 실패"
+  },
+  "syncDisconnected": {
+    "message": "연결 해제됨"
+  },
+  "syncBackingUp": {
+    "message": "백업 중…"
+  },
+  "syncBackupUploaded": {
+    "message": "Drive에 업로드됨"
+  },
+  "syncBackupDownloaded": {
+    "message": "백업 다운로드됨 (Drive 미연결)"
+  },
+  "syncBackupFailed": {
+    "message": "백업 실패"
+  },
+  "syncRestoring": {
+    "message": "복원 중…"
+  },
+  "syncRestored": {
+    "message": "복원됨"
+  },
+  "syncRestoreFailed": {
+    "message": "복원 실패"
+  },
+  "syncNoBackups": {
+    "message": "백업을 찾을 수 없음"
+  },
+  "syncLastBackup": {
+    "message": "마지막 백업"
+  },
+  "screenshot": {
+    "message": "스크린샷",
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail"
+  },
+  "screenshotFailed": {
+    "message": "스크린샷 실패"
+  },
+  "createDialScreenshot": {
+    "message": "페이지 스크린샷을 아이콘으로 사용",
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon"
+  },
+  "screenshotFallback": {
+    "message": "스크린샷을 사용할 수 없어 페이지 이미지를 사용합니다"
+  },
+  "encryptBackups": {
+    "message": "백업 암호화"
+  },
+  "backupPassword": {
+    "message": "백업 비밀번호"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "암호…"
+  },
+  "keepBackups": {
+    "message": "보관할 백업 수"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "로컬 스냅샷 복원"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "Unsplash API 키"
+  },
+  "pexelsKey": {
+    "message": "Pexels API 키"
+  },
+  "apiKeyPlaceholder": {
+    "message": "API 키 (선택)"
+  },
+  "favoriteWallpaper": {
+    "message": "현재 배경화면 즐겨찾기"
+  },
+  "wallpaperFavorited": {
+    "message": "배경화면을 즐겨찾기에 추가함"
+  },
+  "wallpaperUnfavorited": {
+    "message": "배경화면 즐겨찾기 해제"
   }
-  
+}

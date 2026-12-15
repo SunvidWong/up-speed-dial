@@ -86,11 +86,11 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "uma nova guia moderna para chrome, edge e firefox"
+    "message": "Uma nova aba moderna: vidro fosco estilo macOS, papéis de parede de código aberto, miniaturas por captura de tela, backup criptografado e sincronização com o Google Drive."
   },
   "extensionName": {
     "description": "title of the app, displayed in store",
-    "message": "mais uma discagem rápida"
+    "message": "Up Speed Dial"
   },
   "help": {
     "message": "Ajuda"
@@ -141,7 +141,7 @@
     "message": "Comece com"
   },
   "newInstallTitleLine2": {
-    "message": "Yet Another Speed Dial!"
+    "message": "Up Speed Dial!"
   },
   "newInstall2": {
     "message": "Basta adicionar favoritos à pasta Discagem Rápida e eles aparecerão aqui"
@@ -159,7 +159,7 @@
     "message": "Importar"
   },
   "newInstallImportDescription": {
-    "message": "Restaure os seus favoritos, miniaturas e definições a partir de um ficheiro de cópia de segurança do YASD. O YASD também pode importar de outras extensões de marcação rápida populares, como Opera, Speed Dial 2 e FVD (o suporte pode variar)."
+    "message": "Restaure os seus favoritos, miniaturas e definições a partir de um ficheiro de cópia de segurança do Up Speed Dial. O Up Speed Dial também pode importar de outras extensões de marcação rápida populares, como Opera, Speed Dial 2 e FVD (o suporte pode variar)."
   },
   "newInstallUseExistingFolder": {
     "message": "Usar uma pasta de favoritos existente"
@@ -280,5 +280,185 @@
   },
   "optionFolderDials": {
     "message": "Blocos"
+  },
+  "macosTheme": {
+    "message": "Tema macOS",
+    "description": "Settings toggle for the frosted-glass macOS-inspired theme"
+  },
+  "wallpaperSource": {
+    "message": "Fonte do papel de parede"
+  },
+  "wallpaperSourceDefault": {
+    "message": "Padrão"
+  },
+  "wallpaperSourceCustom": {
+    "message": "Imagem personalizada"
+  },
+  "wallpaperSourcePicsum": {
+    "message": "Aberto (Picsum)"
+  },
+  "wallpaperRotate": {
+    "message": "Alternar papel de parede automaticamente"
+  },
+  "wallpaperRotateInterval": {
+    "message": "Intervalo de alternância"
+  },
+  "wallpaperIntervalHourly": {
+    "message": "A cada hora"
+  },
+  "wallpaperIntervalDaily": {
+    "message": "Diário"
+  },
+  "wallpaperIntervalNewTab": {
+    "message": "A cada nova guia"
+  },
+  "rotateWallpaperNow": {
+    "message": "Novo papel de parede agora"
+  },
+  "wallpaperFetching": {
+    "message": "Obtendo papel de parede…"
+  },
+  "wallpaperUpdated": {
+    "message": "Papel de parede atualizado"
+  },
+  "syncHeading": {
+    "message": "Backup e sincronização"
+  },
+  "googleDrive": {
+    "message": "Google Drive"
+  },
+  "connectDrive": {
+    "message": "Conectar…"
+  },
+  "disconnectDrive": {
+    "message": "Desconectar"
+  },
+  "autoBackup": {
+    "message": "Backup automático"
+  },
+  "autoBackupInterval": {
+    "message": "Intervalo de backup"
+  },
+  "backupInterval6h": {
+    "message": "A cada 6 horas"
+  },
+  "backupIntervalDaily": {
+    "message": "Diário"
+  },
+  "backupIntervalWeekly": {
+    "message": "Semanal"
+  },
+  "autoSync": {
+    "message": "Sincronização automática entre dispositivos"
+  },
+  "backupNow": {
+    "message": "Fazer backup agora"
+  },
+  "restoreLatest": {
+    "message": "Restaurar backup mais recente"
+  },
+  "syncStatusIdle": {
+    "message": "Não conectado"
+  },
+  "syncConnecting": {
+    "message": "Conectando…"
+  },
+  "syncConnected": {
+    "message": "Conectado ao Google Drive"
+  },
+  "syncConnectFailed": {
+    "message": "Falha na conexão"
+  },
+  "syncDisconnected": {
+    "message": "Desconectado"
+  },
+  "syncBackingUp": {
+    "message": "Fazendo backup…"
+  },
+  "syncBackupUploaded": {
+    "message": "Backup enviado ao Drive"
+  },
+  "syncBackupDownloaded": {
+    "message": "Backup baixado (Drive não conectado)"
+  },
+  "syncBackupFailed": {
+    "message": "Falha no backup"
+  },
+  "syncRestoring": {
+    "message": "Restaurando…"
+  },
+  "syncRestored": {
+    "message": "Restaurado"
+  },
+  "syncRestoreFailed": {
+    "message": "Falha na restauração"
+  },
+  "syncNoBackups": {
+    "message": "Nenhum backup encontrado"
+  },
+  "syncLastBackup": {
+    "message": "Último backup"
+  },
+  "screenshot": {
+    "message": "Captura de tela",
+    "description": "Button that captures a live screenshot of the dial's page as its thumbnail"
+  },
+  "screenshotFailed": {
+    "message": "Falha na captura"
+  },
+  "createDialScreenshot": {
+    "message": "Usar captura da página como ícone",
+    "description": "Checkbox in the new-dial dialog to use a live page screenshot as the icon"
+  },
+  "screenshotFallback": {
+    "message": "Captura indisponível, usando imagens da página"
+  },
+  "encryptBackups": {
+    "message": "Criptografar backups"
+  },
+  "backupPassword": {
+    "message": "Senha do backup"
+  },
+  "backupPasswordPlaceholder": {
+    "message": "Frase secreta…"
+  },
+  "keepBackups": {
+    "message": "Manter backups"
+  },
+  "keepBackups3": {
+    "message": "3"
+  },
+  "keepBackups5": {
+    "message": "5"
+  },
+  "keepBackups10": {
+    "message": "10"
+  },
+  "restoreLocal": {
+    "message": "Restaurar snapshot local"
+  },
+  "wallpaperSourceUnsplash": {
+    "message": "Unsplash"
+  },
+  "wallpaperSourcePexels": {
+    "message": "Pexels"
+  },
+  "unsplashKey": {
+    "message": "Chave de API do Unsplash"
+  },
+  "pexelsKey": {
+    "message": "Chave de API do Pexels"
+  },
+  "apiKeyPlaceholder": {
+    "message": "Chave de API (opcional)"
+  },
+  "favoriteWallpaper": {
+    "message": "Favoritar papel de parede atual"
+  },
+  "wallpaperFavorited": {
+    "message": "Papel de parede favoritado"
+  },
+  "wallpaperUnfavorited": {
+    "message": "Papel de parede removido dos favoritos"
   }
 }
