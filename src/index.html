@@ -30,6 +30,9 @@
     
     <!-- Header controls container -->
     <div class="header-controls">
+        <div class="syncIcon" id="syncBtn" title="Sync to Google Drive">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z"/></svg>
+        </div>
         <div class="searchIcon" id="searchBtn">
             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
         </div>
@@ -243,6 +246,23 @@
             </div>
             <div class="formItem">
                 <button class="close" data-locale="cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- backup versions modal window -->
+<div class="modal" id="versionsModal">
+    <div class="modal-content" id="versionsModalContent">
+        <div class="tileForm">
+            <div id="versionsModalName"><strong data-locale="backupVersionsTitle">Backup Versions</strong><span class="close closeBtn">✕</span></div>
+            <div class="formItem"><label data-locale="backupVersionsHint">Restore saves a new Speed Dial folder and keeps your old dials. You can undo the last restore.</label></div>
+            <div class="formItem">
+                <div id="versionsList" class="versionsList"></div>
+                <button class="settingsLink settingsCtl" id="undoRestoreBtn" type="button" data-locale="undoLastRestore" style="display:none;margin-top:8px;">Undo last restore</button>
+            </div>
+            <div class="formItem">
+                <button class="close" data-locale="cancel" type="button">Cancel</button>
             </div>
         </div>
     </div>
@@ -608,105 +628,67 @@
             <hr>
             <div class='row'>
                 <div class='column'>
-                    <label data-locale="syncHeading">Backup &amp; Sync</label>
+                    <label data-locale="syncHeading">Google Drive Sync</label>
                 </div>
             </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="googleDrive">Google Drive</label>
+            <div class='syncPanel' id="syncPanel">
+                <div class='syncStatusRow'>
+                    <span id="syncAccountLabel" class="syncAccountLabel"></span>
+                    <button class="settingsLink settingsCtl" id="connectDriveBtn" type="button" data-locale="connectDrive">Connect…</button>
                 </div>
-                <div class='column controls'>
-                    <button class="button settingsCtl" id="connectDriveBtn" type="button" data-locale="connectDrive">Connect…</button>
+                <button class="button syncMainBtn settingsCtl" id="syncNowBtn" type="button" data-locale="syncNow">Sync now</button>
+                <div class='row'>
+                    <div class='column'>
+                        <label data-locale="autoSyncSimple">Sync automatically</label>
+                    </div>
+                    <div class='column controls'>
+                        <label class="switch">
+                            <input class="settingsCtl" id="autoSync" type="checkbox">
+                            <span class="slider round settingsCtl"></span>
+                        </label>
+                    </div>
                 </div>
+                <div class='row'>
+                    <div class='column controls' style="flex:1 1 100%;">
+                        <span id="syncStatus" class="syncStatus" data-locale="syncStatusIdle"></span>
+                    </div>
+                </div>
+                <button class="settingsLink settingsCtl" id="openVersionsBtn" type="button" data-locale="backupVersions">Backup versions…</button>
             </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="autoBackup">Auto Backup</label>
+            <details class="syncAdvanced">
+                <summary data-locale="syncAdvanced">Advanced (encryption / retention)</summary>
+                <div class='row'>
+                    <div class='column'>
+                        <label data-locale="encryptBackups">Encrypt Backups</label>
+                    </div>
+                    <div class='column controls'>
+                        <label class="switch">
+                            <input class="settingsCtl" id="encryptBackups" type="checkbox">
+                            <span class="slider round settingsCtl"></span>
+                        </label>
+                    </div>
                 </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input class="settingsCtl" id="autoBackup" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
+                <div class='row'>
+                    <div class='column'>
+                        <label data-locale="backupPassword">Backup Password</label>
+                    </div>
+                    <div class='column controls'>
+                        <input class="settingsCtl" id="backupPassword" type="password" autocomplete="off" data-locale-placeholder="backupPasswordPlaceholder" placeholder="Passphrase…">
+                    </div>
                 </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="autoBackupInterval">Backup Interval</label>
+                <div class='row'>
+                    <div class='column'>
+                        <label data-locale="keepBackups">Keep Backups</label>
+                    </div>
+                    <div class='column controls'>
+                        <select class="settingsCtl" id="keepBackups" name="keepBackups">
+                            <option value="10" data-locale="keepBackups10">10</option>
+                            <option value="30" data-locale="keepBackups30">30</option>
+                            <option value="60" data-locale="keepBackups60">60</option>
+                        </select>
+                    </div>
                 </div>
-                <div class='column controls'>
-                    <select class="settingsCtl" id="autoBackupInterval" name="autoBackupInterval">
-                        <option value="360" data-locale="backupInterval6h">Every 6 hours</option>
-                        <option value="1440" data-locale="backupIntervalDaily">Daily</option>
-                        <option value="10080" data-locale="backupIntervalWeekly">Weekly</option>
-                    </select>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="autoSync">Auto Sync Across Devices</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input class="settingsCtl" id="autoSync" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="encryptBackups">Encrypt Backups</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input class="settingsCtl" id="encryptBackups" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="backupPassword">Backup Password</label>
-                </div>
-                <div class='column controls'>
-                    <input class="settingsCtl" id="backupPassword" type="password" autocomplete="off" data-locale-placeholder="backupPasswordPlaceholder" placeholder="Passphrase…">
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="keepBackups">Keep Backups</label>
-                </div>
-                <div class='column controls'>
-                    <select class="settingsCtl" id="keepBackups" name="keepBackups">
-                        <option value="3" data-locale="keepBackups3">3</option>
-                        <option value="5" data-locale="keepBackups5">5</option>
-                        <option value="10" data-locale="keepBackups10">10</option>
-                    </select>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'></div>
-                <div class='column controls'>
-                    <button class="button settingsCtl" id="backupNowBtn" type="button" data-locale="backupNow">Backup Now</button>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'></div>
-                <div class='column controls'>
-                    <button class="button settingsCtl" id="restoreLatestBtn" type="button" data-locale="restoreLatest">Restore Latest Backup</button>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'></div>
-                <div class='column controls'>
-                    <button class="button settingsCtl" id="restoreLocalBtn" type="button" data-locale="restoreLocal">Restore Local Snapshot</button>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column controls' style="flex:1 1 100%;">
-                    <span id="syncStatus" class="syncStatus" data-locale="syncStatusIdle"></span>
-                </div>
-            </div>
+            </details>
 
             <hr>
             <div class='row'>

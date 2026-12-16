@@ -10,6 +10,10 @@ const THUMBNAIL_CANDIDATES_KEY_PREFIX = 'thumbnailCandidates:';
 // storage key holding the id of a bookmarks folder adopted as the speed dial root
 const SPEED_DIAL_FOLDER_KEY = 'speedDialFolderId';
 
+// guard: bookmark events triggered by our own sync/restore must not re-enter handlers
+let isApplyingSync = false;
+let syncInFlight = null;
+
 function isBookmarkFolder(node) {
     return !!node && !node.url && node.type !== 'separator';
 }
@@ -101,9 +105,9 @@ async function handleMessages(message, sender, sendResponse) {
 		case 'captureScreenshotForDial':
 			captureScreenshotForDial(message.data).then(r => respond(sendResponse, r));
 			break;
-		// --- sync / backup (Google Drive + multi-device) ---
-		case 'backupNow':
-			runBackupNow(message.data).then(r => respond(sendResponse, r));
+		// --- Google Drive sync / backup v2 (Google services only) ---
+		case 'syncNow':
+			syncNow().then(r => respond(sendResponse, r));
 			break;
 		case 'setAutoBackup':
 			setAutoBackup(message.data).then(r => respond(sendResponse, r));
@@ -114,20 +118,23 @@ async function handleMessages(message, sender, sendResponse) {
 		case 'disconnectDrive':
 			disconnectDrive().then(r => respond(sendResponse, r));
 			break;
-		case 'listBackups':
-			listDriveBackups().then(r => respond(sendResponse, r));
-			break;
-		case 'listLocalBackups':
-			listLocalBackups().then(r => respond(sendResponse, r));
-			break;
-		case 'restoreBackup':
-			restoreBackupFromDrive(message.data).then(r => respond(sendResponse, r));
-			break;
-		case 'restoreLocalBackup':
-			restoreLocalBackup(message.data).then(r => respond(sendResponse, r));
-			break;
 		case 'getSyncStatus':
 			getSyncStatus().then(r => respond(sendResponse, r));
+			break;
+		case 'listBackupVersions':
+			listBackupVersions().then(r => respond(sendResponse, r));
+			break;
+		case 'restoreVersion':
+			restoreVersion(message.data).then(r => respond(sendResponse, r));
+			break;
+		case 'downloadBackupVersion':
+			downloadBackupVersion(message.data).then(r => respond(sendResponse, r));
+			break;
+		case 'deleteBackupVersion':
+			deleteBackupVersion(message.data).then(r => respond(sendResponse, r));
+			break;
+		case 'undoLastRestore':
+			undoLastRestore().then(r => respond(sendResponse, r));
 			break;
 		// --- wallpaper rotation (open-source Picsum) ---
 		case 'setWallpaperSource':
@@ -165,6 +172,7 @@ function respond(sendResponse, value) {
 }
 
 async function handleBookmarkChanged(id, info) {
+	if (isApplyingSync) return;
 	// bookmark was just reordered; noop
 	if (info && !info.url && !info.title && info.parentId === info.oldParentId) {
 		return
@@ -223,6 +231,7 @@ async function handleBookmarkChanged(id, info) {
 }
 
 async function handleBookmarkRemoved(id, info) {
+	if (isApplyingSync) return;
 	scheduleAutoBackupAfterEdits();
 	if (info.node.url) {
 		// remove the thumbnail from local storage if no other bookmarks share this URL
@@ -588,7 +597,7 @@ async function handleInstalled(details) {
         if (isPreviousVersion(details.previousVersion, '3.15.0')) {
             // Check if user wants to see release notes
             try {
-                const result = await chrome.storage.sync.get('showReleaseNotes');
+                const result = await chrome.storage.local.get('showReleaseNotes');
                 // Default to true if setting doesn't exist (first time users)
                 const shouldShowReleaseNotes = result.showReleaseNotes !== false;
                 
@@ -638,12 +647,10 @@ async function handleInstalled(details) {
 // debounced auto-backup: fires once after a burst of bookmark edits settles
 let autoBackupDebounceTimer = null;
 function scheduleAutoBackupAfterEdits() {
-    if (!autoBackupDebounceTimer) {
-        clearTimeout(autoBackupDebounceTimer);
-    }
+    clearTimeout(autoBackupDebounceTimer);
     autoBackupDebounceTimer = setTimeout(() => {
         autoBackupDebounceTimer = null;
-        maybeRunAutoBackup();
+        maybeRunAutoSync();
     }, 30000);
 }
 
@@ -847,167 +854,635 @@ async function setupOffscreenDocument(path) {
 
 
 // ============================================================================
-// SYNC / BACKUP MODULE
+// SYNC / BACKUP MODULE v2 — Google-only (Drive API v3 + chrome.identity)
 // ----------------------------------------------------------------------------
-// Provides two independent but related features:
-//
-// 1. AUTO-BACKUP TO GOOGLE DRIVE — snapshots the speed-dial bookmarks, folders,
-//    settings and cached thumbnails into a single JSON document and uploads it
-//    to Google Drive (via chrome.identity + Drive REST v3). A debounced backup
-//    runs after bookmark edits and a periodic chrome.alarms backup keeps a
-//    rolling history even when the new-tab page is closed.
-//
-// 2. MULTI-DEVICE SYNC — settings are mirrored into chrome.storage.sync so they
-//    follow the signed-in browser profile. The newest Drive backup is also used
-//    as a cross-device restore point: on startup, if the remote snapshot is
-//    newer than the local one, the user can pull it down in one click (or it can
-//    be applied automatically when autoSync is enabled).
-//
-// NOTE: chrome.identity OAuth requires a real Google OAuth client id. Fill
-// "oauth2.client_id" in manifest.json (console.cloud.google.com → create an
-// OAuth client for a "Chrome App / Extension" and add the extension's ID).
-// Until then, backups gracefully fall back to downloading the JSON file.
+// - 只用 Google 服务：chrome.identity 授权 + 用户自己的 Google Drive（drive.file）
+// - 单一同步通道：不再使用 chrome.storage.sync 镜像设置
+// - 自动备份版本 + 时间线恢复 + 三模式（智能合并 / 恢复版本 / 上传覆盖）
+// - 3-way 合并基于上次同步的 base；冲突默认保留本地并计数
+// - 恢复版本会写入新的 Speed Dial 文件夹并把旧数据保留（可撤销）
 // ============================================================================
 
-const DRIVE_BACKUP_FOLDER_NAME = 'Speed Dial Backups';
-const DRIVE_BACKUP_FILE_PREFIX = 'yasd-backup-';
-const SYNC_SETTINGS_KEY = 'syncSettings';          // chrome.storage.local
-const LAST_BACKUP_KEY = 'lastBackup';              // chrome.storage.local
-const LAST_SYNC_PULL_KEY = 'lastSyncPull';         // chrome.storage.local
-const WALLPAPER_ROTATE_KEY = 'wallpaperRotate';    // chrome.storage.local
-const LOCAL_BACKUP_HISTORY_KEY = 'localBackupHistory'; // chrome.storage.local
+const DRIVE_BACKUP_FOLDER_NAME = 'Up Speed Dial Backups';
+const DRIVE_BACKUP_FILE_PREFIX = 'up-speed-dial-backup-';
+const LEGACY_DRIVE_BACKUP_FILE_PREFIX = 'yasd-backup-';
+const SYNC_SETTINGS_KEY = 'syncSettings';
+const LAST_BACKUP_KEY = 'lastBackup';
+const WALLPAPER_ROTATE_KEY = 'wallpaperRotate';
+const LOCAL_BACKUP_HISTORY_KEY = 'localBackupHistory';
+const SYNC_STATE_KEY = 'syncState';             // { lastSyncedAt, fileId, hash, forceUpload }
+const SYNC_BASE_KEY = 'syncBase';               // { tree, settings, thumbnails, prefs }
+const PRE_RESTORE_KEY = 'preRestoreBackup';     // 上一次恢复前的本地快照
+const DEVICE_ID_KEY = 'deviceId';
+const SNAPSHOT_FORMAT_VERSION = 4;
+const MAX_LOCAL_BACKUPS = 10;
+const AUTO_SYNC_PERIOD_MINUTES = 15;
+const KEEP_DAILY_DAYS = 30;
 
-// central constants so the new-tab UI and worker agree on names/limits
 const SYNC_DEFAULTS = {
-    autoBackup: false,
-    autoBackupIntervalMinutes: 60 * 24, // daily
     autoSync: false,
-    driveAuthorized: false,
     encryptBackups: false,
     backupPassword: '',
-    keepBackups: 5,
+    keepBackups: 30,
+    // legacy fields kept for backward compatibility of stored config
+    autoBackup: false,
+    autoBackupIntervalMinutes: 60 * 24,
+    driveAuthorized: false,
 };
-
-const MAX_LOCAL_BACKUPS = 5;
 
 function getNowIso() {
     return new Date().toISOString();
 }
 
 function getSyncConfig() {
-    return chrome.storage.local.get(SYNC_SETTINGS_KEY).then(stored => ({ ...SYNC_DEFAULTS, ...(stored[SYNC_SETTINGS_KEY] || {}) }));
+    return chrome.storage.local.get(SYNC_SETTINGS_KEY)
+        .then(stored => {
+            const cfg = { ...SYNC_DEFAULTS, ...(stored[SYNC_SETTINGS_KEY] || {}) };
+            if (!(Number(cfg.keepBackups) >= 10)) cfg.keepBackups = 30;
+            return cfg;
+        });
 }
 
-// wrap a snapshot for storage/upload, encrypting when the user opted in
-async function prepareBackupPayload(snapshot) {
-    const cfg = await getSyncConfig();
-    const exportedAt = snapshot.yasd?.exportedAt || getNowIso();
-    if (cfg.encryptBackups && cfg.backupPassword) {
-        return { payload: await encryptJson(snapshot, cfg.backupPassword), encrypted: true, exportedAt };
-    }
-    return { payload: snapshot, encrypted: false, exportedAt };
+async function getSyncState() {
+    const stored = await chrome.storage.local.get(SYNC_STATE_KEY);
+    return stored[SYNC_STATE_KEY] || {};
 }
 
-// unwrap a stored/remote payload, decrypting when it is an encrypted envelope
-async function parseBackupPayload(payload, passwordOverride) {
-    if (isEncryptedEnvelope(payload)) {
-        const cfg = await getSyncConfig();
-        const passphrase = passwordOverride || cfg.backupPassword;
-        if (!passphrase) throw new Error('encrypted backup requires a passphrase');
-        return decryptJson(payload, passphrase);
-    }
-    return payload;
+async function getDeviceId() {
+    const stored = await chrome.storage.local.get(DEVICE_ID_KEY);
+    if (stored[DEVICE_ID_KEY]) return stored[DEVICE_ID_KEY];
+    const id = (typeof crypto.randomUUID === 'function')
+        ? crypto.randomUUID()
+        : 'dev-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    await chrome.storage.local.set({ [DEVICE_ID_KEY]: id });
+    return id;
 }
 
-// keep at most `keep` files in Drive, deleting the oldest beyond the limit
-async function pruneDriveBackups(token, keep) {
-    const q = encodeURIComponent(`name contains '${DRIVE_BACKUP_FILE_PREFIX}' and mimeType = 'application/json' and trashed = false`);
-    const res = await driveApiFetch(`files?q=${q}&orderBy=createdTime desc&pageSize=50&fields=files(id,createdTime)`, token);
-    if (!res.ok) return;
-    const data = await res.json();
-    const files = data.files || [];
-    for (const file of files.slice(keep)) {
-        await driveApiFetch(`files/${file.id}`, token, { method: 'DELETE' }).catch(() => {});
-    }
-}
-
-// local rolling snapshot history (offline safety net + quick restore)
-async function saveLocalSnapshot(payload) {
-    const stored = await chrome.storage.local.get(LOCAL_BACKUP_HISTORY_KEY);
-    const history = Array.isArray(stored[LOCAL_BACKUP_HISTORY_KEY]) ? stored[LOCAL_BACKUP_HISTORY_KEY] : [];
-    history.unshift({ at: getNowIso(), payload });
-    await chrome.storage.local.set({ [LOCAL_BACKUP_HISTORY_KEY]: history.slice(0, MAX_LOCAL_BACKUPS) });
+function getDeviceName() {
+    const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+    let os = 'Unknown OS';
+    if (/Mac OS X|Macintosh/.test(ua)) os = 'macOS';
+    else if (/Windows/.test(ua)) os = 'Windows';
+    else if (/CrOS/.test(ua)) os = 'ChromeOS';
+    else if (/Linux/.test(ua)) os = 'Linux';
+    let browser = 'Chrome';
+    if (/Edg\//.test(ua)) browser = 'Edge';
+    else if (/Firefox\//.test(ua)) browser = 'Firefox';
+    else if (/OPR\//.test(ua)) browser = 'Opera';
+    return `${os} · ${browser}`;
 }
 
 // ---------------------------------------------------------------------------
-// snapshot building (reuses the same on-disk shape as the manual export)
+// pure helpers: stable hash
 // ---------------------------------------------------------------------------
-async function buildBackupSnapshot() {
-    const folderId = await getSpeedDialFolderId();
+function stableStringify(value) {
+    if (value === null || typeof value !== 'object') return JSON.stringify(value);
+    if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';
+    const keys = Object.keys(value).filter(k => value[k] !== undefined).sort();
+    return '{' + keys.map(k => JSON.stringify(k) + ':' + stableStringify(value[k])).join(',') + '}';
+}
 
-    const snapshot = {
-        yasd: {
-            version: 3,
-            bookmarks: [],
-            folders: [],
-            settings: {},
-            wallpaperSrc: 'img/bg.jpg',
-            dials: [],
-            exportedAt: getNowIso(),
+function serializeValue(v) {
+    return v === undefined ? '\u0000undefined' : stableStringify(v);
+}
+
+function valuesEqual(a, b) {
+    return serializeValue(a) === serializeValue(b);
+}
+
+async function sha256Hex(text) {
+    const bytes = new TextEncoder().encode(text);
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---------------------------------------------------------------------------
+// snapshot model
+// ---------------------------------------------------------------------------
+function bookmarkNodeToTree(node) {
+    if (!node || node.type === 'separator') return null;
+    if (node.url) {
+        return { type: 'bookmark', title: node.title || '', url: node.url };
+    }
+    return {
+        type: 'folder',
+        title: node.title || '',
+        children: (node.children || []).map(bookmarkNodeToTree).filter(Boolean),
+    };
+}
+
+function collectUrlsFromTree(node, set) {
+    if (!node) return;
+    if (node.type === 'bookmark') {
+        if (node.url) set.add(node.url);
+        return;
+    }
+    for (const child of node.children || []) collectUrlsFromTree(child, set);
+}
+
+function countSnapshot(snapshot) {
+    let dials = 0, folders = 0;
+    const walk = (node) => {
+        if (!node) return;
+        if (node.type === 'bookmark') { dials++; return; }
+        for (const child of node.children || []) {
+            if (child.type === 'folder') folders++;
+            walk(child);
         }
     };
+    walk(snapshot.tree);
+    return { dials, folders };
+}
 
-    const [root] = await chrome.bookmarks.getSubTree(folderId).catch(() => []);
-    const children = root?.children || [];
+function snapshotContent(snapshot) {
+    return {
+        tree: snapshot.tree || { type: 'folder', title: 'Speed Dial', children: [] },
+        settings: snapshot.settings || {},
+        thumbnails: snapshot.thumbnails || {},
+        prefs: snapshot.prefs || {},
+    };
+}
 
-    function exportNodes(nodes, parentFolderId = null) {
-        for (const node of nodes || []) {
-            if (node.url) {
-                snapshot.yasd.bookmarks.push({
-                    id: node.id,
-                    title: node.title,
-                    url: node.url,
-                    index: node.index,
-                    folderid: parentFolderId || folderId
-                });
-            } else {
-                snapshot.yasd.folders.push({
-                    id: node.id,
-                    title: node.title,
-                    index: node.index,
-                    parentFolderid: parentFolderId
-                });
-                exportNodes(node.children || [], node.id);
-            }
-        }
+async function computeSnapshotHash(snapshot) {
+    return sha256Hex(stableStringify(snapshotContent(snapshot)));
+}
+
+function normalizeSnapshotObject(snapshot) {
+    const out = {
+        app: 'up-speed-dial',
+        formatVersion: SNAPSHOT_FORMAT_VERSION,
+        createdAt: snapshot.createdAt || getNowIso(),
+        deviceId: snapshot.deviceId || '',
+        deviceName: snapshot.deviceName || '',
+        settings: snapshot.settings && typeof snapshot.settings === 'object' ? snapshot.settings : {},
+        tree: snapshot.tree && typeof snapshot.tree === 'object' ? snapshot.tree : { type: 'folder', title: 'Speed Dial', children: [] },
+        thumbnails: snapshot.thumbnails && typeof snapshot.thumbnails === 'object' ? snapshot.thumbnails : {},
+        prefs: snapshot.prefs && typeof snapshot.prefs === 'object' ? snapshot.prefs : {},
+    };
+    out.counts = countSnapshot(out);
+    return out;
+}
+
+function convertLegacyYasdToV4(yasd) {
+    const folders = Array.isArray(yasd.folders) ? yasd.folders : [];
+    const bookmarks = Array.isArray(yasd.bookmarks) ? yasd.bookmarks : [];
+    const folderIds = new Set(folders.map(f => String(f.id)));
+    const childFolders = new Map();
+    const childBookmarks = new Map();
+
+    function push(map, key, val) {
+        const k = key === null || key === undefined ? 'ROOT' : String(key);
+        if (!map.has(k)) map.set(k, []);
+        map.get(k).push(val);
     }
-    exportNodes(children);
-
-    const items = await chrome.storage.local.get(null);
-    for (const [key, value] of Object.entries(items || {})) {
-        if (key === 'settings') {
-            snapshot.yasd.settings = { ...value };
-        } else if (key === 'wallpaperSrc') {
-            snapshot.yasd.wallpaperSrc = value || 'img/bg.jpg';
-        } else if (key.startsWith('http') || key.startsWith('file:') || key.startsWith('chrome:')) {
-            const thumbnails = [];
-            const thumbnail = getSelectedThumbnail(value);
-            if (thumbnail) thumbnails.push(thumbnail);
-            snapshot.yasd.dials.push({
-                [key]: {
-                    thumbnails,
-                    thumbIndex: 0,
-                    bgColor: value.bgColor
-                }
-            });
-        }
+    for (const f of folders) {
+        const parentKey = (f.parentFolderid === null || f.parentFolderid === undefined || !folderIds.has(String(f.parentFolderid)))
+            ? 'ROOT' : String(f.parentFolderid);
+        push(childFolders, parentKey, f);
+    }
+    for (const b of bookmarks) {
+        const fk = b.folderid === null || b.folderid === undefined ? 'ROOT' : String(b.folderid);
+        const parentKey = folderIds.has(fk) ? fk : 'ROOT';
+        push(childBookmarks, parentKey, b);
     }
 
+    function buildChildren(parentKey) {
+        const fs = (childFolders.get(parentKey) || []).slice().sort((a, b) => (a.index || 0) - (b.index || 0));
+        const bs = (childBookmarks.get(parentKey) || []).slice().sort((a, b) => (a.index || 0) - (b.index || 0));
+        const out = [];
+        for (const f of fs) {
+            out.push({ type: 'folder', title: f.title || '', children: buildChildren(String(f.id)) });
+        }
+        for (const b of bs) {
+            if (b.url) out.push({ type: 'bookmark', title: b.title || b.url, url: b.url });
+        }
+        return out;
+    }
+
+    const snapshot = {
+        app: 'up-speed-dial',
+        formatVersion: SNAPSHOT_FORMAT_VERSION,
+        createdAt: yasd.exportedAt || getNowIso(),
+        settings: yasd.settings || {},
+        tree: { type: 'folder', title: 'Speed Dial', children: buildChildren('ROOT') },
+        thumbnails: {},
+        prefs: {},
+    };
+    for (const dial of (yasd.dials || [])) {
+        const entry = Object.entries(dial)[0];
+        if (!entry) continue;
+        const [url, data] = entry;
+        if (!url || !data) continue;
+        const list = Array.isArray(data.thumbnails) ? data.thumbnails : [];
+        const selected = data.thumbnails && data.thumbnails[data.thumbIndex || 0] ? data.thumbnails[data.thumbIndex || 0] : (list[0] || null);
+        snapshot.thumbnails[url] = {
+            thumbnail: selected,
+            bgColor: data.bgColor || null,
+            candidates: list.filter(t => t && t !== selected),
+        };
+    }
     return snapshot;
 }
 
+async function parseSnapshot(raw) {
+    if (!raw || typeof raw !== 'object') throw new Error('invalid backup');
+    if (raw.app === 'up-speed-dial' && raw.tree && Number(raw.formatVersion) >= 4) {
+        return normalizeSnapshotObject(raw);
+    }
+    if (raw.yasd) {
+        return normalizeSnapshotObject(convertLegacyYasdToV4(raw.yasd));
+    }
+    throw new Error('unsupported backup format');
+}
+
+async function buildLocalSnapshot() {
+    const folderId = await getSpeedDialFolderId();
+    const [root] = await chrome.bookmarks.getSubTree(folderId).catch(() => []);
+    const children = (root?.children || []).map(bookmarkNodeToTree).filter(Boolean);
+    const tree = { type: 'folder', title: root?.title || 'Speed Dial', children };
+    const items = await chrome.storage.local.get(null);
+    const urls = new Set();
+    collectUrlsFromTree(tree, urls);
+    const thumbnails = {};
+    for (const url of urls) {
+        const stored = items[url];
+        if (!stored) continue;
+        const selected = getSelectedThumbnail(stored);
+        const candidates = items[getThumbnailCandidatesKey(url)]?.thumbnails || [];
+        const entry = {
+            thumbnail: selected || null,
+            bgColor: stored.bgColor || null,
+            candidates: Array.isArray(candidates) ? candidates.filter(t => t && t !== selected) : [],
+        };
+        if (entry.thumbnail || entry.candidates.length) thumbnails[url] = entry;
+    }
+    const settings = { ...(items.settings || {}) };
+    delete settings.currentFolder;
+    delete settings.wallpaperSrc;
+
+    const snapshot = {
+        app: 'up-speed-dial',
+        formatVersion: SNAPSHOT_FORMAT_VERSION,
+        createdAt: getNowIso(),
+        deviceId: await getDeviceId(),
+        deviceName: getDeviceName(),
+        settings,
+        tree,
+        thumbnails,
+        prefs: { wallpaperRotate: items.wallpaperRotate || null },
+    };
+    return normalizeSnapshotObject(snapshot);
+}
+
 // ---------------------------------------------------------------------------
-// Google Drive OAuth + REST helpers
+// 3-way merge (base = last synced content)
+// ---------------------------------------------------------------------------
+function treeToModel(tree) {
+    const bookmarks = new Map(); // url -> { title, path }
+    const folders = new Map();   // pathKey -> { path }
+    function walk(node, path) {
+        for (const child of node.children || []) {
+            if (child.type === 'bookmark') {
+                if (child.url && !bookmarks.has(child.url)) {
+                    bookmarks.set(child.url, { title: child.title || '', path: path.slice() });
+                }
+            } else if (child.type === 'folder') {
+                const p = [...path, child.title || ''];
+                const k = JSON.stringify(p);
+                if (!folders.has(k)) folders.set(k, { path: p });
+                walk(child, p);
+            }
+        }
+    }
+    walk(tree, []);
+    return { bookmarks, folders };
+}
+
+function getChildOrder(tree) {
+    const map = new Map();
+    function walk(node, path) {
+        const parentKey = JSON.stringify(path);
+        const order = [];
+        for (const child of node.children || []) {
+            if (child.type === 'bookmark' && child.url) {
+                order.push('d:' + child.url);
+            } else if (child.type === 'folder') {
+                const p = [...path, child.title || ''];
+                order.push('f:' + JSON.stringify(p));
+                walk(child, p);
+            }
+        }
+        map.set(parentKey, order);
+    }
+    walk(tree, []);
+    return map;
+}
+
+function pushMapArray(map, key, val) {
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(val);
+}
+
+function buildMergedTree(bookmarks, folders, orderMaps) {
+    const folderByParent = new Map();
+    const bookmarksByParent = new Map();
+    for (const [k, f] of folders) {
+        const parentKey = JSON.stringify(f.path.slice(0, -1));
+        pushMapArray(folderByParent, parentKey, k);
+    }
+    for (const [url, bm] of bookmarks) {
+        const parentKey = JSON.stringify(bm.path || []);
+        pushMapArray(bookmarksByParent, parentKey, url);
+    }
+    function orderedChildren(path) {
+        const pk = JSON.stringify(path);
+        const fKeys = folderByParent.get(pk) || [];
+        const uKeys = bookmarksByParent.get(pk) || [];
+        const desired = new Set([...fKeys.map(k => 'f:' + k), ...uKeys.map(u => 'd:' + u)]);
+        const order = [];
+        const seen = new Set();
+        for (const map of orderMaps) {
+            for (const key of (map.get(pk) || [])) {
+                if (desired.has(key) && !seen.has(key)) {
+                    order.push(key);
+                    seen.add(key);
+                }
+            }
+        }
+        for (const key of desired) {
+            if (!seen.has(key)) order.push(key);
+        }
+        return order;
+    }
+    function nodeFor(key) {
+        if (key.startsWith('d:')) {
+            const url = key.slice(2);
+            const bm = bookmarks.get(url);
+            return { type: 'bookmark', title: bm?.title || url, url };
+        }
+        const fk = key.slice(2);
+        const f = folders.get(fk);
+        const path = f ? f.path : [];
+        return { type: 'folder', title: path[path.length - 1] || '', children: orderedChildren(path).map(nodeFor) };
+    }
+    return { type: 'folder', title: 'Speed Dial', children: orderedChildren([]).map(nodeFor) };
+}
+
+function merge3Value(baseVal, localVal, remoteVal, stats, countConflicts = true) {
+    if (valuesEqual(localVal, remoteVal)) return localVal;
+    if (valuesEqual(localVal, baseVal)) return remoteVal;
+    if (valuesEqual(remoteVal, baseVal)) return localVal;
+    if (countConflicts && stats) stats.conflicts++;
+    return localVal; // 冲突：保留本地
+}
+
+function mergeSnapshots(local, remote, base) {
+    const stats = { conflicts: 0 };
+    const L = treeToModel(local.tree);
+    const R = treeToModel(remote.tree);
+    const B = base ? treeToModel(base.tree) : { bookmarks: new Map(), folders: new Map() };
+
+    const mergedBookmarks = new Map();
+    const allUrls = new Set([...L.bookmarks.keys(), ...R.bookmarks.keys(), ...B.bookmarks.keys()]);
+    for (const url of allUrls) {
+        const b = B.bookmarks.get(url);
+        const l = L.bookmarks.get(url);
+        const r = R.bookmarks.get(url);
+        const bv = b ? { title: b.title, path: b.path } : undefined;
+        const lv = l ? { title: l.title, path: l.path } : undefined;
+        const rv = r ? { title: r.title, path: r.path } : undefined;
+        const merged = merge3Value(bv, lv, rv, stats);
+        if (merged) mergedBookmarks.set(url, merged);
+    }
+
+    const mergedFolders = new Map();
+    const allFolderKeys = new Set([...L.folders.keys(), ...R.folders.keys(), ...B.folders.keys()]);
+    for (const k of allFolderKeys) {
+        const present = merge3Value(
+            B.folders.has(k) ? true : undefined,
+            L.folders.has(k) ? true : undefined,
+            R.folders.has(k) ? true : undefined,
+            stats,
+            false
+        );
+        if (present) mergedFolders.set(k, { path: JSON.parse(k) });
+    }
+    function ensurePath(path) {
+        for (let i = 1; i <= (path || []).length; i++) {
+            const p = path.slice(0, i);
+            mergedFolders.set(JSON.stringify(p), { path: p });
+        }
+    }
+    for (const bm of mergedBookmarks.values()) ensurePath(bm.path || []);
+    for (const f of [...mergedFolders.values()]) ensurePath(f.path);
+
+    const orderMaps = [getChildOrder(local.tree), getChildOrder(remote.tree)];
+    if (base && base.tree) orderMaps.push(getChildOrder(base.tree));
+    const tree = buildMergedTree(mergedBookmarks, mergedFolders, orderMaps);
+
+    let settings;
+    if (!base) {
+        settings = { ...(local.settings || {}), ...(remote.settings || {}) };
+    } else {
+        settings = merge3Value(base.settings || {}, local.settings || {}, remote.settings || {}, stats);
+    }
+
+    const thumbnails = {};
+    for (const url of mergedBookmarks.keys()) {
+        const bT = base?.thumbnails?.[url];
+        const lT = local.thumbnails?.[url];
+        const rT = remote.thumbnails?.[url];
+        let t;
+        if (!base) t = lT !== undefined ? lT : rT;
+        else t = merge3Value(bT, lT, rT, stats, false);
+        if (t) thumbnails[url] = t;
+    }
+
+    let prefs;
+    if (!base) {
+        prefs = { ...(local.prefs || {}), ...(remote.prefs || {}) };
+    } else {
+        prefs = merge3Value(base.prefs || {}, local.prefs || {}, remote.prefs || {}, stats);
+    }
+
+    const snapshot = normalizeSnapshotObject({
+        app: 'up-speed-dial',
+        formatVersion: SNAPSHOT_FORMAT_VERSION,
+        createdAt: getNowIso(),
+        deviceId: local.deviceId || remote.deviceId || '',
+        deviceName: local.deviceName || remote.deviceName || '',
+        settings,
+        tree,
+        thumbnails,
+        prefs: prefs || {},
+    });
+    return { snapshot, stats };
+}
+
+// ---------------------------------------------------------------------------
+// apply merged snapshot to local bookmarks (reconcile in place)
+// ---------------------------------------------------------------------------
+function collectFolderPaths(tree) {
+    const map = new Map();
+    function walk(node, path) {
+        for (const child of node.children || []) {
+            if (child.type === 'folder') {
+                const p = [...path, child.title || ''];
+                const k = JSON.stringify(p);
+                if (!map.has(k)) map.set(k, p);
+                walk(child, p);
+            }
+        }
+    }
+    walk(tree, []);
+    return map;
+}
+
+async function reconcileTree(rootId, desiredTree) {
+    const [root] = await chrome.bookmarks.getSubTree(rootId);
+    if (!root) throw new Error('speed dial folder missing');
+
+    const existingFolders = new Map();
+    const existingBookmarks = new Map();
+    function walk(node, path) {
+        for (const kid of (node.children || [])) {
+            if (kid.url) {
+                if (!existingBookmarks.has(kid.url)) existingBookmarks.set(kid.url, []);
+                existingBookmarks.get(kid.url).push(kid);
+            } else if (kid.type !== 'separator') {
+                const p = [...path, kid.title || ''];
+                const k = JSON.stringify(p);
+                if (!existingFolders.has(k)) existingFolders.set(k, kid);
+                walk(kid, p);
+            }
+        }
+    }
+    walk(root, []);
+
+    const desiredFolderPaths = collectFolderPaths(desiredTree);
+    const folderIdByPath = new Map();
+    const desiredFolderIds = new Set();
+    const desiredBookmarkIds = new Set();
+
+    const sortedPaths = [...desiredFolderPaths.entries()].sort((a, b) => a[1].length - b[1].length);
+    for (const [pathKey, path] of sortedPaths) {
+        let id;
+        const existing = existingFolders.get(pathKey);
+        if (existing) {
+            id = existing.id;
+        } else {
+            const parentPath = path.slice(0, -1);
+            const parentKey = JSON.stringify(parentPath);
+            const parentId = parentPath.length === 0 ? rootId : folderIdByPath.get(parentKey);
+            const created = await chrome.bookmarks.create({
+                parentId: parentId || rootId,
+                title: path[path.length - 1] || '',
+            });
+            id = created.id;
+        }
+        folderIdByPath.set(pathKey, id);
+        desiredFolderIds.add(id);
+    }
+
+    async function place(parentId, path, children) {
+        let index = 0;
+        for (const child of children || []) {
+            if (child.type === 'folder') {
+                const p = [...path, child.title || ''];
+                const k = JSON.stringify(p);
+                const id = folderIdByPath.get(k);
+                if (!id) continue;
+                const current = await chrome.bookmarks.get(id).catch(() => []);
+                if (current[0] && current[0].parentId !== parentId) {
+                    await chrome.bookmarks.move(id, { parentId });
+                }
+                const desiredTitle = child.title || '';
+                const curTitle = current[0]?.title;
+                if (curTitle !== desiredTitle) await chrome.bookmarks.update(id, { title: desiredTitle });
+                await place(id, p, child.children);
+                await chrome.bookmarks.move(id, { parentId, index });
+                index++;
+            } else if (child.type === 'bookmark' && child.url) {
+                const candidates = existingBookmarks.get(child.url) || [];
+                let node = candidates.find(n => !desiredBookmarkIds.has(n.id) && n.parentId === parentId)
+                    || candidates.find(n => !desiredBookmarkIds.has(n.id));
+                if (!node) {
+                    node = await chrome.bookmarks.create({ parentId, title: child.title || child.url, url: child.url });
+                    if (!existingBookmarks.has(child.url)) existingBookmarks.set(child.url, []);
+                    existingBookmarks.get(child.url).push(node);
+                } else {
+                    if (node.parentId !== parentId) {
+                        const moved = await chrome.bookmarks.move(node.id, { parentId });
+                        node = { ...node, ...moved };
+                    }
+                    const desiredTitle = child.title || '';
+                    if (desiredTitle && node.title !== desiredTitle) {
+                        await chrome.bookmarks.update(node.id, { title: desiredTitle });
+                    }
+                }
+                desiredBookmarkIds.add(node.id);
+                await chrome.bookmarks.move(node.id, { parentId, index });
+                index++;
+            }
+        }
+    }
+    await place(rootId, [], desiredTree.children || []);
+
+    function containsDesired(node) {
+        if (desiredFolderIds.has(node.id) || desiredBookmarkIds.has(node.id)) return true;
+        return (node.children || []).some(containsDesired);
+    }
+    async function cleanup(node) {
+        for (const kid of (node.children || []).slice()) {
+            if (kid.url) {
+                if (!desiredBookmarkIds.has(kid.id)) await chrome.bookmarks.remove(kid.id).catch(() => {});
+            } else if (kid.type !== 'separator') {
+                if (desiredFolderIds.has(kid.id)) {
+                    await cleanup(kid);
+                } else {
+                    const [sub] = await chrome.bookmarks.getSubTree(kid.id).catch(() => []);
+                    if (!sub) continue;
+                    if (containsDesired(sub)) await cleanup(sub);
+                    else await chrome.bookmarks.removeTree(kid.id).catch(() => {});
+                }
+            }
+        }
+    }
+    const [fresh] = await chrome.bookmarks.getSubTree(rootId);
+    await cleanup(fresh);
+}
+
+async function applyThumbnailsToStorage(thumbnails) {
+    const updates = {};
+    for (const [url, t] of Object.entries(thumbnails || {})) {
+        if (!url || !t) continue;
+        updates[url] = { thumbnail: t.thumbnail || null, bgColor: t.bgColor || null };
+        updates[getThumbnailCandidatesKey(url)] = { thumbnails: t.candidates || [] };
+    }
+    if (Object.keys(updates).length) await chrome.storage.local.set(updates);
+}
+
+async function applyMergedSnapshotToLocal(snapshot) {
+    const folderId = await getSpeedDialFolderId();
+    isApplyingSync = true;
+    try {
+        await reconcileTree(folderId, snapshot.tree);
+        const stored = await chrome.storage.local.get('settings');
+        const localSettings = stored.settings || {};
+        const nextSettings = { ...(snapshot.settings || {}) };
+        if (localSettings.currentFolder) nextSettings.currentFolder = localSettings.currentFolder;
+        await chrome.storage.local.set({ settings: nextSettings });
+        if (snapshot.prefs && snapshot.prefs.wallpaperRotate) {
+            await chrome.storage.local.set({ wallpaperRotate: snapshot.prefs.wallpaperRotate });
+        }
+        await applyThumbnailsToStorage(snapshot.thumbnails);
+    } finally {
+        isApplyingSync = false;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Google Drive helpers (Google-only)
 // ---------------------------------------------------------------------------
 async function getDriveAccessToken(interactive) {
     return new Promise((resolve, reject) => {
@@ -1022,212 +1497,316 @@ async function getDriveAccessToken(interactive) {
     });
 }
 
+async function removeCachedToken(token) {
+    return new Promise(resolve => {
+        chrome.identity.removeCachedAuthToken({ token }, () => resolve());
+    });
+}
+
 async function revokeDriveAccessToken() {
     return new Promise((resolve) => {
         chrome.identity.getAuthToken({ interactive: false }, token => {
             if (token) {
                 chrome.identity.removeCachedAuthToken({ token }, () => resolve());
-            } else {
-                resolve();
-            }
+            } else resolve();
         });
     });
 }
 
 async function driveApiFetch(path, token, options = {}) {
-    const res = await fetch(`https://www.googleapis.com/drive/v3/${path}`, {
+    return fetch(`https://www.googleapis.com/drive/v3/${path}`, {
         ...options,
         headers: {
             'Authorization': `Bearer ${token}`,
             ...(options.headers || {}),
-        }
+        },
     });
+}
+
+async function driveRequest(path, options = {}, opts = {}) {
+    const interactive = !!opts.interactive;
+    let token = await getDriveAccessToken(interactive);
+    let res = await driveApiFetch(path, token, options);
+    if (res.status === 401) {
+        await removeCachedToken(token);
+        token = await getDriveAccessToken(interactive);
+        res = await driveApiFetch(path, token, options);
+    }
     return res;
 }
 
-// find (or create) the app-scoped backup folder, so uploads never touch other files
-async function ensureDriveBackupFolder(token) {
-    const q = encodeURIComponent(`name = '${DRIVE_BACKUP_FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
-    const list = await driveApiFetch(`files?q=${q}&pageSize=1&fields=files(id,name)`, token);
-    if (!list.ok) throw new Error(`drive list failed: ${list.status}`);
+async function driveUpload(path, makeBody, interactive = false) {
+    let token = await getDriveAccessToken(interactive);
+    let res = await driveApiFetch(path, token, { method: 'POST', body: makeBody() });
+    if (res.status === 401) {
+        await removeCachedToken(token);
+        token = await getDriveAccessToken(interactive);
+        res = await driveApiFetch(path, token, { method: 'POST', body: makeBody() });
+    }
+    return res;
+}
 
+async function ensureDriveBackupFolder() {
+    const q = encodeURIComponent(`name = '${DRIVE_BACKUP_FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+    const list = await driveRequest(`files?q=${q}&pageSize=1&fields=files(id,name)`);
+    if (!list.ok) throw new Error(`drive list failed: ${list.status}`);
     const data = await list.json();
     if (data.files && data.files.length) return data.files[0].id;
 
-    const create = await driveApiFetch('files', token, {
+    const create = await driveRequest('files', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            name: DRIVE_BACKUP_FOLDER_NAME,
-            mimeType: 'application/vnd.google-apps.folder',
-        })
+        body: JSON.stringify({ name: DRIVE_BACKUP_FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' }),
     });
     if (!create.ok) throw new Error(`drive folder create failed: ${create.status}`);
     const folder = await create.json();
     return folder.id;
 }
 
-async function uploadPayloadToDrive(payload, exportedAt) {
-    const token = await getDriveAccessToken(true);
-    const folderId = await ensureDriveBackupFolder(token);
-    const cfg = await getSyncConfig();
+async function listDriveBackupFiles() {
+    const q = encodeURIComponent(`(name contains '${DRIVE_BACKUP_FILE_PREFIX}' or name contains '${LEGACY_DRIVE_BACKUP_FILE_PREFIX}') and trashed = false`);
+    const res = await driveRequest(`files?q=${q}&orderBy=createdTime desc&pageSize=100&fields=files(id,name,createdTime,size,appProperties)`);
+    if (!res.ok) throw new Error(`drive list failed: ${res.status}`);
+    const data = await res.json();
+    return data.files || [];
+}
 
-    const filename = `${DRIVE_BACKUP_FILE_PREFIX}${String(exportedAt).replace(/[:.]/g, '-')}.json`;
-    const metadata = {
-        name: filename,
-        mimeType: 'application/json',
-        parents: [folderId],
+function mapDriveFile(file) {
+    const props = file.appProperties || {};
+    return {
+        id: file.id,
+        name: file.name,
+        createdTime: file.createdTime,
+        size: Number(file.size || 0),
+        deviceName: props.deviceName || '',
+        deviceId: props.deviceId || '',
+        dials: Number(props.dials || 0),
+        folders: Number(props.folders || 0),
+        legacy: !file.appProperties,
+        encrypted: props.encrypted === 'true',
+        payloadHash: props.payloadHash || '',
+        formatVersion: props.formatVersion ? Number(props.formatVersion) : 0,
     };
-    const body = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-    const form = new FormData();
-    form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
-    form.append('file', body);
-
-    const res = await driveApiFetch('files?uploadType=multipart', token, {
-        method: 'POST',
-        body: form,
-    });
-    if (!res.ok) throw new Error(`drive upload failed: ${res.status}`);
-
-    // versioning: drop the oldest backups beyond the configured retention window
-    await pruneDriveBackups(token, Math.max(1, Number(cfg.keepBackups) || 5));
-    return res.json();
 }
 
-async function listDriveBackups() {
-    try {
-        const token = await getDriveAccessToken(false);
-        const q = encodeURIComponent(`name contains '${DRIVE_BACKUP_FILE_PREFIX}' and mimeType = 'application/json' and trashed = false`);
-        const res = await driveApiFetch(`files?q=${q}&orderBy=createdTime desc&pageSize=20&fields=files(id,name,createdTime,size)`, token);
-        if (!res.ok) throw new Error(`drive list failed: ${res.status}`);
-        const data = await res.json();
-        return { ok: true, files: data.files || [] };
-    } catch (err) {
-        return { ok: false, authorized: false, error: String(err.message || err) };
-    }
-}
-
-async function downloadDriveBackup(fileId, token) {
-    const res = await driveApiFetch(`files/${fileId}?alt=media`, token);
+async function getDriveFileText(fileId) {
+    const res = await driveRequest(`files/${fileId}?alt=media`);
     if (!res.ok) throw new Error(`drive download failed: ${res.status}`);
     return res.text();
 }
 
-// ---------------------------------------------------------------------------
-// restore: apply a snapshot without clobbering unrelated bookmarks
-// ---------------------------------------------------------------------------
-async function applySnapshotToBookmarks(snapshot) {
-    const yasd = snapshot.yasd || {};
-    const folderId = await getSpeedDialFolderId();
-
-    // 1. restore folders, remembering new ids by their old id
-    const folderIdMap = new Map();
-    const folders = (yasd.folders || []).sort((a, b) => (a.index || 0) - (b.index || 0));
-    for (const folder of folders) {
-        const created = await chrome.bookmarks.create({ parentId: folderId, title: folder.title });
-        folderIdMap.set(folder.id, created.id);
+async function uploadPayloadToDrive(payload, exportedAt, props = {}) {
+    const folderId = await ensureDriveBackupFolder();
+    const filename = `${DRIVE_BACKUP_FILE_PREFIX}${String(exportedAt).replace(/[:.]/g, '-')}.json`;
+    const appProperties = {};
+    for (const [k, v] of Object.entries(props)) {
+        if (v !== undefined && v !== null) appProperties[k] = String(v).slice(0, 120);
     }
+    const metadata = { name: filename, mimeType: 'application/json', parents: [folderId], appProperties };
+    const makeBody = () => {
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+        form.append('file', new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+        return form;
+    };
+    const res = await driveUpload('files?uploadType=multipart', makeBody, true);
+    if (!res.ok) throw new Error(`drive upload failed: ${res.status}`);
+    return res.json();
+}
 
-    // 2. restore bookmarks, avoiding duplicates that already exist under the root
-    const [existingRoot] = await chrome.bookmarks.getSubTree(folderId);
-    const existingUrls = new Set((existingRoot?.children || []).filter(n => n.url).map(n => n.url));
-
-    for (const bm of (yasd.bookmarks || [])) {
-        if (existingUrls.has(bm.url)) continue;
-        const parent = bm.folderid && folderIdMap.has(bm.folderid) ? folderIdMap.get(bm.folderid) : folderId;
-        await chrome.bookmarks.create({ parentId: parent, title: bm.title, url: bm.url });
-    }
-
-    // 3. restore settings + wallpaper + thumbnails (settings replace; thumbnails merge)
-    if (yasd.settings && typeof yasd.settings === 'object') {
-        await chrome.storage.local.set({ settings: yasd.settings });
-    }
-    if (yasd.wallpaperSrc) {
-        await chrome.storage.local.set({ wallpaperSrc: yasd.wallpaperSrc });
-    }
-    const thumbUpdates = {};
-    for (const dial of (yasd.dials || [])) {
-        const [url, data] = Object.entries(dial)[0];
-        if (url && data && data.thumbnails && data.thumbnails.length) {
-            thumbUpdates[url] = { thumbnail: data.thumbnails[0], bgColor: data.bgColor };
+async function pruneDriveBackups(keep) {
+    try {
+        const files = await listDriveBackupFiles();
+        const keepIds = new Set(files.slice(0, Math.max(1, Number(keep) || 30)).map(f => f.id));
+        const days = new Set();
+        const cutoff = Date.now() - KEEP_DAILY_DAYS * 24 * 3600 * 1000;
+        for (const f of files) {
+            const t = Date.parse(f.createdTime || '');
+            if (!isNaN(t) && t >= cutoff) {
+                const day = new Date(t).toISOString().slice(0, 10);
+                if (!days.has(day)) {
+                    days.add(day);
+                    keepIds.add(f.id);
+                }
+            }
         }
+        for (const f of files) {
+            if (keepIds.has(f.id)) continue;
+            const res = await driveRequest(`files/${f.id}`, { method: 'DELETE' });
+            if (!res.ok && res.status !== 404) console.warn('prune failed', f.id, res.status);
+        }
+    } catch (err) {
+        console.warn('pruneDriveBackups:', err);
     }
-    if (Object.keys(thumbUpdates).length) {
-        await chrome.storage.local.set(thumbUpdates);
-    }
+}
 
-    return { ok: true };
+// payload encryption wrapper
+async function prepareBackupPayload(snapshot) {
+    const cfg = await getSyncConfig();
+    const exportedAt = snapshot.createdAt || getNowIso();
+    if (cfg.encryptBackups && cfg.backupPassword) {
+        return { payload: await encryptJson(snapshot, cfg.backupPassword), encrypted: true, exportedAt };
+    }
+    return { payload: snapshot, encrypted: false, exportedAt };
+}
+
+async function parseBackupPayload(payload, passwordOverride) {
+    if (isEncryptedEnvelope(payload)) {
+        const cfg = await getSyncConfig();
+        const passphrase = passwordOverride || cfg.backupPassword;
+        if (!passphrase) throw new Error('encrypted backup requires a passphrase');
+        return decryptJson(payload, passphrase);
+    }
+    return payload;
+}
+
+async function uploadSnapshotToCloud(snapshot, hash, cfg) {
+    const { payload, encrypted, exportedAt } = await prepareBackupPayload(snapshot);
+    const counts = countSnapshot(snapshot);
+    return uploadPayloadToDrive(payload, exportedAt, {
+        deviceId: snapshot.deviceId || await getDeviceId(),
+        deviceName: snapshot.deviceName || getDeviceName(),
+        dials: counts.dials,
+        folders: counts.folders,
+        formatVersion: SNAPSHOT_FORMAT_VERSION,
+        payloadHash: hash,
+        encrypted: encrypted ? 'true' : 'false',
+    });
+}
+
+async function saveLocalSnapshot(snapshot) {
+    const stored = await chrome.storage.local.get(LOCAL_BACKUP_HISTORY_KEY);
+    const history = Array.isArray(stored[LOCAL_BACKUP_HISTORY_KEY]) ? stored[LOCAL_BACKUP_HISTORY_KEY] : [];
+    history.unshift({ at: getNowIso(), snapshot });
+    await chrome.storage.local.set({ [LOCAL_BACKUP_HISTORY_KEY]: history.slice(0, MAX_LOCAL_BACKUPS) });
 }
 
 // ---------------------------------------------------------------------------
-// backup orchestrators
+// sync orchestrators
 // ---------------------------------------------------------------------------
-async function runBackupNow(opts = {}) {
+function syncNow() {
+    if (syncInFlight) return syncInFlight;
+    syncInFlight = doSyncNow().finally(() => { syncInFlight = null; });
+    return syncInFlight;
+}
+
+async function doSyncNow() {
     try {
-        const snapshot = await buildBackupSnapshot();
-        const { payload, encrypted, exportedAt } = await prepareBackupPayload(snapshot);
-        const meta = { at: getNowIso(), uploaded: false, encrypted };
-
-        // always keep a local rolling snapshot first (offline safety net)
-        await saveLocalSnapshot(payload);
-
-        // attempt Drive upload when authorized (or when the user asked to connect)
+        const cfg = await getSyncConfig();
         try {
-            const token = await getDriveAccessToken(false);
-            await uploadPayloadToDrive(payload, exportedAt);
-            meta.uploaded = true;
+            await getDriveAccessToken(false);
         } catch (err) {
-            meta.uploaded = false;
-            meta.error = String(err.message || err);
+            return { ok: false, needsAuth: true, error: 'google-not-connected' };
         }
 
-        await chrome.storage.local.set({ [LAST_BACKUP_KEY]: meta });
+        const state = await getSyncState();
+        const local = await buildLocalSnapshot();
+        const localHash = await computeSnapshotHash(local);
 
-        // when Drive is unavailable, fall back to downloading the file so the
-        // backup still leaves the browser (e.g. into a synced folder / Drive desktop)
-        if (!meta.uploaded) {
-            await downloadBackupFile(payload, exportedAt);
-            meta.downloaded = true;
+        // after a restore: push local as canonical without merging old remote back
+        if (state.forceUpload) {
+            const result = await uploadSnapshotToCloud(local, localHash, cfg);
+            if (state.hash !== localHash) await saveLocalSnapshot(local);
+            await chrome.storage.local.set({
+                [SYNC_BASE_KEY]: snapshotContent(local),
+                [SYNC_STATE_KEY]: { lastSyncedAt: getNowIso(), fileId: result.id, hash: localHash, forceUpload: false },
+                [LAST_BACKUP_KEY]: { at: getNowIso(), uploaded: true },
+            });
+            await pruneDriveBackups(cfg.keepBackups);
+            broadcastToNewtab({ type: 'syncStatus' });
+            return { ok: true, uploaded: true, applied: false, conflicts: 0 };
         }
 
-        await broadcastToNewtab({ type: 'syncStatus', data: await getSyncStatus() });
-        return { ok: true, ...meta };
+        const files = await listDriveBackupFiles();
+        const latest = files[0] || null;
+        let remote = null;
+        let remoteHash = null;
+        let remoteNeedUpload = false;
+        if (latest) {
+            const text = await getDriveFileText(latest.id);
+            let snapshotRaw;
+            try {
+                const payload = JSON.parse(text);
+                snapshotRaw = await parseBackupPayload(payload, cfg.backupPassword);
+            } catch (err) {
+                return { ok: false, error: '无法读取云端最新备份：' + (err.message || err) + '（请检查备份密码）' };
+            }
+            remote = await parseSnapshot(snapshotRaw);
+            remoteHash = latest.appProperties?.payloadHash || await computeSnapshotHash(remote);
+            const remoteEncrypted = latest.appProperties?.encrypted === 'true';
+            const wantEncrypted = !!(cfg.encryptBackups && cfg.backupPassword);
+            remoteNeedUpload = remoteEncrypted !== wantEncrypted;
+        }
+
+        const storedBase = await chrome.storage.local.get(SYNC_BASE_KEY);
+        const base = storedBase[SYNC_BASE_KEY] || null;
+        const baseSnapshot = base ? { tree: base.tree, settings: base.settings || {}, thumbnails: base.thumbnails || {}, prefs: base.prefs || {} } : null;
+
+        let merged;
+        let stats = { conflicts: 0 };
+        if (!remote) {
+            merged = local;
+        } else {
+            const res = mergeSnapshots(local, remote, baseSnapshot);
+            merged = res.snapshot;
+            stats = res.stats;
+        }
+        const mergedHash = await computeSnapshotHash(merged);
+        let applied = false;
+        let uploaded = false;
+        let uploadedFile = null;
+
+        if (mergedHash !== localHash) {
+            await applyMergedSnapshotToLocal(merged);
+            applied = true;
+        }
+
+        const latestIsLegacy = latest && !latest.appProperties;
+        if (!remote || mergedHash !== remoteHash || latestIsLegacy || remoteNeedUpload) {
+            uploadedFile = await uploadSnapshotToCloud(merged, mergedHash, cfg);
+            uploaded = true;
+        }
+
+        if (state.hash !== mergedHash) await saveLocalSnapshot(merged);
+        await chrome.storage.local.set({
+            [SYNC_BASE_KEY]: snapshotContent(merged),
+            [SYNC_STATE_KEY]: { lastSyncedAt: getNowIso(), fileId: uploaded ? uploadedFile.id : (latest ? latest.id : null), hash: mergedHash, forceUpload: false },
+            [LAST_BACKUP_KEY]: { at: getNowIso(), uploaded },
+        });
+        if (uploaded) await pruneDriveBackups(cfg.keepBackups);
+
+        broadcastToNewtab({ type: 'syncStatus' });
+        if (applied) broadcastToNewtab({ type: 'syncApplied', data: { applied: true } });
+        return { ok: true, uploaded, applied, conflicts: stats.conflicts || 0 };
     } catch (err) {
         return { ok: false, error: String(err.message || err) };
     }
 }
 
-async function downloadBackupFile(payload, exportedAt) {
-    const filename = `yasd-export-${String(exportedAt).slice(0, 10)}.json`;
-    const dataUrl = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload));
-    await chrome.downloads.download({ url: dataUrl, filename, saveAs: false });
-}
-
-async function maybeRunAutoBackup() {
-    const stored = await chrome.storage.local.get(SYNC_SETTINGS_KEY);
-    const cfg = { ...SYNC_DEFAULTS, ...(stored[SYNC_SETTINGS_KEY] || {}) };
-    if (!cfg.autoBackup) return;
-    await runBackupNow();
+async function maybeRunAutoSync() {
+    try {
+        const cfg = await getSyncConfig();
+        if (!cfg.autoSync) return;
+        await syncNow();
+    } catch (err) {
+        console.warn('maybeRunAutoSync:', err);
+    }
 }
 
 // ---------------------------------------------------------------------------
-// settings / sync state
+// settings / status / connections
 // ---------------------------------------------------------------------------
 async function setAutoBackup(data = {}) {
     const stored = await chrome.storage.local.get(SYNC_SETTINGS_KEY);
     const cfg = { ...SYNC_DEFAULTS, ...(stored[SYNC_SETTINGS_KEY] || {}), ...data };
     await chrome.storage.local.set({ [SYNC_SETTINGS_KEY]: cfg });
     await setupBackgroundSchedules();
-    // mirror policy into sync storage so other devices inherit it — but never the
-    // raw passphrase, which stays device-local (and only encrypted data roams)
-    const { backupPassword, ...syncable } = cfg;
-    await chrome.storage.sync.set({ yasdSyncSettings: syncable });
     return { ok: true, cfg };
 }
 
 async function connectDrive() {
     try {
-        const token = await getDriveAccessToken(true);
+        await getDriveAccessToken(true);
         const stored = await chrome.storage.local.get(SYNC_SETTINGS_KEY);
         const cfg = { ...SYNC_DEFAULTS, ...(stored[SYNC_SETTINGS_KEY] || {}), driveAuthorized: true };
         await chrome.storage.local.set({ [SYNC_SETTINGS_KEY]: cfg });
@@ -1246,81 +1825,150 @@ async function disconnectDrive() {
 }
 
 async function getSyncStatus() {
-    const stored = await chrome.storage.local.get([SYNC_SETTINGS_KEY, LAST_BACKUP_KEY, LAST_SYNC_PULL_KEY]);
+    const stored = await chrome.storage.local.get([SYNC_SETTINGS_KEY, LAST_BACKUP_KEY, SYNC_STATE_KEY]);
     const cfg = { ...SYNC_DEFAULTS, ...(stored[SYNC_SETTINGS_KEY] || {}) };
-    const lastBackup = stored[LAST_BACKUP_KEY] || null;
-    const lastSyncPull = stored[LAST_SYNC_PULL_KEY] || null;
-
+    const state = stored[SYNC_STATE_KEY] || {};
     let authorized = false;
     try {
         await getDriveAccessToken(false);
         authorized = true;
-    } catch (err) { /* not authorized */ }
-
-    return { ok: true, cfg, authorized, lastBackup, lastSyncPull };
+    } catch (err) { /* not connected */ }
+    return {
+        ok: true,
+        authorized,
+        cfg,
+        lastBackup: stored[LAST_BACKUP_KEY] || null,
+        lastSyncedAt: state.lastSyncedAt || null,
+        deviceName: getDeviceName(),
+    };
 }
 
-async function restoreBackupFromDrive(data = {}) {
+// ---------------------------------------------------------------------------
+// version list / restore / download / delete
+// ---------------------------------------------------------------------------
+async function listBackupVersions() {
     try {
-        const token = await getDriveAccessToken(true);
-        const fileId = data.fileId;
-        if (!fileId) throw new Error('missing fileId');
-        const text = await downloadDriveBackup(fileId, token);
-        const payload = JSON.parse(text);
-        const snapshot = await parseBackupPayload(payload, data.password);
-        await applySnapshotToBookmarks(snapshot);
-        await chrome.storage.local.set({ [LAST_SYNC_PULL_KEY]: { at: getNowIso(), fileId } });
-        refreshOpen();
-        await broadcastToNewtab({ type: 'syncStatus', data: await getSyncStatus() });
+        const files = await listDriveBackupFiles();
+        const versions = files.map(mapDriveFile);
+        const stored = await chrome.storage.local.get(PRE_RESTORE_KEY);
+        return { ok: true, versions, canUndo: !!stored[PRE_RESTORE_KEY] };
+    } catch (err) {
+        return { ok: false, error: String(err.message || err) };
+    }
+}
+
+function makeRestoreFolderTitle() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `Speed Dial (restored ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())})`;
+}
+
+async function writeTreeToFolder(folderId, tree) {
+    for (const child of tree.children || []) {
+        if (child.type === 'folder') {
+            const created = await chrome.bookmarks.create({ parentId: folderId, title: child.title || '' });
+            await writeTreeToFolder(created.id, child);
+        } else if (child.type === 'bookmark' && child.url) {
+            await chrome.bookmarks.create({ parentId: folderId, title: child.title || child.url, url: child.url });
+        }
+    }
+}
+
+async function applyRestoreSnapshot(snapshot) {
+    const prev = await buildLocalSnapshot();
+    await chrome.storage.local.set({ [PRE_RESTORE_KEY]: prev });
+
+    let newFolderId;
+    isApplyingSync = true;
+    try {
+        const currentRootId = await getSpeedDialFolderId();
+        const [currentRoot] = await chrome.bookmarks.get(currentRootId).catch(() => []);
+        const parentArgs = currentRoot && currentRoot.parentId && currentRoot.parentId !== '0'
+            ? { parentId: currentRoot.parentId }
+            : {};
+        const newFolder = await chrome.bookmarks.create({ ...parentArgs, title: makeRestoreFolderTitle() });
+        newFolderId = newFolder.id;
+        await writeTreeToFolder(newFolder.id, snapshot.tree);
+
+        const nextSettings = { ...(snapshot.settings || {}), currentFolder: newFolder.id };
+        delete nextSettings.wallpaperSrc;
+        await chrome.storage.local.set({
+            settings: nextSettings,
+            [SPEED_DIAL_FOLDER_KEY]: newFolder.id,
+        });
+        if (snapshot.prefs && snapshot.prefs.wallpaperRotate) {
+            await chrome.storage.local.set({ wallpaperRotate: snapshot.prefs.wallpaperRotate });
+        }
+        await applyThumbnailsToStorage(snapshot.thumbnails);
+
+        const hash = await computeSnapshotHash(snapshot);
+        await chrome.storage.local.set({
+            [SYNC_STATE_KEY]: { ...(await getSyncState()), forceUpload: true, hash },
+        });
+    } finally {
+        isApplyingSync = false;
+    }
+
+    await refreshOpen();
+    await broadcastToNewtab({ type: 'syncApplied', data: { reload: true } });
+    return { ok: true, folderId: newFolderId };
+}
+
+async function restoreVersion(data = {}) {
+    try {
+        let snapshotRaw;
+        if (data.fileId) {
+            const text = await getDriveFileText(data.fileId);
+            const payload = JSON.parse(text);
+            snapshotRaw = await parseBackupPayload(payload, data.password);
+        } else if (data.localIndex !== undefined) {
+            const stored = await chrome.storage.local.get(LOCAL_BACKUP_HISTORY_KEY);
+            const item = (stored[LOCAL_BACKUP_HISTORY_KEY] || [])[Number(data.localIndex)];
+            if (!item) throw new Error('backup not found');
+            snapshotRaw = item.snapshot;
+        } else {
+            throw new Error('missing fileId');
+        }
+        const snapshot = await parseSnapshot(snapshotRaw);
+        return await applyRestoreSnapshot(snapshot);
+    } catch (err) {
+        return { ok: false, error: String(err.message || err) };
+    }
+}
+
+async function undoLastRestore() {
+    try {
+        const stored = await chrome.storage.local.get(PRE_RESTORE_KEY);
+        if (!stored[PRE_RESTORE_KEY]) return { ok: false, error: 'nothing to undo' };
+        const snapshot = await parseSnapshot(stored[PRE_RESTORE_KEY]);
+        return await applyRestoreSnapshot(snapshot);
+    } catch (err) {
+        return { ok: false, error: String(err.message || err) };
+    }
+}
+
+async function downloadBackupVersion(data = {}) {
+    try {
+        if (!data.fileId) throw new Error('missing fileId');
+        const text = await getDriveFileText(data.fileId);
+        const filename = `up-speed-dial-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        const url = 'data:application/json;charset=utf-8,' + encodeURIComponent(text);
+        await chrome.downloads.download({ url, filename, saveAs: true });
         return { ok: true };
     } catch (err) {
         return { ok: false, error: String(err.message || err) };
     }
 }
 
-async function listLocalBackups() {
-    const stored = await chrome.storage.local.get(LOCAL_BACKUP_HISTORY_KEY);
-    const history = Array.isArray(stored[LOCAL_BACKUP_HISTORY_KEY]) ? stored[LOCAL_BACKUP_HISTORY_KEY] : [];
-    return { ok: true, backups: history.map((item, i) => ({ index: i, at: item.at })) };
-}
-
-async function restoreLocalBackup(data = {}) {
+async function deleteBackupVersion(data = {}) {
     try {
-        const stored = await chrome.storage.local.get(LOCAL_BACKUP_HISTORY_KEY);
-        const history = Array.isArray(stored[LOCAL_BACKUP_HISTORY_KEY]) ? stored[LOCAL_BACKUP_HISTORY_KEY] : [];
-        const index = data.index === undefined ? 0 : Number(data.index);
-        const item = history[index];
-        if (!item) throw new Error('backup not found');
-        const snapshot = await parseBackupPayload(item.payload, data.password);
-        await applySnapshotToBookmarks(snapshot);
-        refreshOpen();
+        if (!data.fileId) throw new Error('missing fileId');
+        const res = await driveRequest(`files/${data.fileId}`, { method: 'DELETE' });
+        if (!res.ok && res.status !== 404) throw new Error(`drive delete failed: ${res.status}`);
         return { ok: true };
     } catch (err) {
         return { ok: false, error: String(err.message || err) };
     }
-}
-
-// startup pull: if autoSync is on, restore the newest remote snapshot when it is
-// newer than our last local backup (bookmarks merge; settings + thumbnails apply)
-async function maybeAutoSyncFromDrive() {
-    const stored = await chrome.storage.local.get(SYNC_SETTINGS_KEY);
-    const cfg = { ...SYNC_DEFAULTS, ...(stored[SYNC_SETTINGS_KEY] || {}) };
-    if (!cfg.autoSync) return;
-
-    const list = await listDriveBackups();
-    if (!list.ok || !list.files || !list.files.length) return;
-
-    const newest = list.files[0];
-    const lastPull = await chrome.storage.local.get(LAST_SYNC_PULL_KEY);
-    if (lastPull[LAST_SYNC_PULL_KEY] && lastPull[LAST_SYNC_PULL_KEY].fileId === newest.id) return;
-
-    const token = await getDriveAccessToken(false);
-    const text = await downloadDriveBackup(newest.id, token);
-    const payload = JSON.parse(text);
-    const snapshot = await parseBackupPayload(payload);
-    await applySnapshotToBookmarks(snapshot);
-    await chrome.storage.local.set({ [LAST_SYNC_PULL_KEY]: { at: getNowIso(), fileId: newest.id } });
-    refreshOpen();
 }
 
 // ---------------------------------------------------------------------------
@@ -1328,14 +1976,13 @@ async function maybeAutoSyncFromDrive() {
 // ---------------------------------------------------------------------------
 async function handleAlarm(alarm) {
     switch (alarm.name) {
+        case 'yasd-auto-sync':
         case 'yasd-auto-backup':
-            await maybeRunAutoBackup();
+        case 'yasd-startup-sync':
+            await maybeRunAutoSync();
             break;
         case 'yasd-wallpaper-rotate':
             await rotateWallpaperNow({ silent: true });
-            break;
-        case 'yasd-startup-sync':
-            await maybeAutoSyncFromDrive();
             break;
     }
 }
@@ -1344,12 +1991,11 @@ async function setupBackgroundSchedules() {
     const stored = await chrome.storage.local.get([SYNC_SETTINGS_KEY, WALLPAPER_ROTATE_KEY]);
     const cfg = { ...SYNC_DEFAULTS, ...(stored[SYNC_SETTINGS_KEY] || {}) };
 
-    // auto-backup alarm
+    // auto sync (smart merge) + legacy auto-backup alarm removal
+    await chrome.alarms.clear('yasd-auto-sync');
     await chrome.alarms.clear('yasd-auto-backup');
-    if (cfg.autoBackup) {
-        chrome.alarms.create('yasd-auto-backup', {
-            periodInMinutes: Math.max(1, Number(cfg.autoBackupIntervalMinutes) || 60 * 24),
-        });
+    if (cfg.autoSync) {
+        chrome.alarms.create('yasd-auto-sync', { periodInMinutes: AUTO_SYNC_PERIOD_MINUTES });
     }
 
     // wallpaper rotation alarm
@@ -1357,12 +2003,10 @@ async function setupBackgroundSchedules() {
     await chrome.alarms.clear('yasd-wallpaper-rotate');
     if (rotate.enabled) {
         const minutes = ({ hourly: 60, daily: 60 * 24, newtab: 0 })[rotate.interval] || 60 * 24;
-        if (minutes > 0) {
-            chrome.alarms.create('yasd-wallpaper-rotate', { periodInMinutes: minutes });
-        }
+        if (minutes > 0) chrome.alarms.create('yasd-wallpaper-rotate', { periodInMinutes: minutes });
     }
 
-    // one-shot startup sync (runs shortly after launch)
+    // one-shot startup sync (maybeRunAutoSync no-ops unless autoSync is on)
     chrome.alarms.create('yasd-startup-sync', { delayInMinutes: 1 });
 }
 
@@ -1539,3 +2183,14 @@ async function setWallpaperFromLibrary(data = {}) {
     }
     return { ok: true };
 }
+
+// Exported for unit tests only (not used by the extension at runtime).
+export const __testHooks = {
+    stableStringify,
+    computeSnapshotHash,
+    convertLegacyYasdToV4,
+    parseSnapshot,
+    mergeSnapshots,
+    buildLocalSnapshot,
+    reconcileTree,
+};

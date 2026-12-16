@@ -460,5 +460,98 @@
   },
   "wallpaperUnfavorited": {
     "message": "Hintergrundbild aus Favoriten entfernt"
+  },
+  "syncNow": {
+    "message": "Sync now"
+  },
+  "autoSyncSimple": {
+    "message": "Sync automatically"
+  },
+  "backupVersions": {
+    "message": "Backup versions…"
+  },
+  "syncAdvanced": {
+    "message": "Advanced (encryption / retention)"
+  },
+  "backupVersionsTitle": {
+    "message": "Backup versions"
+  },
+  "backupVersionsHint": {
+    "message": "Restore saves a new Speed Dial folder and keeps your old dials. You can undo the last restore."
+  },
+  "undoLastRestore": {
+    "message": "Undo last restore"
+  },
+  "keepBackups30": {
+    "message": "30"
+  },
+  "keepBackups60": {
+    "message": "60"
+  },
+  "syncAccountConnected": {
+    "message": "Google Drive connected"
+  },
+  "syncAccountDisconnected": {
+    "message": "Not connected"
+  },
+  "syncReady": {
+    "message": "Ready to sync"
+  },
+  "syncNowRunning": {
+    "message": "Syncing…"
+  },
+  "syncDone": {
+    "message": "Synced"
+  },
+  "syncUpToDate": {
+    "message": "Already up to date"
+  },
+  "syncDoneConflicts": {
+    "message": "Synced ({n} conflicts kept local)"
+  },
+  "syncFailed": {
+    "message": "Sync failed"
+  },
+  "syncLastSynced": {
+    "message": "Last synced: {time}"
+  },
+  "versionsLoadFailed": {
+    "message": "Could not load versions"
+  },
+  "versionsEmpty": {
+    "message": "No backups yet — press Sync to create the first one."
+  },
+  "versionDials": {
+    "message": "dials"
+  },
+  "versionFolders": {
+    "message": "folders"
+  },
+  "versionEncrypted": {
+    "message": "encrypted"
+  },
+  "versionLegacy": {
+    "message": "legacy"
+  },
+  "restoreButton": {
+    "message": "Restore"
+  },
+  "restoreConfirm": {
+    "message": "Restore this backup? A new Speed Dial folder will be created and your current dials are kept."
+  },
+  "downloadButton": {
+    "message": "Download"
+  },
+  "downloadFailed": {
+    "message": "Download failed"
+  },
+  "deleteVersionConfirm": {
+    "message": "Delete this backup version from Google Drive?"
+  },
+  "deleteVersionFailed": {
+    "message": "Delete failed"
+  },
+  "undoRestoreConfirm": {
+    "message": "Undo the last restore? Your dials will be switched back to the previous snapshot."
   }
 }

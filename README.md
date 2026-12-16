@@ -14,10 +14,10 @@
 - **页面截图缩略图（FVD 风格）**：编辑/新建拨号时可自动截取页面作为图标，失败回退 Open Graph；右键页面可「Refresh as Screenshot」
 - **缩略图**：自动抓取 Open Graph / 截图，支持自定义图片、Image URL
 - **开源壁纸自动换**：Picsum（免 key）、Unsplash、Pexels；每小时/每天/每次新标签页轮换；壁纸历史与收藏；淡入淡出切换
-- **自动备份到 Google Drive**：`chrome.identity` OAuth（`drive.file` 最小权限），定时/书签变更去抖自动备份；未连接时降级下载 JSON
-- **多设备同步**：设置镜像到 `chrome.storage.sync`，启动时可拉取最新 Drive 备份做合并式恢复
-- **端到端加密备份**：PBKDF2 + AES-GCM（WebCrypto），口令不进入同步存储
-- **备份版本化**：Drive 保留最近 N 份 + 本地滚动快照（最多 5 份）
+- **一键同步到 Google Drive**：新标签页右上角的云同步按钮或设置里的「立即同步」。只用 Google 服务（`chrome.identity` + 你自己的 Google Drive `drive.file`），走 3-way 智能合并：本地/云端的新增、修改、删除自动合并，冲突默认保留本地
+- **自动同步**：开启后定时（15 分钟）合并，书签改动也会触发一次去抖同步
+- **备份版本时间线**：Drive 里按时间保留最近 30 份（另加每日 1 份保留 30 天），可预览/恢复/下载/删除；恢复会新建 Speed Dial 文件夹并保留旧数据，可撤销上次恢复
+- **端到端加密备份**：PBKDF2 + AES-GCM（WebCrypto），可选开启；口令仅存本机
 - **隐私与无追踪**：无广告、无统计；书签是唯一真源
 
 <a id="install"></a>

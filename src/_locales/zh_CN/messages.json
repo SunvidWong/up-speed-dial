@@ -321,7 +321,7 @@
     "message": "壁纸已更新"
   },
   "syncHeading": {
-    "message": "备份与同步"
+    "message": "Google Drive 同步"
   },
   "googleDrive": {
     "message": "谷歌云端硬盘"
@@ -457,5 +457,98 @@
   },
   "wallpaperUnfavorited": {
     "message": "已取消收藏壁纸"
+  },
+  "syncNow": {
+    "message": "立即同步"
+  },
+  "autoSyncSimple": {
+    "message": "自动同步"
+  },
+  "backupVersions": {
+    "message": "备份版本…"
+  },
+  "syncAdvanced": {
+    "message": "高级（加密 / 保留）"
+  },
+  "backupVersionsTitle": {
+    "message": "备份版本"
+  },
+  "backupVersionsHint": {
+    "message": "恢复会创建一个新的 Speed Dial 文件夹并保留原有拨号，支持撤销上次恢复。"
+  },
+  "undoLastRestore": {
+    "message": "撤销上次恢复"
+  },
+  "keepBackups30": {
+    "message": "30"
+  },
+  "keepBackups60": {
+    "message": "60"
+  },
+  "syncAccountConnected": {
+    "message": "已连接 Google Drive"
+  },
+  "syncAccountDisconnected": {
+    "message": "未连接 Google"
+  },
+  "syncReady": {
+    "message": "可以同步"
+  },
+  "syncNowRunning": {
+    "message": "同步中…"
+  },
+  "syncDone": {
+    "message": "已同步"
+  },
+  "syncUpToDate": {
+    "message": "已是最新"
+  },
+  "syncDoneConflicts": {
+    "message": "已同步（{n} 个冲突保留本地）"
+  },
+  "syncFailed": {
+    "message": "同步失败"
+  },
+  "syncLastSynced": {
+    "message": "上次同步：{time}"
+  },
+  "versionsLoadFailed": {
+    "message": "无法加载备份版本"
+  },
+  "versionsEmpty": {
+    "message": "还没有备份，点「立即同步」创建第一份。"
+  },
+  "versionDials": {
+    "message": "拨号"
+  },
+  "versionFolders": {
+    "message": "文件夹"
+  },
+  "versionEncrypted": {
+    "message": "已加密"
+  },
+  "versionLegacy": {
+    "message": "旧格式"
+  },
+  "restoreButton": {
+    "message": "恢复"
+  },
+  "restoreConfirm": {
+    "message": "恢复这个备份？会创建新的 Speed Dial 文件夹并保留当前拨号。"
+  },
+  "downloadButton": {
+    "message": "下载"
+  },
+  "downloadFailed": {
+    "message": "下载失败"
+  },
+  "deleteVersionConfirm": {
+    "message": "从 Google Drive 删除这个备份版本？"
+  },
+  "deleteVersionFailed": {
+    "message": "删除失败"
+  },
+  "undoRestoreConfirm": {
+    "message": "撤销上次恢复？拨号会切回上一个快照。"
   }
 }

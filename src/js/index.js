@@ -150,16 +150,19 @@ const unsplashKeyInput = document.getElementById('unsplashKey');
 const pexelsKeyInput = document.getElementById('pexelsKey');
 const favoriteWallpaperBtn = document.getElementById('favoriteWallpaperBtn');
 const connectDriveBtn = document.getElementById('connectDriveBtn');
-const autoBackupInput = document.getElementById('autoBackup');
-const autoBackupIntervalInput = document.getElementById('autoBackupInterval');
 const autoSyncInput = document.getElementById('autoSync');
 const encryptBackupsInput = document.getElementById('encryptBackups');
 const backupPasswordInput = document.getElementById('backupPassword');
 const keepBackupsInput = document.getElementById('keepBackups');
-const backupNowBtn = document.getElementById('backupNowBtn');
-const restoreLatestBtn = document.getElementById('restoreLatestBtn');
-const restoreLocalBtn = document.getElementById('restoreLocalBtn');
+const syncNowBtn = document.getElementById('syncNowBtn');
+const syncBtn = document.getElementById('syncBtn');
 const syncStatusEl = document.getElementById('syncStatus');
+const syncAccountLabel = document.getElementById('syncAccountLabel');
+const openVersionsBtn = document.getElementById('openVersionsBtn');
+const versionsModal = document.getElementById('versionsModal');
+const versionsModalContent = document.getElementById('versionsModalContent');
+const versionsList = document.getElementById('versionsList');
+const undoRestoreBtn = document.getElementById('undoRestoreBtn');
 
 const searchInput = document.getElementById('searchInput');
 const searchContainer = document.getElementById('searchContainer');
@@ -1467,8 +1470,8 @@ function hideSettings() {
 }
 
 function hideModals() {
-    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal];
-    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent]
+    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, versionsModal];
+    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, versionsModalContent]
 
     for (let button of document.getElementsByTagName('button')) {
         button.blur();
@@ -3009,7 +3012,6 @@ function saveSettings(nextWallpaperSrc) {
     chrome.storage.local.set(storageUpdates)
         .then(() => {
             // keep settings mirrored into sync storage for multi-device parity
-            chrome.storage.sync.set({ yasdSettings: settings }).catch(() => {});
             /*
             settingsToast.style.opacity = "1";
             setTimeout(function () {
@@ -3480,39 +3482,43 @@ favoriteWallpaperBtn.onclick = async function () {
 };
 
 let driveConnected = false;
+let syncStatusStickyUntil = 0;
+let syncUiRunning = false;
+
+function msg(key, fallback) {
+    return chrome.i18n.getMessage(key) || fallback || key;
+}
+
+function updateConnectButton() {
+    if (connectDriveBtn) {
+        connectDriveBtn.textContent = msg(driveConnected ? 'disconnectDrive' : 'connectDrive', driveConnected ? 'Disconnect' : 'Connect…');
+    }
+}
+
+async function ensureDriveConnected() {
+    if (driveConnected) return true;
+    setSyncStatus(msg('syncConnecting', 'Connecting…'));
+    const res = await requestFromBackground('connectDrive', {});
+    if (res && res.ok) {
+        driveConnected = true;
+        updateConnectButton();
+        return true;
+    }
+    return false;
+}
 
 connectDriveBtn.onclick = async function () {
     if (driveConnected) {
         await requestFromBackground('disconnectDrive', {});
         driveConnected = false;
-        connectDriveBtn.textContent = chrome.i18n.getMessage('connectDrive');
-        setSyncStatus(chrome.i18n.getMessage('syncDisconnected') || 'Disconnected');
+        updateConnectButton();
+        setSyncStatus(msg('syncDisconnected', 'Disconnected'));
+        refreshSyncStatus();
         return;
     }
-    setSyncStatus(chrome.i18n.getMessage('syncConnecting') || 'Connecting…');
-    const res = await requestFromBackground('connectDrive', {});
-    if (res && res.ok) {
-        driveConnected = true;
-        connectDriveBtn.textContent = chrome.i18n.getMessage('disconnectDrive');
-        setSyncStatus(chrome.i18n.getMessage('syncConnected') || 'Connected to Google Drive');
-    } else {
-        setSyncStatus(chrome.i18n.getMessage('syncConnectFailed') || 'Connect failed');
-    }
+    const ok = await ensureDriveConnected();
+    setSyncStatus(ok ? msg('syncConnected', 'Connected to Google Drive') : msg('syncConnectFailed', 'Connect failed'));
     refreshSyncStatus();
-};
-
-autoBackupInput.oninput = function () {
-    sendToBackground('setAutoBackup', {
-        autoBackup: autoBackupInput.checked,
-        autoBackupIntervalMinutes: Number(autoBackupIntervalInput.value) || 1440
-    });
-};
-
-autoBackupIntervalInput.onchange = function () {
-    sendToBackground('setAutoBackup', {
-        autoBackup: autoBackupInput.checked,
-        autoBackupIntervalMinutes: Number(autoBackupIntervalInput.value) || 1440
-    });
 };
 
 autoSyncInput.oninput = function () {
@@ -3528,68 +3534,177 @@ backupPasswordInput.onchange = function () {
 };
 
 keepBackupsInput.onchange = function () {
-    sendToBackground('setAutoBackup', { keepBackups: Number(keepBackupsInput.value) || 5 });
+    sendToBackground('setAutoBackup', { keepBackups: Number(keepBackupsInput.value) || 30 });
 };
 
-backupNowBtn.onclick = async function () {
-    setSyncStatus(chrome.i18n.getMessage('syncBackingUp') || 'Backing up…');
-    const res = await requestFromBackground('backupNow', {});
+function setSyncBusy(busy) {
+    syncUiRunning = busy;
+    if (syncNowBtn) syncNowBtn.disabled = busy;
+    if (syncBtn) syncBtn.classList.toggle('syncing', busy);
+}
+
+async function runGoogleSync(trigger) {
+    if (syncUiRunning) return;
+    setSyncBusy(true);
+    setSyncStatus(msg('syncNowRunning', 'Syncing…'));
+    let res = await requestFromBackground('syncNow', {});
+    if (res && res.needsAuth) {
+        const ok = await ensureDriveConnected();
+        res = ok ? await requestFromBackground('syncNow', {}) : { ok: false, error: 'connect-failed' };
+    }
+    setSyncBusy(false);
     if (res && res.ok) {
-        setSyncStatus((res.uploaded ? chrome.i18n.getMessage('syncBackupUploaded')
-            : chrome.i18n.getMessage('syncBackupDownloaded')) || 'Backup complete');
+        driveConnected = true;
+        updateConnectButton();
+        if (syncBtn) {
+            syncBtn.classList.remove('error');
+            syncBtn.classList.add('synced');
+            setTimeout(() => syncBtn.classList.remove('synced'), 2500);
+        }
+        let text;
+        if (res.conflicts > 0) text = msg('syncDoneConflicts', 'Synced ({n} conflicts kept local)').replace('{n}', String(res.conflicts));
+        else if (res.uploaded || res.applied) text = msg('syncDone', 'Synced');
+        else text = msg('syncUpToDate', 'Already up to date');
+        setSyncStatus(text);
+        if (trigger === 'header') showToast(text);
     } else {
-        setSyncStatus(chrome.i18n.getMessage('syncBackupFailed') || 'Backup failed');
+        if (syncBtn) {
+            syncBtn.classList.remove('synced');
+            syncBtn.classList.add('error');
+            setTimeout(() => syncBtn.classList.remove('error'), 4000);
+        }
+        const err = (res && res.error) || 'sync-failed';
+        setSyncStatus(msg('syncFailed', 'Sync failed') + ': ' + err);
+        if (trigger === 'header') showToast(msg('syncFailed', 'Sync failed'));
     }
     refreshSyncStatus();
-};
+}
 
-restoreLatestBtn.onclick = async function () {
-    setSyncStatus(chrome.i18n.getMessage('syncRestoring') || 'Restoring…');
-    const list = await requestFromBackground('listBackups', {});
-    if (list && list.ok && list.files && list.files.length) {
-        const res = await requestFromBackground('restoreBackup', { fileId: list.files[0].id, password: backupPasswordInput.value });
-        setSyncStatus(res && res.ok
-            ? (chrome.i18n.getMessage('syncRestored') || 'Restored')
-            : (chrome.i18n.getMessage('syncRestoreFailed') || 'Restore failed'));
-        processRefresh();
-    } else {
-        setSyncStatus(chrome.i18n.getMessage('syncNoBackups') || 'No backups found');
-    }
-};
+if (syncNowBtn) syncNowBtn.onclick = () => runGoogleSync('settings');
+if (syncBtn) syncBtn.onclick = () => runGoogleSync('header');
 
-restoreLocalBtn.onclick = async function () {
-    setSyncStatus(chrome.i18n.getMessage('syncRestoring') || 'Restoring…');
-    const res = await requestFromBackground('restoreLocalBackup', { index: 0, password: backupPasswordInput.value });
-    setSyncStatus(res && res.ok
-        ? (chrome.i18n.getMessage('syncRestored') || 'Restored')
-        : (chrome.i18n.getMessage('syncRestoreFailed') || 'Restore failed'));
-    processRefresh();
-};
-
-function setSyncStatus(text) {
+function setSyncStatus(text, sticky = true) {
+    if (sticky) syncStatusStickyUntil = Date.now() + 5000;
     if (syncStatusEl) syncStatusEl.textContent = text;
 }
 
 async function refreshSyncStatus() {
     const res = await requestFromBackground('getSyncStatus', {});
     if (!res || !res.ok) return;
-
-    // reflect worker state into the toggles without firing their handlers
     if (res.cfg) {
-        autoBackupInput.checked = !!res.cfg.autoBackup;
         autoSyncInput.checked = !!res.cfg.autoSync;
-        autoBackupIntervalInput.value = String(res.cfg.autoBackupIntervalMinutes || 1440);
         encryptBackupsInput.checked = !!res.cfg.encryptBackups;
-        keepBackupsInput.value = String(res.cfg.keepBackups || 5);
-        driveConnected = !!res.authorized;
-        connectDriveBtn.textContent = chrome.i18n.getMessage(res.authorized ? 'disconnectDrive' : 'connectDrive');
+        const keep = Number(res.cfg.keepBackups) || 30;
+        keepBackupsInput.value = ['10', '30', '60'].includes(String(keep)) ? String(keep) : '30';
     }
-    if (res.lastBackup && res.lastBackup.at) {
-        setSyncStatus(`${chrome.i18n.getMessage('syncLastBackup') || 'Last backup'}: ${new Date(res.lastBackup.at).toLocaleString()}`);
-    } else if (res.authorized) {
-        setSyncStatus(chrome.i18n.getMessage('syncConnected') || 'Connected to Google Drive');
+    driveConnected = !!res.authorized;
+    if (syncAccountLabel) {
+        syncAccountLabel.textContent = driveConnected
+            ? msg('syncAccountConnected', 'Google Drive connected')
+            : msg('syncAccountDisconnected', 'Not connected');
+    }
+    updateConnectButton();
+    if (Date.now() >= syncStatusStickyUntil) {
+        if (res.lastSyncedAt) {
+            setSyncStatus(msg('syncLastSynced', 'Last synced: {time}').replace('{time}', new Date(res.lastSyncedAt).toLocaleString()), false);
+        } else {
+            setSyncStatus(msg(driveConnected ? 'syncReady' : 'syncStatusIdle', driveConnected ? 'Ready to sync' : 'Not connected'), false);
+        }
     }
 }
+
+function formatBytes(n) {
+    if (!n) return '';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1024 / 1024).toFixed(1) + ' MB';
+}
+
+function formatSyncTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    return isNaN(d.getTime()) ? iso : d.toLocaleString();
+}
+
+function makeVersionButton(label, className, onClick) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = label;
+    if (className) btn.className = className;
+    btn.addEventListener('click', onClick);
+    return btn;
+}
+
+async function refreshVersionsList() {
+    versionsList.textContent = '';
+    if (undoRestoreBtn) undoRestoreBtn.style.display = 'none';
+    const res = await requestFromBackground('listBackupVersions', {});
+    if (!res || !res.ok) {
+        const empty = document.createElement('div');
+        empty.className = 'versionEmpty';
+        empty.textContent = msg('versionsLoadFailed', 'Could not load versions') + (res && res.error ? ': ' + res.error : '');
+        versionsList.appendChild(empty);
+        return;
+    }
+    if (undoRestoreBtn) undoRestoreBtn.style.display = res.canUndo ? '' : 'none';
+    if (!res.versions || !res.versions.length) {
+        const empty = document.createElement('div');
+        empty.className = 'versionEmpty';
+        empty.textContent = msg('versionsEmpty', 'No backups yet — press Sync to create the first one.');
+        versionsList.appendChild(empty);
+        return;
+    }
+    for (const v of res.versions) {
+        const row = document.createElement('div');
+        row.className = 'versionRow';
+        const title = document.createElement('div');
+        title.textContent = formatSyncTime(v.createdTime) + (v.deviceName ? ' · ' + v.deviceName : '');
+        const meta = document.createElement('div');
+        meta.className = 'versionMeta';
+        const parts = [];
+        if (v.dials) parts.push(`${v.dials} ${msg('versionDials', 'dials')}`);
+        if (v.folders) parts.push(`${v.folders} ${msg('versionFolders', 'folders')}`);
+        if (v.size) parts.push(formatBytes(v.size));
+        if (v.encrypted) parts.push(msg('versionEncrypted', 'encrypted'));
+        if (v.legacy) parts.push(msg('versionLegacy', 'legacy'));
+        meta.textContent = parts.join(' · ');
+        const actions = document.createElement('div');
+        actions.className = 'versionActions';
+        actions.appendChild(makeVersionButton(msg('restoreButton', 'Restore'), '', async () => {
+            if (!confirm(msg('restoreConfirm', 'Restore this backup? A new Speed Dial folder will be created and your current dials are kept.'))) return;
+            setSyncStatus(msg('syncRestoring', 'Restoring…'));
+            const r = await requestFromBackground('restoreVersion', { fileId: v.id, password: backupPasswordInput.value });
+            if (!r || !r.ok) {
+                setSyncStatus(msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : ''));
+                alert(msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : ''));
+            }
+        }));
+        actions.appendChild(makeVersionButton(msg('downloadButton', 'Download'), '', async () => {
+            const r = await requestFromBackground('downloadBackupVersion', { fileId: v.id });
+            if (!r || !r.ok) alert(msg('downloadFailed', 'Download failed') + (r && r.error ? ': ' + r.error : ''));
+        }));
+        actions.appendChild(makeVersionButton(msg('delete', 'Delete'), 'danger', async () => {
+            if (!confirm(msg('deleteVersionConfirm', 'Delete this backup version from Google Drive?'))) return;
+            const r = await requestFromBackground('deleteBackupVersion', { fileId: v.id });
+            if (r && r.ok) refreshVersionsList();
+            else alert(msg('deleteVersionFailed', 'Delete failed') + (r && r.error ? ': ' + r.error : ''));
+        }));
+        row.append(title, meta, actions);
+        versionsList.appendChild(row);
+    }
+}
+
+if (openVersionsBtn) openVersionsBtn.onclick = function () {
+    modalShowEffect(versionsModalContent, versionsModal);
+    refreshVersionsList();
+};
+
+if (undoRestoreBtn) undoRestoreBtn.onclick = async function () {
+    if (!confirm(msg('undoRestoreConfirm', 'Undo the last restore? Your dials will be switched back to the previous snapshot.'))) return;
+    setSyncStatus(msg('syncRestoring', 'Restoring…'));
+    const r = await requestFromBackground('undoLastRestore', {});
+    if (!r || !r.ok) alert(msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : ''));
+};
 
 // "rotate on each new tab" fires a fresh wallpaper fetch when the source is Picsum
 function maybeRotateOnNewTab() {
@@ -5125,6 +5240,22 @@ function handleMessages(message) {
         });
     } else if (message.type === 'syncStatus') {
         refreshSyncStatus();
+    } else if (message.type === 'syncApplied') {
+        if (message.data?.reload) {
+            location.reload();
+            return;
+        }
+        chrome.storage.local.get(['settings', 'wallpaperSrc', 'wallpaperRotate']).then(result => {
+            if (result.settings) settings = Object.assign({}, defaults, result.settings);
+            if (result.wallpaperSrc) wallpaperSrc = result.wallpaperSrc;
+            if (result.wallpaperRotate) {
+                wallpaperRotateInput.checked = !!result.wallpaperRotate.enabled;
+                if (result.wallpaperRotate.interval) wallpaperRotateIntervalInput.value = result.wallpaperRotate.interval;
+            }
+            applySettings();
+            processRefresh();
+            refreshSyncStatus();
+        });
     }
 }
 

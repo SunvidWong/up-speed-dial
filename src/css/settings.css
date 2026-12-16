@@ -290,3 +290,82 @@
 .sidenav input[type="password"]:focus {
     border-color: #2196F3;
 }
+
+/* ---- simplified Google Drive sync panel ---- */
+.syncPanel {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 8px 0;
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.syncPanel div { padding: 0; }
+.syncStatusRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.syncAccountLabel {
+    font-size: 0.9em;
+    color: #bdd0f2;
+    word-break: break-word;
+}
+.syncPanel .settingsLink {
+    cursor: default;
+    align-self: flex-start;
+    text-align: left;
+}
+.syncMainBtn {
+    width: 100%;
+    min-height: 42px;
+    font-size: 1.05em;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1692EA, #0a84ff);
+}
+.syncMainBtn:hover { filter: brightness(1.08); }
+.syncMainBtn:disabled { opacity: 0.6; }
+.syncPanel .syncStatus { min-height: 1.2em; }
+details.syncAdvanced { margin: 6px 0 2px; }
+details.syncAdvanced summary {
+    cursor: default;
+    color: #9aa7b8;
+    font-size: 0.9em;
+    padding: 4px 0;
+}
+.versionRow {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+}
+.versionRow.current { border-color: #1f6feb; }
+.versionMeta { font-size: 0.85em; color: #9aa7b8; }
+.versionActions { display: flex; gap: 6px; flex-wrap: wrap; }
+.versionActions button {
+    padding: 4px 10px;
+    width: auto;
+    font-size: 0.85em;
+    border-radius: 6px;
+    background: #1681d9;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+.versionActions button.danger { background: #b33a3a; }
+.versionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 320px;
+    overflow: auto;
+    width: 100%;
+}
+.versionEmpty { color: #9aa7b8; font-size: 0.9em; }
+#undoRestoreBtn { cursor: default; }

@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   const checkbox = document.getElementById('showReleaseNotes');
   
   try {
-    const result = await chrome.storage.sync.get('showReleaseNotes');
+    const result = await chrome.storage.local.get('showReleaseNotes');
     // Default to true if setting doesn't exist
     checkbox.checked = result.showReleaseNotes !== false;
   } catch (error) {
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   // Save setting when checkbox changes
   checkbox.addEventListener('change', async function() {
     try {
-      await chrome.storage.sync.set({ showReleaseNotes: checkbox.checked });
+      await chrome.storage.local.set({ showReleaseNotes: checkbox.checked });
     } catch (error) {
       console.error('Error saving showReleaseNotes setting:', error);
     }
