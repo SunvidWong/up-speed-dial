@@ -370,74 +370,86 @@ async function captureScreenshotForDial(data = {}) {
 }
 
 const capturePopupScreenshot = (url) => {
-  
-  return new Promise((resolve, reject) => {
-    let finished = false;
-    chrome.windows.create({
-        url: url,
-        focused: false,
-        width: 1280,
-        height: 720,
-        type: 'popup'
-    }).then((popup) => {
-        if (!popup.tabs || !popup.tabs.length) {
-          chrome.windows.remove(popup.id)
-          return resolve(null)
-        }
-
-        const tabId = popup.tabs[0].id
-        let loadingInterval;
-        let hasScreenshot = false;
+    // Opens the page in a small popup, waits for it to render, focuses the popup
+    // (captureVisibleTab needs a focused/visible window on modern Chrome/macOS),
+    // then retries the capture a few times before giving up.
+    return new Promise((resolve) => {
+        let finished = false;
+        let popupId = null;
+        let tabId = null;
+        let loadingInterval = null;
+        let timeout = null;
 
         const cleanup = (result = null) => {
             if (finished) return;
             finished = true;
-
-            clearInterval(loadingInterval);
-            clearTimeout(focusTimeout);
-            clearTimeout(timeout);
-
-            chrome.windows.remove(popup.id).catch(() => {});
+            if (loadingInterval) clearInterval(loadingInterval);
+            if (timeout) clearTimeout(timeout);
+            if (popupId != null) {
+                chrome.windows.remove(popupId).catch(() => {});
+            }
             resolve(result);
         };
-        
-        chrome.tabs.update(tabId, {
-          muted: true,
-          active: true
-        })
 
-        const timeout = setTimeout(() => {
-          cleanup();
-        }, 10000)
+        timeout = setTimeout(() => cleanup(null), 20000);
 
-        // Focus window after 5s if we don't have a screenshot yet
-        const focusTimeout = setTimeout(() => {
-          if (!hasScreenshot && !finished) {
-            chrome.windows.update(popup.id, { focused: true });
-          }
-        }, 5000);
+        chrome.windows.create({
+            url: url,
+            focused: false,
+            width: 1280,
+            height: 720,
+            type: 'popup'
+        }).then((popup) => {
+            popupId = popup.id;
+            if (!popup.tabs || !popup.tabs.length) {
+                return cleanup(null);
+            }
+            tabId = popup.tabs[0].id;
 
-        loadingInterval = setInterval(() => {
-          chrome.tabs.get(tabId).then((tab) => {
-            'complete' === tab.status &&
-              (clearInterval(loadingInterval),
-              setTimeout(() => {
-                // delay to let page render
-                chrome.tabs
-                  .captureVisibleTab(popup.id)
-                  .then((screenshot) => {
-                    hasScreenshot = true;
-                    cleanup(screenshot);
-                  })
-                  .catch(() => {
-                    console.log("Error capturing screenshot");
-                    cleanup();
-                  })
-              }, 2000))
-          })
-        }, 200)
-      })
-  })
+            chrome.tabs.update(tabId, { muted: true, active: true }).catch(() => {});
+
+            let pageLoaded = false;
+            loadingInterval = setInterval(async () => {
+                if (finished || pageLoaded) return;
+                try {
+                    const tab = await chrome.tabs.get(tabId);
+                    if (tab.status !== 'complete') return;
+                    pageLoaded = true;
+                    clearInterval(loadingInterval);
+
+                    // let the page paint, then bring the popup to the front
+                    setTimeout(async () => {
+                        if (finished) return;
+                        try {
+                            await chrome.windows.update(popupId, { focused: true }).catch(() => {});
+                            await new Promise(r => setTimeout(r, 350));
+
+                            let shot = null;
+                            for (let attempt = 0; attempt < 3 && !shot && !finished; attempt++) {
+                                try {
+                                    await chrome.tabs.update(tabId, { active: true }).catch(() => {});
+                                    shot = await chrome.tabs.captureVisibleTab(popupId);
+                                } catch (err) {
+                                    console.log('Error capturing screenshot (attempt ' + attempt + '):', err && err.message || err);
+                                    await new Promise(r => setTimeout(r, 400));
+                                }
+                            }
+                            cleanup(shot);
+                        } catch (err) {
+                            console.log('Error capturing screenshot:', err && err.message || err);
+                            cleanup(null);
+                        }
+                    }, 1800);
+                } catch (err) {
+                    // tab closed / navigated away
+                    cleanup(null);
+                }
+            }, 150);
+        }).catch((err) => {
+            console.log('Error creating screenshot popup:', err && err.message || err);
+            cleanup(null);
+        });
+    });
 }
 
 async function handleRefreshAll(data) {
