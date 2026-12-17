@@ -1548,12 +1548,23 @@ async function driveRequest(path, options = {}, opts = {}) {
 }
 
 async function driveUpload(path, makeBody, interactive = false) {
+    // Drive media uploads must use the /upload endpoint, not /drive/v3
+    // (posting multipart to /drive/v3/files returns HTTP 400).
+    const uploadUrl = `https://www.googleapis.com/upload/drive/v3/${path}`;
     let token = await getDriveAccessToken(interactive);
-    let res = await driveApiFetch(path, token, { method: 'POST', body: makeBody() });
+    let res = await fetch(uploadUrl, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` },
+        body: makeBody(),
+    });
     if (res.status === 401) {
         await removeCachedToken(token);
         token = await getDriveAccessToken(interactive);
-        res = await driveApiFetch(path, token, { method: 'POST', body: makeBody() });
+        res = await fetch(uploadUrl, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` },
+            body: makeBody(),
+        });
     }
     return res;
 }
@@ -1622,7 +1633,10 @@ async function uploadPayloadToDrive(payload, exportedAt, props = {}) {
         return form;
     };
     const res = await driveUpload('files?uploadType=multipart', makeBody, true);
-    if (!res.ok) throw new Error(`drive upload failed: ${res.status}`);
+    if (!res.ok) {
+        const detail = await res.text().catch(() => '');
+        throw new Error(`drive upload failed: ${res.status}${detail ? ' ' + detail.slice(0, 300) : ''}`);
+    }
     return res.json();
 }
 
