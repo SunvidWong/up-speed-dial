@@ -2503,3 +2503,30 @@ body[data-dialog-pos="right-bottom"] .modal .modal-content { margin: 0 22px 22px
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
 }
+
+
+/* folder style toggle button in the top header */
+.folderStyleToggleIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    color: var(--color, #ffffff);
+    cursor: pointer;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.folderStyleToggleIcon svg {
+    height: 24px;
+    width: 24px;
+    fill: var(--color, #ffffff);
+    filter: opacity(0.7);
+    transition: opacity 160ms ease;
+    display: none;
+}
+.folderStyleToggleIcon:hover svg { filter: opacity(1); }
+.folderStyleToggleIcon[data-style="dials"] .folderStyleIconFolder { display: block; }
+.folderStyleToggleIcon[data-style="tabs"] .folderStyleIconList { display: block; }

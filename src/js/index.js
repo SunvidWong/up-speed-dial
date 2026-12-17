@@ -183,7 +183,6 @@ function maxColsValueForSlider(v) {
     return String(v) === '11' ? '100' : String(v);
 }
 const dialRatioInput = document.getElementById("dialRatio");
-const folderStyleInput = document.getElementById("folderStyle");
 
 // macOS theme + wallpaper source + backup/sync controls
 const wallpaperSourceInput = document.getElementById('wallpaperSource');
@@ -227,6 +226,7 @@ const backupPasswordInput = document.getElementById('backupPassword');
 const keepBackupsInput = document.getElementById('keepBackups');
 const syncNowBtn = document.getElementById('syncNowBtn');
 const syncBtn = document.getElementById('syncBtn');
+const folderStyleToggleBtn = document.getElementById('folderStyleToggleBtn');
 const syncStatusEl = document.getElementById('syncStatus');
 const syncAccountLabel = document.getElementById('syncAccountLabel');
 const versionsList = document.getElementById('versionsList');
@@ -3058,7 +3058,7 @@ function applySettings(options = {}) {
         dialRatioInput.value = settings.macosTheme
             ? (settings.dialRatio === 'square' ? 'macos-square' : 'macos-wide')
             : (settings.dialRatio === 'square' ? 'square' : 'wide');
-        folderStyleInput.value = settings.folderStyle;
+        updateFolderStyleToggleIcon();
         defaultSortInput.value = settings.defaultSort;
         rememberFolderInput.checked = settings.rememberFolder;
         wallpaperSourceInput.value = settings.wallpaperSource || 'default';
@@ -3106,7 +3106,6 @@ function saveSettings(nextWallpaperSrc) {
     const themeValue = dialRatioInput.value || 'wide';
     settings.macosTheme = themeValue.startsWith('macos-');
     settings.dialRatio = themeValue.endsWith('square') ? 'square' : 'wide';
-    settings.folderStyle = folderStyleInput.value;
     settings.defaultSort = defaultSortInput.value;
     settings.rememberFolder = rememberFolderInput.checked;
     settings.currentFolder = currentFolder ? currentFolder : speedDialId;
@@ -3244,7 +3243,7 @@ window.addEventListener("mousedown", e => {
         // allow inputs/selects/summary inside settings and modals to focus, open and toggle normally
         return
     }
-    if (e.target.type === 'text' || e.target.id === 'maxcols' || e.target.id === 'defaultSort' || e.target.id === 'dialSize' || e.target.id === 'dialRatio' || e.target.id === 'folderStyle') {
+    if (e.target.type === 'text' || e.target.id === 'maxcols' || e.target.id === 'defaultSort' || e.target.id === 'dialSize' || e.target.id === 'dialRatio') {
         return
     }
     if (e.target.className.baseVal === 'gear') {
@@ -3471,12 +3470,29 @@ dialRatioInput.oninput = function (e) {
     saveSettings()
 }
 
-folderStyleInput.oninput = function () {
-    if (settings.folderStyle === folderStyleInput.value) return;
+function updateFolderStyleToggleIcon() {
+    if (!folderStyleToggleBtn) return;
+    folderStyleToggleBtn.dataset.style = settings.folderStyle === 'dials' ? 'dials' : 'tabs';
+    const label = chrome.i18n.getMessage('folderStyle') || 'Folder Style';
+    folderStyleToggleBtn.title = label;
+    folderStyleToggleBtn.setAttribute('aria-label', label);
+}
 
-    settings.folderStyle = folderStyleInput.value;
+function toggleFolderStyleMode() {
+    const next = settings.folderStyle === 'dials' ? 'tabs' : 'dials';
+    if (settings.folderStyle === next) return;
+
+    settings.folderStyle = next;
+    updateFolderStyleToggleIcon();
     chrome.storage.local.set({ settings });
     processRefresh({ transitionFolderStyle: true });
+}
+
+if (folderStyleToggleBtn) {
+    folderStyleToggleBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        toggleFolderStyleMode();
+    });
 }
 
 defaultSortInput.oninput = function (e) {
