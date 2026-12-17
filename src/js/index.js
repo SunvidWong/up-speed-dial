@@ -3192,9 +3192,24 @@ document.addEventListener("contextmenu", function (e) {
     }
 });
 
+function isBlankFolderAreaClick(e) {
+    const t = e.target;
+    if (!t) return false;
+    if (t === document.body) return true;
+    if (t.id === 'tileContainer') return true;
+    if (t.classList && (t.classList.contains('container') || t.classList.contains('tileContainer'))) return true;
+    return false;
+}
+
 // todo: tidy this up
 window.addEventListener("click", e => {
     if (e.target.closest?.('.settingsCtl, #importFileLabel, .modal')) {
+        return;
+    }
+    // Folder (dials) mode: clicking an empty area goes back to the home folder
+    if (settings.folderStyle === 'dials' && currentFolder && currentFolder !== speedDialId && isBlankFolderAreaClick(e)) {
+        e.preventDefault();
+        openFolder(speedDialId);
         return;
     }
     if (e.target.className === 'tile-content' || e.target.className === 'tile-title') {
