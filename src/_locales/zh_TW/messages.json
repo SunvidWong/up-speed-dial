@@ -556,5 +556,29 @@
   },
   "hoverHighlightColor": {
     "message": "高亮顏色"
+  },
+  "hoverHighlightPosition": {
+    "message": "高亮條位置"
+  },
+  "hoverHighlightPositionTitle": {
+    "message": "高亮條位置"
+  },
+  "hlPosTop": {
+    "message": "撥號框上方"
+  },
+  "hlPosBottom": {
+    "message": "撥號框下方"
+  },
+  "hlPosLeft": {
+    "message": "撥號框左側"
+  },
+  "hlPosRight": {
+    "message": "撥號框右側"
+  },
+  "hlPosUnderName": {
+    "message": "撥號名稱下"
+  },
+  "hlPosNameBar": {
+    "message": "撥號名稱條高亮"
   }
 }

@@ -553,5 +553,29 @@
   },
   "hoverHighlightColor": {
     "message": "高亮颜色"
+  },
+  "hoverHighlightPosition": {
+    "message": "高亮条位置"
+  },
+  "hoverHighlightPositionTitle": {
+    "message": "高亮条位置"
+  },
+  "hlPosTop": {
+    "message": "拨号框上方"
+  },
+  "hlPosBottom": {
+    "message": "拨号框下方"
+  },
+  "hlPosLeft": {
+    "message": "拨号框左侧"
+  },
+  "hlPosRight": {
+    "message": "拨号框右侧"
+  },
+  "hlPosUnderName": {
+    "message": "拨号名称下"
+  },
+  "hlPosNameBar": {
+    "message": "拨号名称条高亮"
   }
 }

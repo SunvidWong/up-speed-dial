@@ -113,6 +113,11 @@ const textColor_picker = document.getElementById("textColor-picker");
 const textColor_picker_wrapper = document.getElementById("textColor-picker-wrapper");
 const hoverHighlightColorInput = document.getElementById("hoverHighlightColor");
 const hoverHighlightColorWrapper = document.getElementById("hoverHighlightColorWrapper");
+const hoverHighlightPositionBtn = document.getElementById("hoverHighlightPositionBtn");
+const hoverHighlightPositionLabel = document.getElementById("hoverHighlightPositionLabel");
+const highlightPositionModal = document.getElementById("highlightPositionModal");
+const highlightPositionModalContent = document.getElementById("highlightPositionModalContent");
+const highlightPositionOptions = document.getElementById("highlightPositionOptions");
 const imgInput = document.getElementById("file");
 const imgPreview = document.getElementById("preview");
 const wallpaperLayer = document.getElementById("wallpaperLayer");
@@ -290,6 +295,7 @@ let defaults = {
     defaultSort: 'first',
     textColor: '#ffffff',
     hoverHighlightColor: '#0a84ff',
+    hoverHighlightPosition: 'bottom',
     dialSize: 'medium',
     dialRatio: 'wide',
     folderStyle: 'tabs',
@@ -1481,8 +1487,8 @@ function hideSettings() {
 }
 
 function hideModals() {
-    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, versionsModal];
-    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, versionsModalContent]
+    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, versionsModal, highlightPositionModal];
+    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, versionsModalContent, highlightPositionModalContent]
 
     for (let button of document.getElementsByTagName('button')) {
         button.blur();
@@ -2691,6 +2697,40 @@ function addImage(image) {
 }
 
 // cross-fade the wallpaper layer between images (background-image can't transition)
+const HL_POSITIONS = ['top', 'bottom', 'left', 'right', 'under-name', 'name-bar'];
+const HL_POS_LABEL_KEYS = {
+    'top': 'hlPosTop', 'bottom': 'hlPosBottom', 'left': 'hlPosLeft',
+    'right': 'hlPosRight', 'under-name': 'hlPosUnderName', 'name-bar': 'hlPosNameBar'
+};
+
+function getHighlightContrastColor(color) {
+    if (!color || !/^#[0-9a-f]{6}$/i.test(color)) return '#ffffff';
+    const r = parseInt(color.slice(1, 3), 16) / 255;
+    const g = parseInt(color.slice(3, 5), 16) / 255;
+    const b = parseInt(color.slice(5, 7), 16) / 255;
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return lum > 0.62 ? '#111111' : '#ffffff';
+}
+
+function applyHighlightColorVars(color) {
+    const c = color || '#0a84ff';
+    document.documentElement.style.setProperty('--hover-highlight', c);
+    document.documentElement.style.setProperty('--hover-highlight-contrast', getHighlightContrastColor(c));
+}
+
+function updateHighlightPositionUI(pos) {
+    const p = HL_POSITIONS.includes(pos) ? pos : 'bottom';
+    document.body.dataset.hlPos = p;
+    if (hoverHighlightPositionLabel) {
+        hoverHighlightPositionLabel.textContent = chrome.i18n.getMessage(HL_POS_LABEL_KEYS[p]) || p;
+    }
+    if (highlightPositionOptions) {
+        highlightPositionOptions.querySelectorAll('.macPickerOption').forEach(opt => {
+            opt.classList.toggle('active', opt.dataset.pos === p);
+        });
+    }
+}
+
 function fadeWallpaperLayer(src) {
     if (!wallpaperLayer) return;
     if (!src) {
@@ -2740,7 +2780,8 @@ function applySettings(options = {}) {
         if (settings.textColor) {
             document.documentElement.style.setProperty('--color', settings.textColor);
         }
-        document.documentElement.style.setProperty('--hover-highlight', settings.hoverHighlightColor || '#0a84ff');
+        applyHighlightColorVars(settings.hoverHighlightColor);
+        updateHighlightPositionUI(settings.hoverHighlightPosition);
 
         /*
         if (settings.scaleImages) {
@@ -3409,13 +3450,28 @@ textColor_picker.onchange = function () {
 
 hoverHighlightColorInput.oninput = function () {
     hoverHighlightColorWrapper.style.backgroundColor = hoverHighlightColorInput.value;
-    document.documentElement.style.setProperty('--hover-highlight', hoverHighlightColorInput.value);
+    applyHighlightColorVars(hoverHighlightColorInput.value);
 };
 
 hoverHighlightColorInput.onchange = function () {
     hoverHighlightColorWrapper.style.backgroundColor = hoverHighlightColorInput.value;
     saveSettings();
 };
+
+if (hoverHighlightPositionBtn) hoverHighlightPositionBtn.onclick = function () {
+    updateHighlightPositionUI(settings.hoverHighlightPosition);
+    modalShowEffect(highlightPositionModalContent, highlightPositionModal);
+};
+
+if (highlightPositionOptions) highlightPositionOptions.addEventListener('click', function (e) {
+    const option = e.target.closest?.('.macPickerOption');
+    if (!option) return;
+    const pos = option.dataset.pos;
+    settings.hoverHighlightPosition = HL_POSITIONS.includes(pos) ? pos : 'bottom';
+    updateHighlightPositionUI(settings.hoverHighlightPosition);
+    hideModals();
+    saveSettings();
+});
 
 showTitlesInput.oninput = function (e) {
     saveSettings()

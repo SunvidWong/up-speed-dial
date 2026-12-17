@@ -268,6 +268,25 @@
     </div>
 </div>
 
+<!-- highlight position macOS-style picker -->
+<div class="modal" id="highlightPositionModal">
+    <div class="modal-content mac-picker" id="highlightPositionModalContent">
+        <div class="macPickerTitlebar">
+            <span class="macTraffic"><i class="traffic-close"></i><i class="traffic-min"></i><i class="traffic-zoom"></i></span>
+            <strong data-locale="hoverHighlightPositionTitle">Highlight Bar Position</strong>
+        </div>
+        <div class="macPickerOptions" id="highlightPositionOptions">
+            <button class="macPickerOption settingsCtl" type="button" data-pos="top"><span class="macPickerPreview preview-top"><i></i></span><span data-locale="hlPosTop">Top</span></button>
+            <button class="macPickerOption settingsCtl" type="button" data-pos="bottom"><span class="macPickerPreview preview-bottom"><i></i></span><span data-locale="hlPosBottom">Bottom</span></button>
+            <button class="macPickerOption settingsCtl" type="button" data-pos="left"><span class="macPickerPreview preview-left"><i></i></span><span data-locale="hlPosLeft">Left</span></button>
+            <button class="macPickerOption settingsCtl" type="button" data-pos="right"><span class="macPickerPreview preview-right"><i></i></span><span data-locale="hlPosRight">Right</span></button>
+            <button class="macPickerOption settingsCtl" type="button" data-pos="under-name"><span class="macPickerPreview preview-under-name"><i></i></span><span data-locale="hlPosUnderName">Below Name</span></button>
+            <button class="macPickerOption settingsCtl" type="button" data-pos="name-bar"><span class="macPickerPreview preview-name-bar"><i></i></span><span data-locale="hlPosNameBar">Name Bar Highlight</span></button>
+        </div>
+        <div class="macPickerFooter"><button class="close macPickerCancel settingsCtl" type="button" data-locale="cancel">Cancel</button></div>
+    </div>
+</div>
+
 <!-- import/export modal window -->
 <div class="modal" id="importExportModal">
     <div class="modal-content" id="importExportModalContent">
@@ -398,6 +417,14 @@
                     <div id="hoverHighlightColorWrapper">
                         <input class="settingsCtl" id="hoverHighlightColor" type="color">
                     </div>
+                </div>
+            </div>
+            <div class='row'>
+                <div class='column'>
+                    <label data-locale="hoverHighlightPosition">Highlight Bar Position</label>
+                </div>
+                <div class='column controls'>
+                    <label id="hoverHighlightPositionBtn" class="settingsLink settingsCtl"><span id="hoverHighlightPositionLabel">Bottom</span> ›</label>
                 </div>
             </div>
             <div class='row'>

@@ -1883,16 +1883,164 @@ body.macos-theme .sidenav input:checked + .slider {
 .tile:hover {
     z-index: 3;
 }
-.tile:not(.filtered-out):hover .tile-content {
-    box-shadow: 0 0 0 2px var(--hover-highlight, #0a84ff),
-                0 0 16px 2px color-mix(in srgb, var(--hover-highlight, #0a84ff) 65%, transparent),
-                inset 0 0 0 1px rgba(255, 255, 255, 0.22);
-}
 .tile-main {
     transition: opacity 0.3s ease,
                 transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
                 box-shadow 200ms ease;
 }
-.tile-content {
-    transition: box-shadow 180ms ease;
+.tile-content,
+.tile-title { position: relative; }
+
+/* highlight bar on the dial box: top / bottom / left / right */
+.tile:not(.filtered-out) .tile-content::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    background: var(--hover-highlight, #0a84ff);
+    border-radius: 3px;
+    box-shadow: 0 0 12px 1px color-mix(in srgb, var(--hover-highlight, #0a84ff) 65%, transparent);
+    opacity: 0;
+    transition: opacity 150ms ease;
 }
+body[data-hl-pos="top"] .tile:not(.filtered-out) .tile-content::after,
+body[data-hl-pos="bottom"] .tile:not(.filtered-out) .tile-content::after {
+    left: 12%;
+    right: 12%;
+    height: 3px;
+}
+body[data-hl-pos="top"] .tile:not(.filtered-out) .tile-content::after { top: 0; }
+body[data-hl-pos="bottom"] .tile:not(.filtered-out) .tile-content::after { bottom: 0; }
+body[data-hl-pos="left"] .tile:not(.filtered-out) .tile-content::after,
+body[data-hl-pos="right"] .tile:not(.filtered-out) .tile-content::after {
+    top: 12%;
+    bottom: 12%;
+    width: 3px;
+}
+body[data-hl-pos="left"] .tile:not(.filtered-out) .tile-content::after { left: 0; }
+body[data-hl-pos="right"] .tile:not(.filtered-out) .tile-content::after { right: 0; }
+body[data-hl-pos="top"] .tile:not(.filtered-out):hover .tile-content::after,
+body[data-hl-pos="bottom"] .tile:not(.filtered-out):hover .tile-content::after,
+body[data-hl-pos="left"] .tile:not(.filtered-out):hover .tile-content::after,
+body[data-hl-pos="right"] .tile:not(.filtered-out):hover .tile-content::after {
+    opacity: 1;
+}
+
+/* highlight bar below the dial name */
+.tile:not(.filtered-out) .tile-title::after {
+    content: '';
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--hover-highlight, #0a84ff);
+    box-shadow: 0 0 12px 1px color-mix(in srgb, var(--hover-highlight, #0a84ff) 65%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+}
+body[data-hl-pos="under-name"] .tile:not(.filtered-out):hover .tile-title::after {
+    opacity: 1;
+}
+
+/* highlight the whole dial-name bar */
+body[data-hl-pos="name-bar"] .tile:not(.filtered-out):hover .tile-title {
+    background: var(--hover-highlight, #0a84ff);
+    color: var(--hover-highlight-contrast, #ffffff);
+    border-radius: 6px;
+    box-shadow: 0 0 14px 1px color-mix(in srgb, var(--hover-highlight, #0a84ff) 55%, transparent);
+}
+
+
+/* ---- macOS-style highlight-bar position picker ---- */
+#highlightPositionModal {
+    background-color: rgba(0, 0, 0, 0.28);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+#highlightPositionModalContent.mac-picker {
+    width: 360px;
+    padding: 0;
+    background: rgba(30, 30, 32, 0.80);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+.macPickerTitlebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+.macTraffic { display: inline-flex; gap: 7px; margin-right: 4px; }
+.macTraffic i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.macTraffic .traffic-close { background: #ff5f57; }
+.macTraffic .traffic-min { background: #febc2e; }
+.macTraffic .traffic-zoom { background: #28c840; }
+.macPickerOptions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    padding: 8px 16px 6px 16px;
+}
+.macPickerOption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.3;
+    transition: background 150ms ease, transform 150ms ease, border-color 150ms ease;
+}
+.macPickerOption:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
+.macPickerOption.active {
+    background: rgba(10, 132, 255, 0.28);
+    border-color: rgba(10, 132, 255, 0.95);
+    box-shadow: inset 0 0 0 1px rgba(10, 132, 255, 0.45), 0 8px 22px rgba(10, 132, 255, 0.22);
+}
+.macPickerPreview {
+    position: relative;
+    display: block;
+    width: 52px;
+    height: 34px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.14);
+}
+.macPickerPreview i {
+    position: absolute;
+    display: block;
+    background: var(--hover-highlight, #0a84ff);
+    border-radius: 2px;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--hover-highlight, #0a84ff) 70%, transparent);
+}
+.macPickerPreview.preview-top i { top: 0; left: 16%; right: 16%; height: 3px; }
+.macPickerPreview.preview-bottom i { bottom: 0; left: 16%; right: 16%; height: 3px; }
+.macPickerPreview.preview-left i { top: 16%; bottom: 16%; left: 0; width: 3px; }
+.macPickerPreview.preview-right i { top: 16%; bottom: 16%; right: 0; width: 3px; }
+.macPickerPreview.preview-under-name i { left: 22%; right: 22%; bottom: 1px; height: 3px; }
+.macPickerPreview.preview-name-bar i { left: 12%; right: 12%; bottom: 5px; height: 9px; border-radius: 3px; }
+.macPickerFooter { display: flex; justify-content: flex-end; padding: 6px 16px 14px 16px; }
+.macPickerCancel {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #e8e8ed !important;
+    border-radius: 8px !important;
+    border: none;
+    padding: 6px 16px !important;
+    width: auto !important;
+    font-size: 13px;
+    cursor: pointer;
+}
+.macPickerCancel:hover { background: rgba(255, 255, 255, 0.18) !important; }

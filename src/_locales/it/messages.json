@@ -556,5 +556,29 @@
   },
   "hoverHighlightColor": {
     "message": "Colore evidenziazione"
+  },
+  "hoverHighlightPosition": {
+    "message": "Highlight Bar Position"
+  },
+  "hoverHighlightPositionTitle": {
+    "message": "Highlight Bar Position"
+  },
+  "hlPosTop": {
+    "message": "Top"
+  },
+  "hlPosBottom": {
+    "message": "Bottom"
+  },
+  "hlPosLeft": {
+    "message": "Left"
+  },
+  "hlPosRight": {
+    "message": "Right"
+  },
+  "hlPosUnderName": {
+    "message": "Below Name"
+  },
+  "hlPosNameBar": {
+    "message": "Name Bar Highlight"
   }
 }
