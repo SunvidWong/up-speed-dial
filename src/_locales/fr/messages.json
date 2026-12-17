@@ -553,5 +553,8 @@
   },
   "undoRestoreConfirm": {
     "message": "Undo the last restore? Your dials will be switched back to the previous snapshot."
+  },
+  "hoverHighlightColor": {
+    "message": "Couleur de surbrillance"
   }
 }

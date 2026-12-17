@@ -111,6 +111,8 @@ const color_picker = document.getElementById("color-picker");
 const color_picker_wrapper = document.getElementById("color-picker-wrapper");
 const textColor_picker = document.getElementById("textColor-picker");
 const textColor_picker_wrapper = document.getElementById("textColor-picker-wrapper");
+const hoverHighlightColorInput = document.getElementById("hoverHighlightColor");
+const hoverHighlightColorWrapper = document.getElementById("hoverHighlightColorWrapper");
 const imgInput = document.getElementById("file");
 const imgPreview = document.getElementById("preview");
 const wallpaperLayer = document.getElementById("wallpaperLayer");
@@ -287,6 +289,7 @@ let defaults = {
     maxCols: '100',
     defaultSort: 'first',
     textColor: '#ffffff',
+    hoverHighlightColor: '#0a84ff',
     dialSize: 'medium',
     dialRatio: 'wide',
     folderStyle: 'tabs',
@@ -2737,6 +2740,7 @@ function applySettings(options = {}) {
         if (settings.textColor) {
             document.documentElement.style.setProperty('--color', settings.textColor);
         }
+        document.documentElement.style.setProperty('--hover-highlight', settings.hoverHighlightColor || '#0a84ff');
 
         /*
         if (settings.scaleImages) {
@@ -2933,6 +2937,8 @@ function applySettings(options = {}) {
         color_picker_wrapper.style.backgroundColor = settings.backgroundColor;
         textColor_picker.value = settings.textColor;
         textColor_picker_wrapper.style.backgroundColor = settings.textColor;
+        hoverHighlightColorInput.value = settings.hoverHighlightColor || '#0a84ff';
+        hoverHighlightColorWrapper.style.backgroundColor = hoverHighlightColorInput.value;
         showTitlesInput.checked = settings.showTitles;
         showCreateDialInput.checked = settings.showAddSite;
         largeTilesInput.checked = settings.largeTiles;
@@ -2989,6 +2995,7 @@ function saveSettings(nextWallpaperSrc) {
     settings.wallpaper = wallPaperEnabled.checked;
     settings.backgroundColor = color_picker.value;
     settings.textColor = textColor_picker.value;
+    settings.hoverHighlightColor = hoverHighlightColorInput.value;
     settings.showTitles = showTitlesInput.checked;
     settings.showAddSite = showCreateDialInput.checked;
     settings.largeTiles = largeTilesInput.checked;
@@ -3398,6 +3405,16 @@ textColor_picker.onchange = function () {
     if (settings.textColor !== textColor_picker.value) {
         saveSettings();
     }
+};
+
+hoverHighlightColorInput.oninput = function () {
+    hoverHighlightColorWrapper.style.backgroundColor = hoverHighlightColorInput.value;
+    document.documentElement.style.setProperty('--hover-highlight', hoverHighlightColorInput.value);
+};
+
+hoverHighlightColorInput.onchange = function () {
+    hoverHighlightColorWrapper.style.backgroundColor = hoverHighlightColorInput.value;
+    saveSettings();
 };
 
 showTitlesInput.oninput = function (e) {

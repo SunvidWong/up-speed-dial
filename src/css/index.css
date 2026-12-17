@@ -1872,3 +1872,27 @@ body.macos-theme .sidenav input:checked + .slider {
 .syncIcon.synced svg { fill: #34d399; filter: none; }
 .syncIcon.error svg { fill: #ff5f57; filter: none; }
 @keyframes syncSpin { to { transform: rotate(360deg); } }
+
+/* ---- speed dial hover: slight scale + bright highlight frame ---- */
+.tile:not(.filtered-out):hover .tile-main {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    position: relative;
+    z-index: 2;
+}
+.tile:hover {
+    z-index: 3;
+}
+.tile:not(.filtered-out):hover .tile-content {
+    box-shadow: 0 0 0 2px var(--hover-highlight, #0a84ff),
+                0 0 16px 2px color-mix(in srgb, var(--hover-highlight, #0a84ff) 65%, transparent),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.tile-main {
+    transition: opacity 0.3s ease,
+                transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 200ms ease;
+}
+.tile-content {
+    transition: box-shadow 180ms ease;
+}

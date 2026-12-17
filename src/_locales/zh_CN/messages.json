@@ -550,5 +550,8 @@
   },
   "undoRestoreConfirm": {
     "message": "撤销上次恢复？拨号会切回上一个快照。"
+  },
+  "hoverHighlightColor": {
+    "message": "高亮颜色"
   }
 }
