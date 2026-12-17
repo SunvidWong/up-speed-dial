@@ -268,20 +268,44 @@
     </div>
 </div>
 
-<!-- highlight position macOS-style picker -->
+<!-- highlight settings macOS-style dialog (everything about the hover highlight) -->
 <div class="modal" id="highlightPositionModal">
     <div class="modal-content mac-picker" id="highlightPositionModalContent">
         <div class="macPickerTitlebar">
             <span class="macTraffic"><i class="traffic-close"></i><i class="traffic-min"></i><i class="traffic-zoom"></i></span>
-            <strong data-locale="hoverHighlightPositionTitle">Highlight Bar Position</strong>
+            <strong data-locale="highlightSettingsTitle">Highlight Bar</strong>
         </div>
-        <div class="macPickerOptions" id="highlightPositionOptions">
-            <button class="macPickerOption settingsCtl" type="button" data-pos="top"><span class="macPickerPreview preview-top"><i></i></span><span data-locale="hlPosTop">Top</span></button>
-            <button class="macPickerOption settingsCtl" type="button" data-pos="bottom"><span class="macPickerPreview preview-bottom"><i></i></span><span data-locale="hlPosBottom">Bottom</span></button>
-            <button class="macPickerOption settingsCtl" type="button" data-pos="left"><span class="macPickerPreview preview-left"><i></i></span><span data-locale="hlPosLeft">Left</span></button>
-            <button class="macPickerOption settingsCtl" type="button" data-pos="right"><span class="macPickerPreview preview-right"><i></i></span><span data-locale="hlPosRight">Right</span></button>
-            <button class="macPickerOption settingsCtl" type="button" data-pos="under-name"><span class="macPickerPreview preview-under-name"><i></i></span><span data-locale="hlPosUnderName">Below Name</span></button>
-            <button class="macPickerOption settingsCtl" type="button" data-pos="name-bar"><span class="macPickerPreview preview-name-bar"><i></i></span><span data-locale="hlPosNameBar">Name Bar Highlight</span></button>
+        <div class="hlDemoStage">
+            <div class="tile hlDemoTile preview-hover">
+                <div class="tile-main">
+                    <div class="tile-content hlDemoContent"></div>
+                    <div class="tile-title">Up Speed Dial</div>
+                </div>
+            </div>
+        </div>
+        <div class="hlControls">
+            <div class="hlControlRow">
+                <label data-locale="hoverHighlightColor">Highlight Color</label>
+                <div id="hoverHighlightColorWrapper">
+                    <input class="settingsCtl" id="hoverHighlightColor" type="color">
+                </div>
+            </div>
+            <div class="hlControlRow">
+                <label data-locale="highlightOpacity">Opacity</label>
+                <div class="hlOpacityWrap">
+                    <input class="settingsCtl hlOpacitySlider" id="hoverHighlightOpacity" type="range" min="0" max="100" step="1" value="100">
+                    <span id="hoverHighlightOpacityValue">100%</span>
+                </div>
+            </div>
+            <div class="hlSectionLabel" data-locale="hoverHighlightPosition">Highlight Bar Position</div>
+            <div class="macPickerOptions" id="highlightPositionOptions">
+                <button class="macPickerOption settingsCtl" type="button" data-pos="top"><span class="macPickerPreview preview-top"><i></i></span><span data-locale="hlPosTop">Top</span></button>
+                <button class="macPickerOption settingsCtl" type="button" data-pos="bottom"><span class="macPickerPreview preview-bottom"><i></i></span><span data-locale="hlPosBottom">Bottom</span></button>
+                <button class="macPickerOption settingsCtl" type="button" data-pos="left"><span class="macPickerPreview preview-left"><i></i></span><span data-locale="hlPosLeft">Left</span></button>
+                <button class="macPickerOption settingsCtl" type="button" data-pos="right"><span class="macPickerPreview preview-right"><i></i></span><span data-locale="hlPosRight">Right</span></button>
+                <button class="macPickerOption settingsCtl" type="button" data-pos="under-name"><span class="macPickerPreview preview-under-name"><i></i></span><span data-locale="hlPosUnderName">Below Name</span></button>
+                <button class="macPickerOption settingsCtl" type="button" data-pos="name-bar"><span class="macPickerPreview preview-name-bar"><i></i></span><span data-locale="hlPosNameBar">Name Bar Highlight</span></button>
+            </div>
         </div>
         <div class="macPickerFooter"><button class="close macPickerCancel settingsCtl" type="button" data-locale="cancel">Cancel</button></div>
     </div>
@@ -411,20 +435,10 @@
             </div>
             <div class='row'>
                 <div class='column'>
-                    <label data-locale="hoverHighlightColor">Highlight Color</label>
+                    <label data-locale="highlightSettingsTitle">Highlight Bar</label>
                 </div>
                 <div class='column controls'>
-                    <div id="hoverHighlightColorWrapper">
-                        <input class="settingsCtl" id="hoverHighlightColor" type="color">
-                    </div>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="hoverHighlightPosition">Highlight Bar Position</label>
-                </div>
-                <div class='column controls'>
-                    <label id="hoverHighlightPositionBtn" class="settingsLink settingsCtl"><span id="hoverHighlightPositionLabel">Bottom</span> ›</label>
+                    <label id="hoverHighlightPositionBtn" class="settingsLink settingsCtl" data-locale="highlightSettingsEntry">Highlight Style…</label>
                 </div>
             </div>
             <div class='row'>

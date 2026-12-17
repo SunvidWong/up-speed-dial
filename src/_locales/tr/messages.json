@@ -580,5 +580,14 @@
   },
   "hlPosNameBar": {
     "message": "Name Bar Highlight"
+  },
+  "highlightSettingsEntry": {
+    "message": "Vurgu stili…"
+  },
+  "highlightSettingsTitle": {
+    "message": "Vurgu stili"
+  },
+  "highlightOpacity": {
+    "message": "Opaklık"
   }
 }

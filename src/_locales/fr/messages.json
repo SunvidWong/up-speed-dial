@@ -580,5 +580,14 @@
   },
   "hlPosNameBar": {
     "message": "Name Bar Highlight"
+  },
+  "highlightSettingsEntry": {
+    "message": "Style de surbrillance…"
+  },
+  "highlightSettingsTitle": {
+    "message": "Style de surbrillance"
+  },
+  "highlightOpacity": {
+    "message": "Opacité"
   }
 }

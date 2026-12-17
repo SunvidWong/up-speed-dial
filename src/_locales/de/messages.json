@@ -580,5 +580,14 @@
   },
   "hlPosNameBar": {
     "message": "Name Bar Highlight"
+  },
+  "highlightSettingsEntry": {
+    "message": "Hervorhebungsstil…"
+  },
+  "highlightSettingsTitle": {
+    "message": "Hervorhebungsstil"
+  },
+  "highlightOpacity": {
+    "message": "Deckkraft"
   }
 }

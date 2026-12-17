@@ -580,5 +580,14 @@
   },
   "hlPosNameBar": {
     "message": "Name Bar Highlight"
+  },
+  "highlightSettingsEntry": {
+    "message": "ハイライトスタイル…"
+  },
+  "highlightSettingsTitle": {
+    "message": "ハイライトスタイル"
+  },
+  "highlightOpacity": {
+    "message": "不透明度"
   }
 }

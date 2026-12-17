@@ -113,6 +113,8 @@ const textColor_picker = document.getElementById("textColor-picker");
 const textColor_picker_wrapper = document.getElementById("textColor-picker-wrapper");
 const hoverHighlightColorInput = document.getElementById("hoverHighlightColor");
 const hoverHighlightColorWrapper = document.getElementById("hoverHighlightColorWrapper");
+const hoverHighlightOpacityInput = document.getElementById("hoverHighlightOpacity");
+const hoverHighlightOpacityValue = document.getElementById("hoverHighlightOpacityValue");
 const hoverHighlightPositionBtn = document.getElementById("hoverHighlightPositionBtn");
 const hoverHighlightPositionLabel = document.getElementById("hoverHighlightPositionLabel");
 const highlightPositionModal = document.getElementById("highlightPositionModal");
@@ -296,6 +298,7 @@ let defaults = {
     textColor: '#ffffff',
     hoverHighlightColor: '#0a84ff',
     hoverHighlightPosition: 'bottom',
+    hoverHighlightOpacity: 100,
     dialSize: 'medium',
     dialRatio: 'wide',
     folderStyle: 'tabs',
@@ -2712,9 +2715,17 @@ function getHighlightContrastColor(color) {
     return lum > 0.62 ? '#111111' : '#ffffff';
 }
 
-function applyHighlightColorVars(color) {
+function applyHighlightColorVars(color, opacityPercent) {
     const c = color || '#0a84ff';
-    document.documentElement.style.setProperty('--hover-highlight', c);
+    let r = 10, g = 132, b = 255;
+    if (/^#[0-9a-f]{6}$/i.test(c)) {
+        r = parseInt(c.slice(1, 3), 16);
+        g = parseInt(c.slice(3, 5), 16);
+        b = parseInt(c.slice(5, 7), 16);
+    }
+    const op = (opacityPercent === undefined || opacityPercent === null) ? 100 : Number(opacityPercent);
+    const alpha = Math.max(0, Math.min(1, (isNaN(op) ? 100 : op) / 100));
+    document.documentElement.style.setProperty('--hover-highlight', `rgba(${r}, ${g}, ${b}, ${alpha})`);
     document.documentElement.style.setProperty('--hover-highlight-contrast', getHighlightContrastColor(c));
 }
 
@@ -2780,7 +2791,7 @@ function applySettings(options = {}) {
         if (settings.textColor) {
             document.documentElement.style.setProperty('--color', settings.textColor);
         }
-        applyHighlightColorVars(settings.hoverHighlightColor);
+        applyHighlightColorVars(settings.hoverHighlightColor, settings.hoverHighlightOpacity);
         updateHighlightPositionUI(settings.hoverHighlightPosition);
 
         /*
@@ -2980,6 +2991,11 @@ function applySettings(options = {}) {
         textColor_picker_wrapper.style.backgroundColor = settings.textColor;
         hoverHighlightColorInput.value = settings.hoverHighlightColor || '#0a84ff';
         hoverHighlightColorWrapper.style.backgroundColor = hoverHighlightColorInput.value;
+        if (hoverHighlightOpacityInput) {
+            const op = (settings.hoverHighlightOpacity === undefined || settings.hoverHighlightOpacity === null) ? 100 : settings.hoverHighlightOpacity;
+            hoverHighlightOpacityInput.value = String(op);
+            if (hoverHighlightOpacityValue) hoverHighlightOpacityValue.textContent = op + '%';
+        }
         showTitlesInput.checked = settings.showTitles;
         showCreateDialInput.checked = settings.showAddSite;
         largeTilesInput.checked = settings.largeTiles;
@@ -3037,6 +3053,7 @@ function saveSettings(nextWallpaperSrc) {
     settings.backgroundColor = color_picker.value;
     settings.textColor = textColor_picker.value;
     settings.hoverHighlightColor = hoverHighlightColorInput.value;
+    settings.hoverHighlightOpacity = Number(hoverHighlightOpacityInput ? hoverHighlightOpacityInput.value : 100);
     settings.showTitles = showTitlesInput.checked;
     settings.showAddSite = showCreateDialInput.checked;
     settings.largeTiles = largeTilesInput.checked;
@@ -3450,7 +3467,7 @@ textColor_picker.onchange = function () {
 
 hoverHighlightColorInput.oninput = function () {
     hoverHighlightColorWrapper.style.backgroundColor = hoverHighlightColorInput.value;
-    applyHighlightColorVars(hoverHighlightColorInput.value);
+    applyHighlightColorVars(hoverHighlightColorInput.value, hoverHighlightOpacityInput ? hoverHighlightOpacityInput.value : settings.hoverHighlightOpacity);
 };
 
 hoverHighlightColorInput.onchange = function () {
@@ -3458,7 +3475,27 @@ hoverHighlightColorInput.onchange = function () {
     saveSettings();
 };
 
+if (hoverHighlightOpacityInput) {
+    hoverHighlightOpacityInput.oninput = function () {
+        if (hoverHighlightOpacityValue) hoverHighlightOpacityValue.textContent = hoverHighlightOpacityInput.value + '%';
+        applyHighlightColorVars(hoverHighlightColorInput.value, hoverHighlightOpacityInput.value);
+    };
+    hoverHighlightOpacityInput.onchange = function () {
+        settings.hoverHighlightOpacity = Number(hoverHighlightOpacityInput.value);
+        saveSettings();
+    };
+}
+
 if (hoverHighlightPositionBtn) hoverHighlightPositionBtn.onclick = function () {
+    // refresh controls from saved settings before showing the dialog
+    hoverHighlightColorInput.value = settings.hoverHighlightColor || '#0a84ff';
+    hoverHighlightColorWrapper.style.backgroundColor = hoverHighlightColorInput.value;
+    if (hoverHighlightOpacityInput) {
+        const op = (settings.hoverHighlightOpacity === undefined || settings.hoverHighlightOpacity === null) ? 100 : settings.hoverHighlightOpacity;
+        hoverHighlightOpacityInput.value = String(op);
+        if (hoverHighlightOpacityValue) hoverHighlightOpacityValue.textContent = op + '%';
+    }
+    applyHighlightColorVars(hoverHighlightColorInput.value, hoverHighlightOpacityInput ? hoverHighlightOpacityInput.value : 100);
     updateHighlightPositionUI(settings.hoverHighlightPosition);
     modalShowEffect(highlightPositionModalContent, highlightPositionModal);
 };
@@ -3469,7 +3506,6 @@ if (highlightPositionOptions) highlightPositionOptions.addEventListener('click',
     const pos = option.dataset.pos;
     settings.hoverHighlightPosition = HL_POSITIONS.includes(pos) ? pos : 'bottom';
     updateHighlightPositionUI(settings.hoverHighlightPosition);
-    hideModals();
     saveSettings();
 });
 

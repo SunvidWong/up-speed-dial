@@ -1874,13 +1874,13 @@ body.macos-theme .sidenav input:checked + .slider {
 @keyframes syncSpin { to { transform: rotate(360deg); } }
 
 /* ---- speed dial hover: slight scale + bright highlight frame ---- */
-.tile:not(.filtered-out):hover .tile-main {
+.tile:not(.filtered-out):is(:hover, .preview-hover) .tile-main {
     transform: scale(1.05) translateY(-2px);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     position: relative;
     z-index: 2;
 }
-.tile:hover {
+.tile:is(:hover, .preview-hover) {
     z-index: 3;
     /* .tile carries content-visibility:auto (paint containment), which clips the
        highlight bars placed outside the dial box. On hover the tile is on screen,
@@ -1922,10 +1922,10 @@ body[data-hl-pos="right"] .tile:not(.filtered-out) .tile-content::after {
 }
 body[data-hl-pos="left"] .tile:not(.filtered-out) .tile-content::after { left: -4px; }
 body[data-hl-pos="right"] .tile:not(.filtered-out) .tile-content::after { right: -4px; }
-body[data-hl-pos="top"] .tile:not(.filtered-out):hover .tile-content::after,
-body[data-hl-pos="bottom"] .tile:not(.filtered-out):hover .tile-content::after,
-body[data-hl-pos="left"] .tile:not(.filtered-out):hover .tile-content::after,
-body[data-hl-pos="right"] .tile:not(.filtered-out):hover .tile-content::after {
+body[data-hl-pos="top"] .tile:not(.filtered-out):is(:hover, .preview-hover) .tile-content::after,
+body[data-hl-pos="bottom"] .tile:not(.filtered-out):is(:hover, .preview-hover) .tile-content::after,
+body[data-hl-pos="left"] .tile:not(.filtered-out):is(:hover, .preview-hover) .tile-content::after,
+body[data-hl-pos="right"] .tile:not(.filtered-out):is(:hover, .preview-hover) .tile-content::after {
     opacity: 1;
 }
 
@@ -1947,12 +1947,12 @@ body[data-hl-pos="right"] .tile:not(.filtered-out):hover .tile-content::after {
 body[data-hl-pos="under-name"] .tile:not(.filtered-out) .tile-title {
     padding-bottom: 7px;
 }
-body[data-hl-pos="under-name"] .tile:not(.filtered-out):hover .tile-title::after {
+body[data-hl-pos="under-name"] .tile:not(.filtered-out):is(:hover, .preview-hover) .tile-title::after {
     opacity: 1;
 }
 
 /* highlight the whole dial-name bar — macOS-style gradient glass */
-body[data-hl-pos="name-bar"] .tile:not(.filtered-out):hover .tile-title {
+body[data-hl-pos="name-bar"] .tile:not(.filtered-out):is(:hover, .preview-hover) .tile-title {
     background:
         linear-gradient(135deg,
             color-mix(in srgb, var(--hover-highlight, #0a84ff) 62%, rgba(255, 255, 255, 0.38)) 0%,
@@ -1978,7 +1978,9 @@ body[data-hl-pos="name-bar"] .tile:not(.filtered-out):hover .tile-title {
     backdrop-filter: blur(4px);
 }
 #highlightPositionModalContent.mac-picker {
-    width: 360px;
+    width: 380px;
+    max-height: 90vh;
+    overflow-y: auto;
     padding: 0;
     background: rgba(30, 30, 32, 0.80);
     -webkit-backdrop-filter: blur(30px) saturate(180%);
@@ -2073,3 +2075,90 @@ body[data-hl-pos="name-bar"] .tile:not(.filtered-out):hover .tile-title {
     cursor: pointer;
 }
 .macPickerCancel:hover { background: rgba(255, 255, 255, 0.18) !important; }
+
+
+/* ---- highlight settings dialog: single demo dial + controls ---- */
+.hlDemoStage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 16px 14px 16px;
+}
+.hlDemoTile.tile {
+    width: 190px;
+    height: 160px;
+    margin: 0;
+}
+.hlDemoTile .tile-main {
+    width: 100%;
+    height: 100%;
+}
+.hlDemoTile .tile-content {
+    width: 100%;
+    height: 122px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08) url("icons/icon128.png") center / contain no-repeat;
+}
+.hlDemoTile .tile-title {
+    opacity: 1 !important;
+    color: #ffffff;
+    text-align: center;
+}
+.hlControls { padding: 0 16px 4px 16px; }
+.hlControlRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 13px;
+    color: #e8e8ed;
+}
+#highlightPositionModalContent #hoverHighlightColorWrapper {
+    flex: 0 0 auto;
+    width: 50px;
+    height: 24px;
+    padding: 0;
+    border-radius: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+#highlightPositionModalContent #hoverHighlightColor {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    opacity: 0;
+    cursor: pointer;
+}
+.hlOpacityWrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 220px;
+}
+.hlOpacitySlider {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--hover-highlight, #0a84ff);
+    cursor: pointer;
+}
+#hoverHighlightOpacityValue {
+    width: 44px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #bdd0f2;
+}
+.hlSectionLabel {
+    padding: 10px 0 4px 0;
+    font-size: 12px;
+    color: #9aa7b8;
+    letter-spacing: 0.03em;
+}
+.hlControls .macPickerOptions {
+    padding: 6px 0 4px 0;
+}

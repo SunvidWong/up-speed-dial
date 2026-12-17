@@ -580,5 +580,14 @@
   },
   "hlPosNameBar": {
     "message": "Name Bar Highlight"
+  },
+  "highlightSettingsEntry": {
+    "message": "Стиль виділення…"
+  },
+  "highlightSettingsTitle": {
+    "message": "Стиль виділення"
+  },
+  "highlightOpacity": {
+    "message": "Непрозорість"
   }
 }

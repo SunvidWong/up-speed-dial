@@ -577,5 +577,14 @@
   },
   "hlPosNameBar": {
     "message": "拨号名称条高亮"
+  },
+  "highlightSettingsEntry": {
+    "message": "高亮条设置…"
+  },
+  "highlightSettingsTitle": {
+    "message": "高亮条设置"
+  },
+  "highlightOpacity": {
+    "message": "不透明度"
   }
 }

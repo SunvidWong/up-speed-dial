@@ -580,5 +580,14 @@
   },
   "hlPosNameBar": {
     "message": "撥號名稱條高亮"
+  },
+  "highlightSettingsEntry": {
+    "message": "高亮條設定…"
+  },
+  "highlightSettingsTitle": {
+    "message": "高亮條設定"
+  },
+  "highlightOpacity": {
+    "message": "不透明度"
   }
 }

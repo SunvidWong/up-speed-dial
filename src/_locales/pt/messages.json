@@ -580,5 +580,14 @@
   },
   "hlPosNameBar": {
     "message": "Name Bar Highlight"
+  },
+  "highlightSettingsEntry": {
+    "message": "Estilo de realce…"
+  },
+  "highlightSettingsTitle": {
+    "message": "Estilo de realce"
+  },
+  "highlightOpacity": {
+    "message": "Opacidade"
   }
 }
