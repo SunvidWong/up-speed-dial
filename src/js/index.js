@@ -143,6 +143,14 @@ const folderStyleInput = document.getElementById("folderStyle");
 // macOS theme + wallpaper source + backup/sync controls
 const macosThemeInput = document.getElementById('macosTheme');
 const wallpaperSourceInput = document.getElementById('wallpaperSource');
+const wallpaperKeysRow = document.getElementById('wallpaperKeysRow');
+const wallpaperPexelsKeyRow = document.getElementById('wallpaperPexelsKeyRow');
+
+function updateWallpaperKeyRows() {
+    const source = wallpaperSourceInput ? wallpaperSourceInput.value : 'default';
+    if (wallpaperKeysRow) wallpaperKeysRow.style.display = source === 'unsplash' ? '' : 'none';
+    if (wallpaperPexelsKeyRow) wallpaperPexelsKeyRow.style.display = source === 'pexels' ? '' : 'none';
+}
 const wallpaperRotateInput = document.getElementById('wallpaperRotate');
 const wallpaperRotateIntervalInput = document.getElementById('wallpaperRotateInterval');
 const rotateWallpaperBtn = document.getElementById('rotateWallpaperBtn');
@@ -2940,6 +2948,7 @@ function applySettings(options = {}) {
         rememberFolderInput.checked = settings.rememberFolder;
         macosThemeInput.checked = settings.macosTheme;
         wallpaperSourceInput.value = settings.wallpaperSource || 'default';
+        updateWallpaperKeyRows();
         wallpaperRotateIntervalInput.value = settings.wallpaperRotateInterval || 'daily';
 
         if (wallpaperSrc) {
@@ -3440,6 +3449,7 @@ function requestFromBackground(type, data) {
 wallpaperSourceInput.onchange = function () {
     const source = wallpaperSourceInput.value;
     settings.wallpaperSource = source;
+    updateWallpaperKeyRows();
     saveSettings();
 
     if (source === 'picsum' || source === 'unsplash' || source === 'pexels') {
