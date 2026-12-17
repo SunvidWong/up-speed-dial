@@ -3301,6 +3301,14 @@ window.addEventListener("mousedown", e => {
     }
 });
 
+// macOS-style dialog red traffic light closes the dialog
+document.addEventListener("click", function (e) {
+    if (e.target.closest?.(".macTraffic .traffic-close")) {
+        e.preventDefault();
+        hideModals();
+    }
+});
+
 window.addEventListener("keydown", event => {
     if (event.code === "Escape") {
         if (cancelActiveDialDrag(event)) return;
