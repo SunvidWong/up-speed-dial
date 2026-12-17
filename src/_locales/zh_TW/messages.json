@@ -598,5 +598,14 @@
   },
   "doneButton": {
     "message": "完成"
+  },
+  "theme": {
+    "message": "主題"
+  },
+  "optionMacosWide": {
+    "message": "macOS · 寬幅"
+  },
+  "optionMacosSquare": {
+    "message": "macOS · 方形"
   }
 }

@@ -598,5 +598,14 @@
   },
   "doneButton": {
     "message": "Fertig"
+  },
+  "theme": {
+    "message": "Design"
+  },
+  "optionMacosWide": {
+    "message": "macOS · Breit"
+  },
+  "optionMacosSquare": {
+    "message": "macOS · Quadratisch"
   }
 }

@@ -605,5 +605,14 @@
   },
   "doneButton": {
     "message": "Done"
+  },
+  "theme": {
+    "message": "Theme"
+  },
+  "optionMacosWide": {
+    "message": "macOS · Wide"
+  },
+  "optionMacosSquare": {
+    "message": "macOS · Square"
   }
 }

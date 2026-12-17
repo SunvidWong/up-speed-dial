@@ -598,5 +598,14 @@
   },
   "doneButton": {
     "message": "Tamam"
+  },
+  "theme": {
+    "message": "Tema"
+  },
+  "optionMacosWide": {
+    "message": "macOS · Geniş"
+  },
+  "optionMacosSquare": {
+    "message": "macOS · Kare"
   }
 }

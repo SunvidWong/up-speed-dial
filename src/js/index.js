@@ -188,7 +188,6 @@ const dialRatioInput = document.getElementById("dialRatio");
 const folderStyleInput = document.getElementById("folderStyle");
 
 // macOS theme + wallpaper source + backup/sync controls
-const macosThemeInput = document.getElementById('macosTheme');
 const wallpaperSourceInput = document.getElementById('wallpaperSource');
 const wallpaperKeysRow = document.getElementById('wallpaperKeysRow');
 const wallpaperPexelsKeyRow = document.getElementById('wallpaperPexelsKeyRow');
@@ -3048,11 +3047,12 @@ function applySettings(options = {}) {
         updateMaxColsLabel();
         dialSizeInput.value = String(dialSizeIndexForValue(settings.dialSize));
         updateDialSizeLabel();
-        dialRatioInput.value = settings.dialRatio;
+        dialRatioInput.value = settings.macosTheme
+            ? (settings.dialRatio === 'square' ? 'macos-square' : 'macos-wide')
+            : (settings.dialRatio === 'square' ? 'square' : 'wide');
         folderStyleInput.value = settings.folderStyle;
         defaultSortInput.value = settings.defaultSort;
         rememberFolderInput.checked = settings.rememberFolder;
-        macosThemeInput.checked = settings.macosTheme;
         wallpaperSourceInput.value = settings.wallpaperSource || 'default';
         updateWallpaperKeyRows();
         wallpaperRotateIntervalInput.value = settings.wallpaperRotateInterval || 'daily';
@@ -3092,12 +3092,13 @@ function saveSettings(nextWallpaperSrc) {
     settings.showSearchBtn = showSearchBtnInput.checked;
     settings.maxCols = maxColsValueForSlider(maxColsInput.value);
     settings.dialSize = (DIAL_SIZE_OPTIONS[Number(dialSizeInput.value)] || DIAL_SIZE_OPTIONS[3]).value;
-    settings.dialRatio = dialRatioInput.value;
+    const themeValue = dialRatioInput.value || 'wide';
+    settings.macosTheme = themeValue.startsWith('macos-');
+    settings.dialRatio = themeValue.endsWith('square') ? 'square' : 'wide';
     settings.folderStyle = folderStyleInput.value;
     settings.defaultSort = defaultSortInput.value;
     settings.rememberFolder = rememberFolderInput.checked;
     settings.currentFolder = currentFolder ? currentFolder : speedDialId;
-    settings.macosTheme = macosThemeInput.checked;
     settings.wallpaperSource = wallpaperSourceInput.value;
     settings.wallpaperRotateInterval = wallpaperRotateIntervalInput.value;
 
@@ -3577,10 +3578,6 @@ showSearchBtnInput.oninput = function (e) {
 }
 
 // --- macOS theme + wallpaper source + backup/sync controls ---
-
-macosThemeInput.oninput = function (e) {
-    saveSettings()
-}
 
 // helper: one-liner for fire-and-forget messages to the service worker
 function sendToBackground(type, data) {
