@@ -1,7 +1,7 @@
 # Up Speed Dial
 
 <p>
-  <a href="#install"><img src="assets/badges/install.svg" alt="Load unpacked — Chrome / Edge / Brave"></a>
+  <a href="https://github.com/SunvidWong/up-speed-dial/raw/master/up-speed-dial.zip"><img src="assets/badges/install.svg" alt="Download Up Speed Dial — Chrome / Edge / Brave"></a>
   <a href="https://github.com/SunvidWong/up-speed-dial"><img src="assets/badges/github.svg" alt="GitHub"></a>
 </p>
 
@@ -14,7 +14,7 @@
 - **页面截图缩略图（FVD 风格）**：编辑/新建拨号时可自动截取页面作为图标，失败回退 Open Graph；右键页面可「Refresh as Screenshot」
 - **缩略图**：自动抓取 Open Graph / 截图，支持自定义图片、Image URL
 - **开源壁纸自动换**：Picsum（免 key）、Unsplash、Pexels；每小时/每天/每次新标签页轮换；壁纸历史与收藏；淡入淡出切换
-- **一键同步到 Google Drive**：新标签页右上角的云同步按钮或设置里的「立即同步」。只用 Google 服务（`chrome.identity` + 你自己的 Google Drive `drive.file`），走 3-way 智能合并：本地/云端的新增、修改、删除自动合并，冲突默认保留本地
+- **一键同步到 Google Drive**：设置 → Google Drive 同步 →「立即同步」。只用 Google 服务（`chrome.identity` + 你自己的 Google Drive `drive.file`），走 3-way 智能合并：本地/云端的新增、修改、删除自动合并，冲突默认保留本地
 - **自动同步**：开启后定时（15 分钟）合并，书签改动也会触发一次去抖同步
 - **备份版本时间线**：Drive 里按时间保留最近 30 份（另加每日 1 份保留 30 天），可预览/恢复/下载/删除；恢复会新建 Speed Dial 文件夹并保留旧数据，可撤销上次恢复
 - **端到端加密备份**：PBKDF2 + AES-GCM（WebCrypto），可选开启；口令仅存本机
@@ -24,9 +24,11 @@
 
 ## 安装（Chrome / Edge / Brave）
 
-1. 打开 `chrome://extensions`，开启「开发者模式」。
-2. 点「加载已解压的扩展程序」，选择本仓库的 `src/` 目录。
-3. 新标签页即被替换。
+1. 点击顶部「Download · Chrome / Edge / Brave」徽章下载 `up-speed-dial.zip`（仅下载到本地，不会上架应用商店）。
+2. 解压 zip 到一个文件夹。
+3. 打开 `chrome://extensions`，开启「开发者模式」。
+4. 点「加载已解压的扩展程序」，选择解压后的文件夹。
+5. 新标签页即被替换。
 
 > 本扩展与商店版「Yet Another Speed Dial」是**两个不同的扩展**，可以同时安装（不同扩展 ID）。两者都声明了 New Tab 覆盖，Chrome 只会让其中一个接管新标签页；若想使用本扩展，请在 `chrome://extensions` 中把商店版停用即可（无需卸载）。本扩展不依赖商店版。
 
@@ -36,7 +38,7 @@
 
 ### Firefox
 
-`browser_specific_settings.gecko.id` 保留为 `up-speed-dial@sunvidwong.github.io`，可加载调试；部分能力（如 offscreen、identity）以 Chromium 为优先。
+当前发行包**不支持直接安装到 Firefox**。本包使用 Chromium 专用能力（`chrome.offscreen`、`chrome.identity.getAuthToken`、`background.service_worker` 等），需要单独制作 Firefox 适配版本后才能使用。`manifest.json` 中保留的 `browser_specific_settings.gecko.id` 仅供后续适配参考。
 
 ## 开发
 
@@ -57,6 +59,11 @@ npm install && npm run lint                   # ESLint（flat config）
 - `tools/`、`test/` — 脚本与单测
 - `docs/` — 分析、方案、OAuth 配置、codex 任务书
 
-## 许可证
+## 隐私与许可
 
-MIT。原项目版权归 conceptualspace 所有，本仓库保留原始版权与许可证声明（见 `LICENSE`）。
+- 隐私政策：[PRIVACY.md](PRIVACY.md)
+- 权限说明：[docs/PERMISSIONS.md](docs/PERMISSIONS.md)
+- 第三方组件许可：[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
+- 许可证：MIT（见 `LICENSE`）。原项目 Yet Another Speed Dial 版权归 conceptualspace 所有，本项目基于 MIT 许可继续维护并保留原始版权声明。
+
+> 当前版本不发布到 Chrome Web Store；安装包通过上方徽章直接从仓库下载。

@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "lint": "eslint src tools test"
+    "lint": "eslint src tools test",
+    "package": "node tools/package-extension.mjs"
   },
   "devDependencies": {
     "eslint": "^9.16.0"
