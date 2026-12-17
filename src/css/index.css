@@ -1904,20 +1904,20 @@ body.macos-theme .sidenav input:checked + .slider {
 }
 body[data-hl-pos="top"] .tile:not(.filtered-out) .tile-content::after,
 body[data-hl-pos="bottom"] .tile:not(.filtered-out) .tile-content::after {
-    left: 12%;
-    right: 12%;
+    left: 0;
+    right: 0;
     height: 3px;
 }
-body[data-hl-pos="top"] .tile:not(.filtered-out) .tile-content::after { top: 0; }
-body[data-hl-pos="bottom"] .tile:not(.filtered-out) .tile-content::after { bottom: 0; }
+body[data-hl-pos="top"] .tile:not(.filtered-out) .tile-content::after { top: -4px; }
+body[data-hl-pos="bottom"] .tile:not(.filtered-out) .tile-content::after { bottom: -4px; }
 body[data-hl-pos="left"] .tile:not(.filtered-out) .tile-content::after,
 body[data-hl-pos="right"] .tile:not(.filtered-out) .tile-content::after {
-    top: 12%;
-    bottom: 12%;
+    top: 0;
+    bottom: 0;
     width: 3px;
 }
-body[data-hl-pos="left"] .tile:not(.filtered-out) .tile-content::after { left: 0; }
-body[data-hl-pos="right"] .tile:not(.filtered-out) .tile-content::after { right: 0; }
+body[data-hl-pos="left"] .tile:not(.filtered-out) .tile-content::after { left: -4px; }
+body[data-hl-pos="right"] .tile:not(.filtered-out) .tile-content::after { right: -4px; }
 body[data-hl-pos="top"] .tile:not(.filtered-out):hover .tile-content::after,
 body[data-hl-pos="bottom"] .tile:not(.filtered-out):hover .tile-content::after,
 body[data-hl-pos="left"] .tile:not(.filtered-out):hover .tile-content::after,
@@ -1929,8 +1929,8 @@ body[data-hl-pos="right"] .tile:not(.filtered-out):hover .tile-content::after {
 .tile:not(.filtered-out) .tile-title::after {
     content: '';
     position: absolute;
-    left: 20%;
-    right: 20%;
+    left: 0;
+    right: 0;
     bottom: 0;
     height: 3px;
     border-radius: 3px;
@@ -1939,6 +1939,9 @@ body[data-hl-pos="right"] .tile:not(.filtered-out):hover .tile-content::after {
     opacity: 0;
     pointer-events: none;
     transition: opacity 150ms ease;
+}
+body[data-hl-pos="under-name"] .tile:not(.filtered-out) .tile-title {
+    padding-bottom: 4px;
 }
 body[data-hl-pos="under-name"] .tile:not(.filtered-out):hover .tile-title::after {
     opacity: 1;
