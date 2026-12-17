@@ -3099,6 +3099,10 @@ window.addEventListener("auxclick", e => {
 // listen for menu item
 window.addEventListener("mousedown", e => {
     hideMenus();
+    if (e.target.closest?.('.settingsCtl, #sidenav')) {
+        // allow inputs/selects/summary inside settings and modals to focus, open and toggle normally
+        return
+    }
     if (e.target.type === 'text' || e.target.id === 'maxcols' || e.target.id === 'defaultSort' || e.target.id === 'dialSize' || e.target.id === 'dialRatio' || e.target.id === 'folderStyle') {
         return
     }
