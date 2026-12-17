@@ -249,6 +249,20 @@ const WEB_SEARCH_ENGINES = {
     google: 'https://www.google.com/search?q='
 };
 
+// Make the engine pill's width follow the currently selected engine name.
+const webSearchMeasureCanvas = document.createElement('canvas');
+function updateWebSearchEngineWidth() {
+    if (!webSearchEngine) return;
+    const opt = webSearchEngine.options[webSearchEngine.selectedIndex];
+    const label = opt ? opt.text : '';
+    const cs = getComputedStyle(webSearchEngine);
+    const ctx = webSearchMeasureCanvas.getContext('2d');
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const textWidth = ctx.measureText(label).width;
+    // text + left/right padding (16px) + native dropdown arrow area (~30px)
+    webSearchEngine.style.width = Math.ceil(textWidth + 46) + 'px';
+}
+
 // clock
 const clock = document.getElementById('clock');
 
@@ -3081,7 +3095,10 @@ function applySettings(options = {}) {
         updateWallpaperKeyRows();
         wallpaperRotateIntervalInput.value = settings.wallpaperRotateInterval || 'daily';
         if (dialogPositionInput) dialogPositionInput.value = settings.dialogPosition || 'center';
-        if (webSearchEngine) webSearchEngine.value = settings.webSearchEngine || 'baidu';
+        if (webSearchEngine) {
+            webSearchEngine.value = settings.webSearchEngine || 'baidu';
+            updateWebSearchEngineWidth();
+        }
 
         if (wallpaperSrc) {
             imgPreview.onerror = function (e) {
@@ -5639,6 +5656,7 @@ document.querySelectorAll('.modal-content').forEach(function (content) {
 // fixed header web search
 if (webSearchEngine) {
     webSearchEngine.addEventListener('change', function () {
+        updateWebSearchEngineWidth();
         saveSettings();
         webSearchInput.focus();
     });
@@ -5660,4 +5678,11 @@ if (webSearchForm) {
             window.location.href = url;
         }
     });
+}
+
+
+// initial width for the engine pill (and again after the web font finishes loading)
+updateWebSearchEngineWidth();
+if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateWebSearchEngineWidth);
 }
