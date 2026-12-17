@@ -2519,3 +2519,82 @@ body[data-dialog-pos="right-bottom"] .modal .modal-content { margin: 0 22px 22px
 }
 #settingsDiv .macDialogBody { padding-top: 6px; }
 #settingsDiv .settingsCategoryList { padding-top: 0; }
+
+
+/* ---- settings home: macOS System Settings style category list ---- */
+#switchesContainer.settingsCategoryList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 12px;
+    overflow: hidden;
+    transform: none !important;
+    transition: none;
+}
+#switchesContainer.settingsCategoryList .settingsCategoryRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    margin: 0;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0;
+    background: transparent;
+    color: #f2f2f4;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background 140ms ease;
+    box-shadow: none;
+}
+#switchesContainer.settingsCategoryList .settingsCategoryRow:last-child {
+    border-bottom: none;
+}
+#switchesContainer.settingsCategoryList .settingsCategoryRow:hover {
+    background: rgba(255, 255, 255, 0.10);
+}
+#switchesContainer.settingsCategoryList .settingsCategoryRow:active {
+    background: rgba(255, 255, 255, 0.16);
+}
+.settingsCategoryIcon {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+.settingsCategoryIcon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+.settingsCategoryIcon.iconAppearance { background: linear-gradient(180deg, #3b9cff, #0a84ff); }
+.settingsCategoryIcon.iconLayout { background: linear-gradient(180deg, #43d47a, #25a84f); }
+.settingsCategoryIcon.iconWallpaper { background: linear-gradient(180deg, #ffb243, #ff9500); }
+.settingsCategoryIcon.iconHighlight { background: linear-gradient(180deg, #d57cff, #af52de); }
+.settingsCategoryIcon.iconSync { background: linear-gradient(180deg, #4fc3f7, #1d9bd1); }
+.settingsCategoryIcon.iconData { background: linear-gradient(180deg, #a3a3ab, #7c7c86); }
+.settingsCategoryLabel {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.settingsCategoryChevron {
+    flex: 0 0 auto;
+    color: rgba(255, 255, 255, 0.36);
+    font-size: 18px;
+    line-height: 1;
+}
