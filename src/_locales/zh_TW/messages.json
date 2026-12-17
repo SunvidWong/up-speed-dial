@@ -468,13 +468,13 @@
     "message": "Sync automatically"
   },
   "backupVersions": {
-    "message": "Backup versions…"
+    "message": "歷史備份"
   },
   "syncAdvanced": {
     "message": "Advanced (encryption / retention)"
   },
   "backupVersionsTitle": {
-    "message": "Backup versions"
+    "message": "歷史備份"
   },
   "backupVersionsHint": {
     "message": "Restore saves a new Speed Dial folder and keeps your old dials. You can undo the last restore."

@@ -465,13 +465,13 @@
     "message": "自动同步"
   },
   "backupVersions": {
-    "message": "备份版本…"
+    "message": "历史备份"
   },
   "syncAdvanced": {
     "message": "高级（加密 / 保留）"
   },
   "backupVersionsTitle": {
-    "message": "备份版本"
+    "message": "历史备份"
   },
   "backupVersionsHint": {
     "message": "恢复会创建一个新的 Speed Dial 文件夹并保留原有拨号，支持撤销上次恢复。"
