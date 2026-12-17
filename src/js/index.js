@@ -1541,6 +1541,17 @@ function hideMenus() {
     }
 }
 
+
+// Keep dialogs placed at the top-right just below the header bar.
+function updateDialogTopOffset() {
+    const header = document.getElementById('foldersContainer');
+    if (!header) return;
+    const bottom = Math.round(header.getBoundingClientRect().bottom + 8);
+    document.documentElement.style.setProperty('--dialog-top-offset', Math.max(0, bottom) + 'px');
+}
+window.addEventListener('resize', updateDialogTopOffset);
+window.addEventListener('load', updateDialogTopOffset);
+
 let settingsHideTimer = null;
 
 function openSettings() {
@@ -3047,6 +3058,7 @@ function applySettings(options = {}) {
         }
 
         document.body.dataset.dialogPos = settings.dialogPosition || 'center';
+        requestAnimationFrame(updateDialogTopOffset);
 
         resolve();
 
@@ -5506,6 +5518,7 @@ function init() {
 
 
     sidenav.style.display = "flex";
+    updateDialogTopOffset();
 
     new Sortable(foldersContainer, {
         animation: 150,

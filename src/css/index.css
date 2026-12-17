@@ -2319,7 +2319,7 @@ body[data-dialog-pos="right-top"] .modal {
     align-items: flex-start;
     justify-content: flex-end;
 }
-body[data-dialog-pos="right-top"] .modal .modal-content { margin: 22px 22px 0 0; }
+body[data-dialog-pos="right-top"] .modal .modal-content { margin: var(--dialog-top-offset, 88px) 22px 0 0; }
 body[data-dialog-pos="right-center"] .modal {
     align-items: center;
     justify-content: flex-end;
