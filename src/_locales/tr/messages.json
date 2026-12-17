@@ -607,5 +607,41 @@
   },
   "optionMacosSquare": {
     "message": "macOS · Kare"
+  },
+  "settingsAppearance": {
+    "message": "Görünüm ve tema"
+  },
+  "settingsLayout": {
+    "message": "Düzen ve içerik"
+  },
+  "settingsSync": {
+    "message": "Google Drive senkronizasyonu"
+  },
+  "settingsData": {
+    "message": "Veriler ve hakkında"
+  },
+  "dialogPosition": {
+    "message": "Pencere konumu"
+  },
+  "dialogPosCenter": {
+    "message": "Orta"
+  },
+  "dialogPosRightTop": {
+    "message": "Sağ üst"
+  },
+  "dialogPosRightCenter": {
+    "message": "Sağ orta"
+  },
+  "dialogPosRightBottom": {
+    "message": "Sağ alt"
+  },
+  "syncTabSync": {
+    "message": "Eşitle"
+  },
+  "syncTabHistory": {
+    "message": "Yedek geçmişi"
+  },
+  "syncTabAdvanced": {
+    "message": "Gelişmiş"
   }
 }

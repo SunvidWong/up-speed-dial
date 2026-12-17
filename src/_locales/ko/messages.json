@@ -607,5 +607,41 @@
   },
   "optionMacosSquare": {
     "message": "macOS · 정사각형"
+  },
+  "settingsAppearance": {
+    "message": "모양 및 테마"
+  },
+  "settingsLayout": {
+    "message": "레이아웃 및 콘텐츠"
+  },
+  "settingsSync": {
+    "message": "Google Drive 동기화"
+  },
+  "settingsData": {
+    "message": "데이터 및 정보"
+  },
+  "dialogPosition": {
+    "message": "대화상자 위치"
+  },
+  "dialogPosCenter": {
+    "message": "가운데"
+  },
+  "dialogPosRightTop": {
+    "message": "오른쪽 위"
+  },
+  "dialogPosRightCenter": {
+    "message": "오른쪽 가운데"
+  },
+  "dialogPosRightBottom": {
+    "message": "오른쪽 아래"
+  },
+  "syncTabSync": {
+    "message": "동기화"
+  },
+  "syncTabHistory": {
+    "message": "백업 기록"
+  },
+  "syncTabAdvanced": {
+    "message": "고급"
   }
 }

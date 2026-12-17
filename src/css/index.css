@@ -2278,3 +2278,248 @@ body[data-hl-pos="name-bar"] .tile:not(.filtered-out):is(:hover, .preview-hover)
 #wallpaperSettingsModalContent #file {
     display: none;
 }
+
+
+/* ---- settings category list (only buttons remain in the sidebar) ---- */
+#switchesContainer.settingsCategoryList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 10px;
+    transition: none;
+    transform: none !important;
+}
+#switchesContainer.settingsCategoryList .button.syncMainBtn {
+    width: 100%;
+    padding: 0.85em 1em;
+    font-size: 1rem;
+    border-radius: 12px;
+}
+
+/* ---- generic macOS settings dialog body ---- */
+.modal-content.mac-picker {
+    padding: 0;
+    width: 420px;
+    max-width: 94vw;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.macDialogBody {
+    padding: 4px 16px 8px 16px;
+    max-height: 66vh;
+    overflow-y: auto;
+}
+.macDialogBody .row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    align-items: center;
+    padding: 4px 0;
+}
+.macDialogBody .column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.macDialogBody .column.controls { align-items: flex-end; }
+.macDialogBody label { color: #e8e8ed; }
+.macDialogBody .settingsLink { cursor: pointer; }
+
+/* switches inside dialogs */
+.macDialogBody .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+.macDialogBody .switch input { opacity: 0; width: 0; height: 0; }
+.macDialogBody .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .2s;
+}
+.macDialogBody .slider:before {
+    position: absolute;
+    content: "";
+    height: 16px; width: 16px;
+    left: 4px; bottom: 4px;
+    background-color: white;
+    transition: .2s;
+}
+.macDialogBody input:checked + .slider { background-color: #2196F3; }
+.macDialogBody input:checked + .slider:before { transform: translateX(26px); }
+.macDialogBody .slider.round { border-radius: 34px; }
+.macDialogBody .slider.round:before { border-radius: 50%; }
+
+/* selects and text inputs inside dialogs */
+.macDialogBody select,
+.macDialogBody input[type="text"],
+.macDialogBody input[type="password"] {
+    outline: none;
+    padding: 0.42em 0.8em;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.10);
+    width: 100%;
+    max-width: 200px;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+.macDialogBody select option { background-color: #2c2c2e; color: #fff; }
+.macDialogBody input[type="password"]::placeholder { color: rgba(255,255,255,.45); }
+
+/* color pickers inside dialogs */
+.macDialogBody input[type="color"] {
+    opacity: 0;
+    display: block;
+    width: 50px;
+    height: 24px;
+    border: none;
+    cursor: pointer;
+}
+.macDialogBody #color-picker-wrapper,
+.macDialogBody #textColor-picker-wrapper {
+    width: 50px;
+    padding: 0;
+    border-radius: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* range sliders inside dialogs */
+.macDialogBody .rangeControl {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    width: 100%;
+}
+.macDialogBody .rangeControl input[type="range"].rangeSlider {
+    width: 100%;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    accent-color: #2196F3;
+    cursor: pointer;
+}
+.macDialogBody .rangeValue {
+    font-size: 12px;
+    color: #bdd0f2;
+    min-width: 3em;
+    text-align: right;
+    line-height: 1.2;
+}
+
+/* sync dialog tabs */
+.macTabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px 16px 8px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    margin-bottom: 4px;
+}
+.macTabBtn {
+    flex: 1;
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.06);
+    color: #cfd3da;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease;
+}
+.macTabBtn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.macTabBtn.active {
+    background: rgba(10, 132, 255, 0.28);
+    border-color: rgba(10, 132, 255, 0.75);
+    color: #fff;
+    font-weight: 600;
+}
+.macDialogBody .syncPanel { display: flex; flex-direction: column; gap: 8px; }
+.macDialogBody .syncPanel .button.syncMainBtn { width: 100%; }
+.macDialogBody .syncPanel .row { padding: 0; }
+.macDialogBody .syncStatus { color: #bdd0f2; }
+
+/* ---- dialog position preferences ---- */
+body[data-dialog-pos="right-top"] .modal {
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+body[data-dialog-pos="right-top"] .modal .modal-content { margin: 22px 22px 0 0; }
+body[data-dialog-pos="right-center"] .modal {
+    align-items: center;
+    justify-content: flex-end;
+}
+body[data-dialog-pos="right-center"] .modal .modal-content { margin: 0 22px 0 0; }
+body[data-dialog-pos="right-bottom"] .modal {
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+body[data-dialog-pos="right-bottom"] .modal .modal-content { margin: 0 22px 22px 0; }
+
+/* ---- macOS look for the remaining (non mac-picker) dialogs ---- */
+.modal-content {
+    background: rgba(30, 30, 32, 0.84);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    position: relative;
+}
+.modal-content.hasMacDot { padding-top: 24px; }
+.macCloseDot {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 5;
+    transition: filter 120ms ease, box-shadow 120ms ease;
+}
+.macCloseDot:hover {
+    filter: brightness(1.18);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.45), 0 0 8px rgba(255,95,87,0.6);
+}
+.modal-content .formItem > button,
+.modal-content .tileForm > button {
+    border-radius: 10px;
+}
+
+/* ---- macOS-style context menu ---- */
+.menu {
+    background: rgba(40, 40, 42, 0.78) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    overflow: hidden;
+    min-width: 190px;
+    padding: 5px;
+    box-sizing: border-box;
+}
+.menu-options { margin: 0 !important; padding: 0 !important; }
+.menu-option {
+    padding: 7px 12px !important;
+    border-radius: 7px;
+    color: #f2f2f4;
+    font-size: 13px;
+}
+.menu-option:hover { background-color: rgba(255, 255, 255, 0.14) !important; }
+.menu-separator hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 4px 6px;
+}

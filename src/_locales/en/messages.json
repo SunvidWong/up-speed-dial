@@ -614,5 +614,41 @@
   },
   "optionMacosSquare": {
     "message": "macOS · Square"
+  },
+  "settingsAppearance": {
+    "message": "Appearance & Theme"
+  },
+  "settingsLayout": {
+    "message": "Layout & Content"
+  },
+  "settingsSync": {
+    "message": "Google Drive Sync"
+  },
+  "settingsData": {
+    "message": "Data & About"
+  },
+  "dialogPosition": {
+    "message": "Dialog Position"
+  },
+  "dialogPosCenter": {
+    "message": "Center"
+  },
+  "dialogPosRightTop": {
+    "message": "Top Right"
+  },
+  "dialogPosRightCenter": {
+    "message": "Middle Right"
+  },
+  "dialogPosRightBottom": {
+    "message": "Bottom Right"
+  },
+  "syncTabSync": {
+    "message": "Sync"
+  },
+  "syncTabHistory": {
+    "message": "Backup History"
+  },
+  "syncTabAdvanced": {
+    "message": "Advanced"
   }
 }

@@ -195,6 +195,22 @@ const wallpaperSettingsBtn = document.getElementById('wallpaperSettingsBtn');
 const wallpaperSettingsModal = document.getElementById('wallpaperSettingsModal');
 const wallpaperSettingsModalContent = document.getElementById('wallpaperSettingsModalContent');
 
+// macOS-style settings category dialogs
+const appearanceSettingsModal = document.getElementById('appearanceSettingsModal');
+const appearanceSettingsModalContent = document.getElementById('appearanceSettingsModalContent');
+const layoutSettingsModal = document.getElementById('layoutSettingsModal');
+const layoutSettingsModalContent = document.getElementById('layoutSettingsModalContent');
+const syncSettingsModal = document.getElementById('syncSettingsModal');
+const syncSettingsModalContent = document.getElementById('syncSettingsModalContent');
+const dataSettingsModal = document.getElementById('dataSettingsModal');
+const dataSettingsModalContent = document.getElementById('dataSettingsModalContent');
+const openAppearanceBtn = document.getElementById('openAppearanceBtn');
+const openLayoutBtn = document.getElementById('openLayoutBtn');
+const openSyncSettingsBtn = document.getElementById('openSyncSettingsBtn');
+const openDataSettingsBtn = document.getElementById('openDataSettingsBtn');
+const syncTabs = document.getElementById('syncTabs');
+const dialogPositionInput = document.getElementById('dialogPosition');
+
 function updateWallpaperKeyRows() {
     const source = wallpaperSourceInput ? wallpaperSourceInput.value : 'default';
     if (wallpaperKeysRow) wallpaperKeysRow.style.display = source === 'unsplash' ? '' : 'none';
@@ -215,9 +231,6 @@ const syncNowBtn = document.getElementById('syncNowBtn');
 const syncBtn = document.getElementById('syncBtn');
 const syncStatusEl = document.getElementById('syncStatus');
 const syncAccountLabel = document.getElementById('syncAccountLabel');
-const openVersionsBtn = document.getElementById('openVersionsBtn');
-const versionsModal = document.getElementById('versionsModal');
-const versionsModalContent = document.getElementById('versionsModalContent');
 const versionsList = document.getElementById('versionsList');
 const undoRestoreBtn = document.getElementById('undoRestoreBtn');
 
@@ -345,6 +358,7 @@ let defaults = {
     currentFolder: null,
     macosTheme: false,
     wallpaperSource: 'default',
+    dialogPosition: 'center',
 };
 
 // Create an invisible overlay to absorb outside clicks when Coloris is open
@@ -1530,8 +1544,8 @@ function hideSettings() {
 }
 
 function hideModals() {
-    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, versionsModal, highlightPositionModal, wallpaperSettingsModal];
-    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, versionsModalContent, highlightPositionModalContent, wallpaperSettingsModalContent]
+    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, highlightPositionModal, wallpaperSettingsModal, appearanceSettingsModal, layoutSettingsModal, syncSettingsModal, dataSettingsModal];
+    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, highlightPositionModalContent, wallpaperSettingsModalContent, appearanceSettingsModalContent, layoutSettingsModalContent, syncSettingsModalContent, dataSettingsModalContent]
 
     for (let button of document.getElementsByTagName('button')) {
         button.blur();
@@ -3021,6 +3035,8 @@ function applySettings(options = {}) {
             document.body.classList.remove('macos-theme');
         }
 
+        document.body.dataset.dialogPos = settings.dialogPosition || 'center';
+
         resolve();
 
         // populate settings nav
@@ -3056,6 +3072,7 @@ function applySettings(options = {}) {
         wallpaperSourceInput.value = settings.wallpaperSource || 'default';
         updateWallpaperKeyRows();
         wallpaperRotateIntervalInput.value = settings.wallpaperRotateInterval || 'daily';
+        if (dialogPositionInput) dialogPositionInput.value = settings.dialogPosition || 'center';
 
         if (wallpaperSrc) {
             imgPreview.onerror = function (e) {
@@ -3101,6 +3118,7 @@ function saveSettings(nextWallpaperSrc) {
     settings.currentFolder = currentFolder ? currentFolder : speedDialId;
     settings.wallpaperSource = wallpaperSourceInput.value;
     settings.wallpaperRotateInterval = wallpaperRotateIntervalInput.value;
+    if (dialogPositionInput) settings.dialogPosition = dialogPositionInput.value || 'center';
 
     applySettings({
         scaleTiles: !showTitlesChanged,
@@ -3134,7 +3152,7 @@ document.addEventListener("contextmenu", function (e) {
     }
     // Right-clicking inside the settings panel: allow the native context menu
     // (copy / paste) in editable controls, and never close the panel.
-    if (e.target.closest?.('#sidenav, #settingsDiv')) {
+    if (e.target.closest?.('#sidenav, #settingsDiv, .modal')) {
         if (e.target.closest?.('input, textarea, select')) {
             return;
         }
@@ -3181,7 +3199,7 @@ document.addEventListener("contextmenu", function (e) {
 
 // todo: tidy this up
 window.addEventListener("click", e => {
-    if (e.target.closest?.('.settingsCtl, #importFileLabel')) {
+    if (e.target.closest?.('.settingsCtl, #importFileLabel, .modal')) {
         return;
     }
     if (e.target.className === 'tile-content' || e.target.className === 'tile-title') {
@@ -3212,7 +3230,7 @@ window.addEventListener("auxclick", e => {
 // listen for menu item
 window.addEventListener("mousedown", e => {
     hideMenus();
-    if (e.target.closest?.('.settingsCtl, #sidenav')) {
+    if (e.target.closest?.('.settingsCtl, #sidenav, .modal')) {
         // allow inputs/selects/summary inside settings and modals to focus, open and toggle normally
         return
     }
@@ -3537,6 +3555,7 @@ if (hoverHighlightPositionBtn) hoverHighlightPositionBtn.onclick = function () {
     }
     applyHighlightColorVars(hoverHighlightColorInput.value, hoverHighlightOpacityInput ? hoverHighlightOpacityInput.value : 100);
     updateHighlightPositionUI(settings.hoverHighlightPosition);
+    hideSettings();
     modalShowEffect(highlightPositionModalContent, highlightPositionModal);
 };
 
@@ -3651,7 +3670,51 @@ favoriteWallpaperBtn.onclick = async function () {
 
 if (wallpaperSettingsBtn) wallpaperSettingsBtn.onclick = function () {
     if (wallpaperSrc) imgPreview.setAttribute('src', wallpaperSrc);
+    hideSettings();
     modalShowEffect(wallpaperSettingsModalContent, wallpaperSettingsModal);
+};
+
+function switchSyncTab(name) {
+    const tab = name || 'sync';
+    if (syncTabs) {
+        syncTabs.querySelectorAll('.macTabBtn').forEach(b => b.classList.toggle('active', b.dataset.syncTab === tab));
+    }
+    document.querySelectorAll('.syncTabPane').forEach(pane => {
+        pane.style.display = pane.dataset.syncPane === tab ? '' : 'none';
+    });
+    if (tab === 'history' && typeof refreshVersionsList === 'function') refreshVersionsList();
+}
+
+if (openAppearanceBtn) openAppearanceBtn.onclick = function () {
+    hideSettings();
+    modalShowEffect(appearanceSettingsModalContent, appearanceSettingsModal);
+};
+
+if (openLayoutBtn) openLayoutBtn.onclick = function () {
+    hideSettings();
+    modalShowEffect(layoutSettingsModalContent, layoutSettingsModal);
+};
+
+if (openSyncSettingsBtn) openSyncSettingsBtn.onclick = function () {
+    hideSettings();
+    switchSyncTab('sync');
+    refreshSyncStatus();
+    modalShowEffect(syncSettingsModalContent, syncSettingsModal);
+};
+
+if (openDataSettingsBtn) openDataSettingsBtn.onclick = function () {
+    hideSettings();
+    modalShowEffect(dataSettingsModalContent, dataSettingsModal);
+};
+
+if (syncTabs) syncTabs.addEventListener('click', function (e) {
+    const btn = e.target.closest?.('.macTabBtn');
+    if (!btn) return;
+    switchSyncTab(btn.dataset.syncTab);
+});
+
+if (dialogPositionInput) dialogPositionInput.oninput = function () {
+    saveSettings();
 };
 
 let driveConnected = false;
@@ -3866,11 +3929,6 @@ async function refreshVersionsList() {
         versionsList.appendChild(row);
     }
 }
-
-if (openVersionsBtn) openVersionsBtn.onclick = function () {
-    modalShowEffect(versionsModalContent, versionsModal);
-    refreshVersionsList();
-};
 
 if (undoRestoreBtn) undoRestoreBtn.onclick = async function () {
     if (!confirm(msg('undoRestoreConfirm', 'Undo the last restore? Your dials will be switched back to the previous snapshot.'))) return;
@@ -5554,3 +5612,20 @@ function init() {
 }
 
 init();
+
+
+// Give every remaining dialog the macOS window look: a red close dot in the corner.
+document.querySelectorAll('.modal-content').forEach(function (content) {
+    if (content.querySelector('.macTraffic')) return;
+    content.classList.add('hasMacDot');
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'macCloseDot settingsCtl';
+    dot.title = 'Close';
+    dot.setAttribute('aria-label', 'Close');
+    dot.onclick = function (e) {
+        e.preventDefault();
+        hideModals();
+    };
+    content.appendChild(dot);
+});

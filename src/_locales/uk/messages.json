@@ -607,5 +607,41 @@
   },
   "optionMacosSquare": {
     "message": "macOS · Квадрат"
+  },
+  "settingsAppearance": {
+    "message": "Вигляд і тема"
+  },
+  "settingsLayout": {
+    "message": "Макет і вміст"
+  },
+  "settingsSync": {
+    "message": "Синхронізація Google Drive"
+  },
+  "settingsData": {
+    "message": "Дані та про програму"
+  },
+  "dialogPosition": {
+    "message": "Положення вікна"
+  },
+  "dialogPosCenter": {
+    "message": "По центру"
+  },
+  "dialogPosRightTop": {
+    "message": "Зверху праворуч"
+  },
+  "dialogPosRightCenter": {
+    "message": "Праворуч по центру"
+  },
+  "dialogPosRightBottom": {
+    "message": "Знизу праворуч"
+  },
+  "syncTabSync": {
+    "message": "Синхронізація"
+  },
+  "syncTabHistory": {
+    "message": "Історія резервних копій"
+  },
+  "syncTabAdvanced": {
+    "message": "Додатково"
   }
 }

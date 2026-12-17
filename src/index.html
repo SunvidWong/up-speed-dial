@@ -313,23 +313,6 @@
     </div>
 </div>
 
-<!-- backup versions modal window -->
-<div class="modal" id="versionsModal">
-    <div class="modal-content" id="versionsModalContent">
-        <div class="tileForm">
-            <div id="versionsModalName"><strong data-locale="backupVersionsTitle">Backup History</strong><span class="close closeBtn">✕</span></div>
-            <div class="formItem"><label data-locale="backupVersionsHint">Restore saves a new Speed Dial folder and keeps your old dials. You can undo the last restore.</label></div>
-            <div class="formItem">
-                <div id="versionsList" class="versionsList"></div>
-                <button class="settingsLink settingsCtl" id="undoRestoreBtn" type="button" data-locale="undoLastRestore" style="display:none;margin-top:8px;">Undo last restore</button>
-            </div>
-            <div class="formItem">
-                <button class="close" data-locale="cancel" type="button">Cancel</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- highlight settings macOS-style dialog (everything about the hover highlight) -->
 <div class="modal" id="highlightPositionModal">
     <div class="modal-content mac-picker" id="highlightPositionModalContent">
@@ -451,285 +434,337 @@
 
         <button id="closeSettingsBtn" class="closeBtn" title="Close Settings">&times;</button>
 
-        <div id='switchesContainer'>
-
-            <div class='row'>
-                <div class='column' style="flex:1 1 100%;">
-                    <button class="button syncMainBtn settingsCtl" id="wallpaperSettingsBtn" type="button" data-locale="wallpaperSettingsEntry">Wallpaper settings…</button>
-                </div>
-            </div>
-
-            <div class='row' id="backgroundColorContainer">
-                <div class='column'>
-                    <label data-locale="backgroundColor">Background Color</label>
-                </div>
-                <div class='column controls'>
-                    <div id="color-picker-wrapper">
-                        <input class="settingsCtl" id="color-picker" type="color">
-                    </div>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="textColor">Text Color</label>
-                </div>
-                <div class='column controls'>
-                    <div id="textColor-picker-wrapper">
-                        <input class="settingsCtl" id="textColor-picker" type="color">
-                    </div>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="highlightSettingsTitle">Highlight Bar</label>
-                </div>
-                <div class='column controls'>
-                    <label id="hoverHighlightPositionBtn" class="settingsLink settingsCtl" data-locale="highlightSettingsEntry">Highlight Style…</label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="theme">Theme</label>
-                </div>
-                <div class='column controls'>
-                    <select class="settingsCtl" id="dialRatio" name="dialRatio">
-                        <option value="wide" data-locale="optionWide">Wide</option>
-                        <option value="square" data-locale="optionSquare">Square</option>
-                        <option value="macos-wide" data-locale="optionMacosWide">macOS · Wide</option>
-                        <option value="macos-square" data-locale="optionMacosSquare">macOS · Square</option>
-                    </select>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="dialSize">Dial Size</label>
-                </div>
-                <div class='column controls'>
-                    <div class="rangeControl">
-                        <input class="settingsCtl rangeSlider" id="dialSize" type="range" min="0" max="6" step="1" value="4">
-                        <span id="dialSizeValue" class="rangeValue">Medium</span>
-                    </div>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="maxColumns">Max Columns</label>
-                </div>
-                <div class='column controls'>
-                    <div class="rangeControl">
-                        <input class="settingsCtl rangeSlider" id="maxcols" type="range" min="3" max="11" step="1" value="11">
-                        <span id="maxColsValue" class="rangeValue">Unlimited</span>
-                    </div>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="defaultSort">Default Sort</label>
-                </div>
-                <div class='column controls'>
-                    <select class="settingsCtl" id="defaultSort" name="defaultSort">
-                        <option value="last" data-locale="optionNewDialsLast">New dials last</option>
-                        <option value="first" data-locale="optionNewDialsFirst">New dials first</option>
-                    </select>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="folderStyle">Folder Style</label>
-                </div>
-                <div class='column controls'>
-                    <select class="settingsCtl" id="folderStyle" name="folderStyle">
-                        <option value="tabs" data-locale="optionFolderTabs">Tabs</option>
-                        <option value="dials" data-locale="optionFolderDials">Dials</option>
-                    </select>
-                </div>
-            </div>
-            <div class='row' style="display:none">
-                <div class='column'>
-                    <label data-locale="largeTiles">Large Tiles</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input checked class="settingsCtl" id="largeTiles" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="remember">Remember Last Folder</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input class="settingsCtl" id="rememberFolder" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="labels">Labels</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input checked class="settingsCtl" id="showTitles" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="addSiteButton">Add Site Button</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input checked class="settingsCtl" id="showCreateDial" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="addFolderButton">Add Folder Button</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input class="settingsCtl" id="showFolders" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="settingsButton">Settings Button</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input class="settingsCtl" id="showSettingsBtn" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="searchButton">Search Button</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input class="settingsCtl" id="showSearchBtn" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="clock">Clock</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input class="settingsCtl" id="showClock" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-
-            <hr>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="syncHeading">Google Drive Sync</label>
-                </div>
-            </div>
-            <div class='syncPanel' id="syncPanel">
-                <span id="syncAccountLabel" class="syncAccountLabel"></span>
-                <button class="button syncMainBtn settingsCtl" id="connectDriveBtn" type="button" data-locale="connectDrive">Connect…</button>
-                <button class="button syncMainBtn settingsCtl" id="syncNowBtn" type="button" data-locale="syncNow">Sync now</button>
-                <div class='row'>
-                    <div class='column'>
-                        <label data-locale="autoSyncSimple">Sync automatically</label>
-                    </div>
-                    <div class='column controls'>
-                        <label class="switch">
-                            <input class="settingsCtl" id="autoSync" type="checkbox">
-                            <span class="slider round settingsCtl"></span>
-                        </label>
-                    </div>
-                </div>
-                <div class='row'>
-                    <div class='column controls' style="flex:1 1 100%;">
-                        <span id="syncStatus" class="syncStatus" data-locale="syncStatusIdle"></span>
-                    </div>
-                </div>
-                <button class="button syncMainBtn settingsCtl" id="openVersionsBtn" type="button" data-locale="backupVersions">Backup History</button>
-            </div>
-            <details class="syncAdvanced">
-                <summary class="settingsCtl" data-locale="syncAdvanced">Advanced (encryption / retention)</summary>
-                <div class='row'>
-                    <div class='column'>
-                        <label data-locale="encryptBackups">Encrypt Backups</label>
-                    </div>
-                    <div class='column controls'>
-                        <label class="switch">
-                            <input class="settingsCtl" id="encryptBackups" type="checkbox">
-                            <span class="slider round settingsCtl"></span>
-                        </label>
-                    </div>
-                </div>
-                <div class='row'>
-                    <div class='column'>
-                        <label data-locale="backupPassword">Backup Password</label>
-                    </div>
-                    <div class='column controls'>
-                        <input class="settingsCtl" id="backupPassword" type="password" autocomplete="off" data-locale-placeholder="backupPasswordPlaceholder" placeholder="Passphrase…">
-                    </div>
-                </div>
-                <div class='row'>
-                    <div class='column'>
-                        <label data-locale="keepBackups">Keep Backups</label>
-                    </div>
-                    <div class='column controls'>
-                        <select class="settingsCtl" id="keepBackups" name="keepBackups">
-                            <option value="10" data-locale="keepBackups10">10</option>
-                            <option value="30" data-locale="keepBackups30">30</option>
-                            <option value="60" data-locale="keepBackups60">60</option>
-                        </select>
-                    </div>
-                </div>
-            </details>
-
-            <hr>
-            <div class='row'>
-                <div class='column'>
-                    <label id="speedDialFolderButton" data-locale="speedDialFolder" class="settingsCtl settingsLink">Speed Dial Folder...</label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                <label id="importExportBtn" data-locale="importExportLink" class="settingsCtl settingsLink" >Import and Export...</label>
-                    </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label id="resetSettingsBtn" data-locale="resetSettings" class="settingsCtl settingsLink">Reset Settings</label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label id="help" data-locale="help" class="settingsCtl settingsLink" >Help</label>
-                </div>
-            </div>
+        <div id='switchesContainer' class="settingsCategoryList">
+            <button class="button syncMainBtn settingsCtl" id="openAppearanceBtn" type="button" data-locale="settingsAppearance">Appearance &amp; Theme</button>
+            <button class="button syncMainBtn settingsCtl" id="openLayoutBtn" type="button" data-locale="settingsLayout">Layout &amp; Content</button>
+            <button class="button syncMainBtn settingsCtl" id="wallpaperSettingsBtn" type="button" data-locale="wallpaperSettingsEntry">Wallpaper settings…</button>
+            <button class="button syncMainBtn settingsCtl" id="hoverHighlightPositionBtn" type="button" data-locale="highlightSettingsEntry">Highlight Style…</button>
+            <button class="button syncMainBtn settingsCtl" id="openSyncSettingsBtn" type="button" data-locale="settingsSync">Google Drive Sync</button>
+            <button class="button syncMainBtn settingsCtl" id="openDataSettingsBtn" type="button" data-locale="settingsData">Data &amp; About</button>
         </div>
-
-
-        <!--
-        <hr>
-        <div>
-            <button id="saveBtn" class="settingsCtl" data-locale="save">Save</button>
-        </div>
-        <hr>
-        <div id="settingsToast" data-locale="saveToast">Settings saved!</div>
-        -->
     </div>
 </div>
+
+<!-- appearanceSettingsModal (macOS-style settings dialog) -->
+<div class="modal" id="appearanceSettingsModal">
+    <div class="modal-content mac-picker" id="appearanceSettingsModalContent">
+        <div class="macPickerTitlebar">
+            <span class="macTraffic"><i class="traffic-close" role="button" title="Close"></i></span>
+            <strong data-locale="settingsAppearance">Appearance &amp; Theme</strong>
+        </div>
+        <div class="macDialogBody">
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="theme">Theme</label>
+                        </div>
+                        <div class='column controls'>
+                            <select class="settingsCtl" id="dialRatio" name="dialRatio">
+                                <option value="wide" data-locale="optionWide">Wide</option>
+                                <option value="square" data-locale="optionSquare">Square</option>
+                                <option value="macos-wide" data-locale="optionMacosWide">macOS · Wide</option>
+                                <option value="macos-square" data-locale="optionMacosSquare">macOS · Square</option>
+                            </select>
+                        </div>
+                    </div>
+        <div class='row' id="backgroundColorContainer">
+                        <div class='column'>
+                            <label data-locale="backgroundColor">Background Color</label>
+                        </div>
+                        <div class='column controls'>
+                            <div id="color-picker-wrapper">
+                                <input class="settingsCtl" id="color-picker" type="color">
+                            </div>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="textColor">Text Color</label>
+                        </div>
+                        <div class='column controls'>
+                            <div id="textColor-picker-wrapper">
+                                <input class="settingsCtl" id="textColor-picker" type="color">
+                            </div>
+                        </div>
+                    </div>
+                    <div class='row'>
+                        <div class='column'>
+                            <label data-locale="dialogPosition">Dialog Position</label>
+                        </div>
+                        <div class='column controls'>
+                            <select class="settingsCtl" id="dialogPosition" name="dialogPosition">
+                                <option value="center" data-locale="dialogPosCenter">Center</option>
+                                <option value="right-top" data-locale="dialogPosRightTop">Right Top</option>
+                                <option value="right-center" data-locale="dialogPosRightCenter">Right Center</option>
+                                <option value="right-bottom" data-locale="dialogPosRightBottom">Right Bottom</option>
+                            </select>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="labels">Labels</label>
+                        </div>
+                        <div class='column controls'>
+                            <label class="switch">
+                                <input checked class="settingsCtl" id="showTitles" type="checkbox">
+                                <span class="slider round settingsCtl"></span>
+                            </label>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="addSiteButton">Add Site Button</label>
+                        </div>
+                        <div class='column controls'>
+                            <label class="switch">
+                                <input checked class="settingsCtl" id="showCreateDial" type="checkbox">
+                                <span class="slider round settingsCtl"></span>
+                            </label>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="addFolderButton">Add Folder Button</label>
+                        </div>
+                        <div class='column controls'>
+                            <label class="switch">
+                                <input class="settingsCtl" id="showFolders" type="checkbox">
+                                <span class="slider round settingsCtl"></span>
+                            </label>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="settingsButton">Settings Button</label>
+                        </div>
+                        <div class='column controls'>
+                            <label class="switch">
+                                <input class="settingsCtl" id="showSettingsBtn" type="checkbox">
+                                <span class="slider round settingsCtl"></span>
+                            </label>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="searchButton">Search Button</label>
+                        </div>
+                        <div class='column controls'>
+                            <label class="switch">
+                                <input class="settingsCtl" id="showSearchBtn" type="checkbox">
+                                <span class="slider round settingsCtl"></span>
+                            </label>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="clock">Clock</label>
+                        </div>
+                        <div class='column controls'>
+                            <label class="switch">
+                                <input class="settingsCtl" id="showClock" type="checkbox">
+                                <span class="slider round settingsCtl"></span>
+                            </label>
+                        </div>
+                    </div>
+        </div>
+        <div class="macPickerFooter"><button class="close macPickerCancel settingsCtl" type="button" data-locale="doneButton">Done</button></div>
+    </div>
+</div>
+
+<!-- layoutSettingsModal (macOS-style settings dialog) -->
+<div class="modal" id="layoutSettingsModal">
+    <div class="modal-content mac-picker" id="layoutSettingsModalContent">
+        <div class="macPickerTitlebar">
+            <span class="macTraffic"><i class="traffic-close" role="button" title="Close"></i></span>
+            <strong data-locale="settingsLayout">Layout &amp; Content</strong>
+        </div>
+        <div class="macDialogBody">
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="dialSize">Dial Size</label>
+                        </div>
+                        <div class='column controls'>
+                            <div class="rangeControl">
+                                <input class="settingsCtl rangeSlider" id="dialSize" type="range" min="0" max="6" step="1" value="4">
+                                <span id="dialSizeValue" class="rangeValue">Medium</span>
+                            </div>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="maxColumns">Max Columns</label>
+                        </div>
+                        <div class='column controls'>
+                            <div class="rangeControl">
+                                <input class="settingsCtl rangeSlider" id="maxcols" type="range" min="3" max="11" step="1" value="11">
+                                <span id="maxColsValue" class="rangeValue">Unlimited</span>
+                            </div>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="defaultSort">Default Sort</label>
+                        </div>
+                        <div class='column controls'>
+                            <select class="settingsCtl" id="defaultSort" name="defaultSort">
+                                <option value="last" data-locale="optionNewDialsLast">New dials last</option>
+                                <option value="first" data-locale="optionNewDialsFirst">New dials first</option>
+                            </select>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="folderStyle">Folder Style</label>
+                        </div>
+                        <div class='column controls'>
+                            <select class="settingsCtl" id="folderStyle" name="folderStyle">
+                                <option value="tabs" data-locale="optionFolderTabs">Tabs</option>
+                                <option value="dials" data-locale="optionFolderDials">Dials</option>
+                            </select>
+                        </div>
+                    </div>
+        <div class='row' style="display:none">
+                        <div class='column'>
+                            <label data-locale="largeTiles">Large Tiles</label>
+                        </div>
+                        <div class='column controls'>
+                            <label class="switch">
+                                <input checked class="settingsCtl" id="largeTiles" type="checkbox">
+                                <span class="slider round settingsCtl"></span>
+                            </label>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label data-locale="remember">Remember Last Folder</label>
+                        </div>
+                        <div class='column controls'>
+                            <label class="switch">
+                                <input class="settingsCtl" id="rememberFolder" type="checkbox">
+                                <span class="slider round settingsCtl"></span>
+                            </label>
+                        </div>
+                    </div>
+        </div>
+        <div class="macPickerFooter"><button class="close macPickerCancel settingsCtl" type="button" data-locale="doneButton">Done</button></div>
+    </div>
+</div>
+
+<!-- syncSettingsModal (macOS-style settings dialog) -->
+<div class="modal" id="syncSettingsModal">
+    <div class="modal-content mac-picker" id="syncSettingsModalContent">
+        <div class="macPickerTitlebar">
+            <span class="macTraffic"><i class="traffic-close" role="button" title="Close"></i></span>
+            <strong data-locale="syncHeading">Google Drive Sync</strong>
+        </div>
+        <div class="macDialogBody">
+            <div class="macTabs" id="syncTabs">
+                <button class="macTabBtn settingsCtl active" type="button" data-sync-tab="sync" data-locale="syncTabSync">Sync</button>
+                <button class="macTabBtn settingsCtl" type="button" data-sync-tab="history" data-locale="syncTabHistory">Backup History</button>
+                <button class="macTabBtn settingsCtl" type="button" data-sync-tab="advanced" data-locale="syncTabAdvanced">Advanced</button>
+            </div>
+            <div class="syncTabPane" data-sync-pane="sync">
+            <div class="syncPanel" id="syncPanel">
+                
+                                <span id="syncAccountLabel" class="syncAccountLabel"></span>
+                                <button class="button syncMainBtn settingsCtl" id="connectDriveBtn" type="button" data-locale="connectDrive">Connect…</button>
+                                <button class="button syncMainBtn settingsCtl" id="syncNowBtn" type="button" data-locale="syncNow">Sync now</button>
+                                <div class='row'>
+                                    <div class='column'>
+                                        <label data-locale="autoSyncSimple">Sync automatically</label>
+                                    </div>
+                                    <div class='column controls'>
+                                        <label class="switch">
+                                            <input class="settingsCtl" id="autoSync" type="checkbox">
+                                            <span class="slider round settingsCtl"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class='row'>
+                                    <div class='column controls' style="flex:1 1 100%;">
+                                        <span id="syncStatus" class="syncStatus" data-locale="syncStatusIdle"></span>
+                                    </div>
+                                </div>
+                            
+            </div>
+            </div>
+            <div class="syncTabPane" data-sync-pane="history" style="display:none">
+            <div class="formItem"><label data-locale="backupVersionsHint">Restore saves a new Speed Dial folder and keeps your old dials. You can undo the last restore.</label></div>
+            <div class="formItem">
+                <div id="versionsList" class="versionsList"></div>
+                <button class="settingsLink settingsCtl" id="undoRestoreBtn" type="button" data-locale="undoLastRestore" style="display:none;margin-top:8px;">Undo last restore</button>
+            </div>
+            </div>
+            <div class="syncTabPane" data-sync-pane="advanced" style="display:none">
+        <div class='row'>
+                            <div class='column'>
+                                <label data-locale="encryptBackups">Encrypt Backups</label>
+                            </div>
+                            <div class='column controls'>
+                                <label class="switch">
+                                    <input class="settingsCtl" id="encryptBackups" type="checkbox">
+                                    <span class="slider round settingsCtl"></span>
+                                </label>
+                            </div>
+                        </div>
+        <div class='row'>
+                            <div class='column'>
+                                <label data-locale="backupPassword">Backup Password</label>
+                            </div>
+                            <div class='column controls'>
+                                <input class="settingsCtl" id="backupPassword" type="password" autocomplete="off" data-locale-placeholder="backupPasswordPlaceholder" placeholder="Passphrase…">
+                            </div>
+                        </div>
+        <div class='row'>
+                            <div class='column'>
+                                <label data-locale="keepBackups">Keep Backups</label>
+                            </div>
+                            <div class='column controls'>
+                                <select class="settingsCtl" id="keepBackups" name="keepBackups">
+                                    <option value="10" data-locale="keepBackups10">10</option>
+                                    <option value="30" data-locale="keepBackups30">30</option>
+                                    <option value="60" data-locale="keepBackups60">60</option>
+                                </select>
+                            </div>
+                        </div>
+            </div>
+        </div>
+        <div class="macPickerFooter"><button class="close macPickerCancel settingsCtl" type="button" data-locale="doneButton">Done</button></div>
+    </div>
+</div>
+
+<!-- dataSettingsModal (macOS-style settings dialog) -->
+<div class="modal" id="dataSettingsModal">
+    <div class="modal-content mac-picker" id="dataSettingsModalContent">
+        <div class="macPickerTitlebar">
+            <span class="macTraffic"><i class="traffic-close" role="button" title="Close"></i></span>
+            <strong data-locale="settingsData">Data &amp; About</strong>
+        </div>
+        <div class="macDialogBody">
+        <div class='row'>
+                        <div class='column'>
+                            <label id="speedDialFolderButton" data-locale="speedDialFolder" class="settingsCtl settingsLink">Speed Dial Folder...</label>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                        <label id="importExportBtn" data-locale="importExportLink" class="settingsCtl settingsLink" >Import and Export...</label>
+                            </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label id="resetSettingsBtn" data-locale="resetSettings" class="settingsCtl settingsLink">Reset Settings</label>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
+                            <label id="help" data-locale="help" class="settingsCtl settingsLink" >Help</label>
+                        </div>
+                    </div>
+        </div>
+        <div class="macPickerFooter"><button class="close macPickerCancel settingsCtl" type="button" data-locale="doneButton">Done</button></div>
+    </div>
+</div>
+
 
 <script src="js/lib/Sortable.min.js"></script>
 <script src="js/lib/jquery-4.0.0.slim.min.js"></script>

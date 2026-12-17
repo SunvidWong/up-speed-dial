@@ -604,5 +604,41 @@
   },
   "optionMacosSquare": {
     "message": "macOS · 方形"
+  },
+  "settingsAppearance": {
+    "message": "外观与主题"
+  },
+  "settingsLayout": {
+    "message": "布局与内容"
+  },
+  "settingsSync": {
+    "message": "Google Drive 同步"
+  },
+  "settingsData": {
+    "message": "数据与关于"
+  },
+  "dialogPosition": {
+    "message": "弹窗位置"
+  },
+  "dialogPosCenter": {
+    "message": "居中"
+  },
+  "dialogPosRightTop": {
+    "message": "右上"
+  },
+  "dialogPosRightCenter": {
+    "message": "右中"
+  },
+  "dialogPosRightBottom": {
+    "message": "右下"
+  },
+  "syncTabSync": {
+    "message": "同步"
+  },
+  "syncTabHistory": {
+    "message": "历史备份"
+  },
+  "syncTabAdvanced": {
+    "message": "高级"
   }
 }

@@ -607,5 +607,41 @@
   },
   "optionMacosSquare": {
     "message": "macOS · Quadrato"
+  },
+  "settingsAppearance": {
+    "message": "Aspetto e tema"
+  },
+  "settingsLayout": {
+    "message": "Layout e contenuto"
+  },
+  "settingsSync": {
+    "message": "Sincronizzazione Google Drive"
+  },
+  "settingsData": {
+    "message": "Dati e informazioni"
+  },
+  "dialogPosition": {
+    "message": "Posizione finestra"
+  },
+  "dialogPosCenter": {
+    "message": "Centro"
+  },
+  "dialogPosRightTop": {
+    "message": "In alto a destra"
+  },
+  "dialogPosRightCenter": {
+    "message": "Al centro a destra"
+  },
+  "dialogPosRightBottom": {
+    "message": "In basso a destra"
+  },
+  "syncTabSync": {
+    "message": "Sincronizza"
+  },
+  "syncTabHistory": {
+    "message": "Cronologia backup"
+  },
+  "syncTabAdvanced": {
+    "message": "Avanzate"
   }
 }

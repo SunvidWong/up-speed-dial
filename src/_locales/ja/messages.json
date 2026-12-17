@@ -607,5 +607,41 @@
   },
   "optionMacosSquare": {
     "message": "macOS · スクエア"
+  },
+  "settingsAppearance": {
+    "message": "外観とテーマ"
+  },
+  "settingsLayout": {
+    "message": "レイアウトとコンテンツ"
+  },
+  "settingsSync": {
+    "message": "Google Drive 同期"
+  },
+  "settingsData": {
+    "message": "データと情報"
+  },
+  "dialogPosition": {
+    "message": "ダイアログの位置"
+  },
+  "dialogPosCenter": {
+    "message": "中央"
+  },
+  "dialogPosRightTop": {
+    "message": "右上"
+  },
+  "dialogPosRightCenter": {
+    "message": "右中央"
+  },
+  "dialogPosRightBottom": {
+    "message": "右下"
+  },
+  "syncTabSync": {
+    "message": "同期"
+  },
+  "syncTabHistory": {
+    "message": "バックアップ履歴"
+  },
+  "syncTabAdvanced": {
+    "message": "詳細設定"
   }
 }

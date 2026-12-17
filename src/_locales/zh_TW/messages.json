@@ -607,5 +607,41 @@
   },
   "optionMacosSquare": {
     "message": "macOS · 方形"
+  },
+  "settingsAppearance": {
+    "message": "外觀與主題"
+  },
+  "settingsLayout": {
+    "message": "版面與內容"
+  },
+  "settingsSync": {
+    "message": "Google Drive 同步"
+  },
+  "settingsData": {
+    "message": "資料與關於"
+  },
+  "dialogPosition": {
+    "message": "彈窗位置"
+  },
+  "dialogPosCenter": {
+    "message": "置中"
+  },
+  "dialogPosRightTop": {
+    "message": "右上"
+  },
+  "dialogPosRightCenter": {
+    "message": "右中"
+  },
+  "dialogPosRightBottom": {
+    "message": "右下"
+  },
+  "syncTabSync": {
+    "message": "同步"
+  },
+  "syncTabHistory": {
+    "message": "歷史備份"
+  },
+  "syncTabAdvanced": {
+    "message": "進階"
   }
 }
