@@ -137,6 +137,7 @@ const showClockInput = document.getElementById("showClock");
 const showSettingsBtnInput = document.getElementById("showSettingsBtn");
 const showSearchBtnInput = document.getElementById("showSearchBtn");
 const maxColsInput = document.getElementById("maxcols");
+const maxColsValue = document.getElementById("maxColsValue");
 const defaultSortInput = document.getElementById("defaultSort");
 const importExportBtn = document.getElementById("importExportBtn");
 const importExportStatus = document.getElementById('statusMessage');
@@ -146,6 +147,43 @@ const importFileLabelText = document.getElementById("importFileLabelText");
 const helpBtn = document.getElementById("help");
 const resetSettingsBtn = document.getElementById("resetSettingsBtn");
 const dialSizeInput = document.getElementById("dialSize");
+const dialSizeValue = document.getElementById("dialSizeValue");
+
+// dial size slider maps index 0..6 to the existing size values
+const DIAL_SIZE_OPTIONS = [
+    { value: 'xx-small', key: 'optionXXSmall', fallback: 'XX-Small' },
+    { value: 'x-small', key: 'optionXSmall', fallback: 'X-Small' },
+    { value: 'small', key: 'optionSmall', fallback: 'Small' },
+    { value: 'medium', key: 'optionMedium', fallback: 'Medium' },
+    { value: 'large', key: 'optionLarge', fallback: 'Large' },
+    { value: 'x-large', key: 'optionXLarge', fallback: 'X-Large' },
+    { value: 'xx-large', key: 'optionXXLarge', fallback: 'XX-Large' },
+];
+
+function dialSizeLabelForIndex(index) {
+    const opt = DIAL_SIZE_OPTIONS[index] || DIAL_SIZE_OPTIONS[3];
+    return chrome.i18n.getMessage(opt.key) || opt.fallback;
+}
+
+function dialSizeIndexForValue(value) {
+    const i = DIAL_SIZE_OPTIONS.findIndex(o => o.value === value);
+    return i >= 0 ? i : 3;
+}
+
+function updateDialSizeLabel() {
+    if (!dialSizeValue) return;
+    dialSizeValue.textContent = dialSizeLabelForIndex(Number(dialSizeInput.value));
+}
+
+function updateMaxColsLabel() {
+    if (!maxColsValue) return;
+    const v = String(maxColsInput.value);
+    maxColsValue.textContent = v === '11' ? (chrome.i18n.getMessage('optionUnlimited') || 'Unlimited') : v;
+}
+
+function maxColsValueForSlider(v) {
+    return String(v) === '11' ? '100' : String(v);
+}
 const dialRatioInput = document.getElementById("dialRatio");
 const folderStyleInput = document.getElementById("folderStyle");
 
@@ -3006,8 +3044,10 @@ function applySettings(options = {}) {
         showClockInput.checked = settings.showClock;
         showSettingsBtnInput.checked = settings.showSettingsBtn;
         showSearchBtnInput.checked = settings.showSearchBtn;
-        maxColsInput.value = settings.maxCols;
-        dialSizeInput.value = settings.dialSize;
+        maxColsInput.value = String(settings.maxCols === '100' ? 11 : Math.min(11, Math.max(3, Number(settings.maxCols) || 11)));
+        updateMaxColsLabel();
+        dialSizeInput.value = String(dialSizeIndexForValue(settings.dialSize));
+        updateDialSizeLabel();
         dialRatioInput.value = settings.dialRatio;
         folderStyleInput.value = settings.folderStyle;
         defaultSortInput.value = settings.defaultSort;
@@ -3050,8 +3090,8 @@ function saveSettings(nextWallpaperSrc) {
     settings.showClock = showClock.checked;
     settings.showSettingsBtn = showSettingsBtn.checked;
     settings.showSearchBtn = showSearchBtnInput.checked;
-    settings.maxCols = maxColsInput.value;
-    settings.dialSize = dialSizeInput.value;
+    settings.maxCols = maxColsValueForSlider(maxColsInput.value);
+    settings.dialSize = (DIAL_SIZE_OPTIONS[Number(dialSizeInput.value)] || DIAL_SIZE_OPTIONS[3]).value;
     settings.dialRatio = dialRatioInput.value;
     settings.folderStyle = folderStyleInput.value;
     settings.defaultSort = defaultSortInput.value;
@@ -3420,10 +3460,12 @@ modalImgInput.onchange = function () {
 
 
 maxColsInput.oninput = function (e) {
+    updateMaxColsLabel();
     saveSettings()
 }
 
 dialSizeInput.oninput = function (e) {
+    updateDialSizeLabel();
     saveSettings()
 }
 

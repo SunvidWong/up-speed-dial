@@ -503,15 +503,10 @@
                     <label data-locale="dialSize">Dial Size</label>
                 </div>
                 <div class='column controls'>
-                    <select class="settingsCtl" id="dialSize" name="dialSize">
-                        <option value="xx-small" data-locale="optionXXSmall">XX-Small</option>
-                        <option value="x-small" data-locale="optionXSmall">X-Small</option>
-                        <option value="small" data-locale="optionSmall">Small</option>
-                        <option value="medium" data-locale="optionMedium">Medium</option>
-                        <option value="large" data-locale="optionLarge">Large</option>
-                        <option value="x-large" data-locale="optionXLarge">X-Large</option>
-                        <option value="xx-large" data-locale="optionXXLarge">XX-Large</option>
-                    </select>
+                    <div class="rangeControl">
+                        <input class="settingsCtl rangeSlider" id="dialSize" type="range" min="0" max="6" step="1" value="4">
+                        <span id="dialSizeValue" class="rangeValue">Medium</span>
+                    </div>
                 </div>
             </div>
             <div class='row'>
@@ -519,17 +514,10 @@
                     <label data-locale="maxColumns">Max Columns</label>
                 </div>
                 <div class='column controls'>
-                    <select class="settingsCtl" id="maxcols" name="maxcols">
-                        <option value="100" data-locale="optionUnlimited">Unlimited</option>
-                        <option value="10">10</option>
-                        <option value="9">9</option>
-                        <option value="8">8</option>
-                        <option value="7">7</option>
-                        <option value="6">6</option>
-                        <option value="5">5</option>
-                        <option value="4">4</option>
-                        <option value="3">3</option>
-                    </select>
+                    <div class="rangeControl">
+                        <input class="settingsCtl rangeSlider" id="maxcols" type="range" min="3" max="11" step="1" value="11">
+                        <span id="maxColsValue" class="rangeValue">Unlimited</span>
+                    </div>
                 </div>
             </div>
             <div class='row'>
