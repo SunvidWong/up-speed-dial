@@ -232,9 +232,6 @@ const syncAccountLabel = document.getElementById('syncAccountLabel');
 const versionsList = document.getElementById('versionsList');
 const undoRestoreBtn = document.getElementById('undoRestoreBtn');
 
-const searchInput = document.getElementById('searchInput');
-const searchContainer = document.getElementById('searchContainer');
-const searchBtn = document.getElementById('searchBtn');
 const webSearchForm = document.getElementById('webSearchForm');
 const webSearchEngine = document.getElementById('webSearchEngine');
 const webSearchInput = document.getElementById('webSearchInput');
@@ -415,15 +412,6 @@ const debounce = (func, delay = 500, immediate = false) => {
             }, delay)
         }
     }
-}
-
-let filterHideTimer = null;
-let filterShowRaf = null;
-let filterGen = 0;
-
-function updateSearchIconPosition() {
-    // No longer needed - flexbox handles positioning automatically
-    // This function is kept for compatibility in case it's called elsewhere
 }
 
 // detect clock settings
@@ -619,7 +607,6 @@ async function buildDialPages(rootId, currentFolderId, { immediateActiveInsert =
         rootFolderIds = [];
         foldersContainer.textContent = '';
         addFolderButton.style.display = 'none';
-        searchBtn.style.display = 'none';
         printNewSetup();
         return;
     }
@@ -725,7 +712,6 @@ async function buildFolderPages(rootId) {
         // new install
         foldersContainer.textContent = '';
         addFolderButton.style.display = 'none';
-        searchBtn.style.display = 'none';
         printNewSetup();
         return;
     }
@@ -994,7 +980,6 @@ async function openFolder(id, { historyMode = 'push' } = {}) {
     // ignore a slower in-flight navigation once a newer folder has been requested
     pendingFolderId = id;
     const folderChanged = id !== currentFolder;
-    if (folderChanged) hideSearch();
 
     if (settings.folderStyle === 'dials' && !document.getElementById(id)) {
         const folder = id === speedDialId ? speedDialRootNode : folderNodeMap.get(id);
@@ -1591,9 +1576,6 @@ function hideModals() {
     }
 
     hideImageUrlInput();
-
-    // hide search
-    hideSearch();
 
 }
 
@@ -3031,12 +3013,6 @@ function applySettings(options = {}) {
         // locked away by an accidental toggle.
         settingsBtn.style.setProperty('--settings', 'block');
 
-        // Search button is always visible; the setting toggle was removed.
-        searchBtn.style.setProperty('--search', 'block');
-
-        // Position search icon based on what's visible
-        updateSearchIconPosition();
-
         if (!settings.showTitles) {
             document.documentElement.style.setProperty('--title-opacity', '0');
             document.documentElement.classList.add('hide-titles');
@@ -3374,18 +3350,8 @@ document.addEventListener("click", function (e) {
 window.addEventListener("keydown", event => {
     if (event.code === "Escape") {
         if (cancelActiveDialDrag(event)) return;
-
-        // Close search if it's active (prioritize this over other actions)
-        if (searchContainer.classList.contains('active')) {
-            event.preventDefault();
-            hideSearch();
-            return;
-        }
         hideMenus();
         hideModals();
-    } else if ((event.ctrlKey || event.metaKey) && event.key === 'f') {
-        event.preventDefault(); // Prevent the default browser behavior
-        activateExpandableSearch();
     }
 });
 
@@ -3398,27 +3364,6 @@ createFolderModalSave.addEventListener("click", saveFolder)
 editFolderModalSave.addEventListener("click", editFolder)
 deleteFolderModalSave.addEventListener("click", removeFolder);
 refreshAllModalSave.addEventListener("click", refreshAllThumbnails);
-searchBtn.addEventListener("click", function() {
-    activateExpandableSearch();
-});
-
-function activateExpandableSearch() {
-    document.body.classList.add('search-active');
-    searchContainer.classList.add('active');
-    setTimeout(() => searchInput.focus(), 200);
-}
-
-function hideSearch() {
-    document.body.classList.remove('search-active');
-    searchContainer.classList.remove('active');
-    searchInput.blur();
-    
-    if (searchInput.value) {
-        searchInput.value = '';
-        filterDials(''); // Clear search results only if there was a search term
-    }
-}
-
 for (let button of closeModal) {
     button.onclick = function (e) {
         e.preventDefault();
@@ -4281,85 +4226,6 @@ async function clearStorage() {
         await chrome.storage.local.set({ [SPEED_DIAL_FOLDER_KEY]: stored[SPEED_DIAL_FOLDER_KEY] });
     }
 }
-
-// Add event listener for search input
-searchInput.addEventListener('input', function (e) {
-    const searchTerm = e.target.value.toLowerCase();
-    filterDials(searchTerm);
-});
-
-function filterDials(searchTerm) {
-    const currentParent = currentFolder;
-    const dials = document.querySelectorAll(`[id="${currentParent}"] > .tile`);
-
-    clearTimeout(filterHideTimer);
-    // generation token: a newer keystroke invalidates the deferred show/hide
-    // callbacks scheduled by an older one, so a tile that flips match->no-match
-    // (or back) between keystrokes isn't released/hidden by a stale callback.
-    const gen = ++filterGen;
-
-    const toShow = [];
-    const toHide = [];
-
-    for (const dial of dials) {
-        if (!settings.showAddSite && dial.classList.contains('createDial')) {
-            // dont show the create dial button
-            continue;
-        }
-        const title = dial.querySelector('.tile-title')?.textContent.toLowerCase();
-        const url = dial.href.toLowerCase();
-        if ((title && title.includes(searchTerm)) || url.includes(searchTerm)) {
-            toShow.push(dial);
-        } else {
-            toHide.push(dial);
-        }
-    }
-
-    // Fade out non-matching tiles in place. They keep their box (and stay in
-    // layout) until the hide timer collapses them to display:none, so the
-    // opacity/scale transition on .tile-main runs on the compositor.
-    for (const dial of toHide) {
-        if (!dial.classList.contains('filtered-out')) {
-            dial.classList.add('filtered-out');
-        }
-    }
-
-    // Bring matching tiles back into layout immediately (a cheap style write, no
-    // forced reflow). The collapsed class is released later, on a frame boundary.
-    for (const dial of toShow) {
-        if (dial.style.display === 'none') {
-            dial.style.display = '';
-        }
-    }
-
-    const releaseShown = () => {
-        if (gen !== filterGen) return;
-        for (const dial of toShow) {
-            dial.classList.remove('filtered-out');
-        }
-    };
-
-    // Deferring avoids releasing a tile that a previous keystroke un-hid earlier
-    //  in the same frame before it has painted. the keystroke stays free of any synchronous layout.
-    cancelAnimationFrame(filterShowRaf);
-    filterShowRaf = requestAnimationFrame(() => {
-        filterShowRaf = requestAnimationFrame(releaseShown);
-    });
-
-    filterHideTimer = setTimeout(() => {
-        if (gen !== filterGen) return;
-        for (const dial of toHide) {
-            if (dial.classList.contains('filtered-out')) {
-                dial.style.display = 'none';
-            }
-        }
-    }, 300);
-}
-
-// Search filter visibility
-document.getElementById('closeSearch').addEventListener('click', () => {
-    hideSearch();
-});
 
 importFileInput.onchange = function (event) {
     let filereader = new FileReader();
@@ -5252,7 +5118,6 @@ const processRefresh = debounce(({ foldersOnly = false, transitionFolderStyle = 
             //noBookmarks.style.display = 'none';
             // clear the inline override so `display: var(--show-folders)` (the "Add Folder Button" setting) governs visibility
             addFolderButton.style.display = '';
-            searchBtn.style.display = '';
 
             //bookmarksContainer.style.opacity = "0";
 
@@ -5325,7 +5190,6 @@ function activateSpeedDialFolder(folderId) {
         .forEach(container => removeFolderContainer(container));
 
     addFolderButton.style.display = '';
-    searchBtn.style.display = '';
     setFolderHistoryState(folderId, 'replace');
     return speedDialRootRevision;
 }
