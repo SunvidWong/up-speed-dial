@@ -5586,7 +5586,10 @@ if (document.fonts && document.fonts.ready) {
     modalEl.addEventListener('click', function (e) {
         if (e.target !== modalEl) return; // click inside the dialog content
         if (typeof saveSettings === 'function') saveSettings();
+        // First blank click returns to the settings home dialog; another
+        // blank click on that page closes it completely.
         hideModals();
+        openSettings();
     });
 });
 
