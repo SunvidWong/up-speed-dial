@@ -157,7 +157,6 @@ const wallpaperPexelsKeyRow = document.getElementById('wallpaperPexelsKeyRow');
 const wallpaperSettingsBtn = document.getElementById('wallpaperSettingsBtn');
 const wallpaperSettingsModal = document.getElementById('wallpaperSettingsModal');
 const wallpaperSettingsModalContent = document.getElementById('wallpaperSettingsModalContent');
-const wallpaperDialogPreview = document.getElementById('wallpaperDialogPreview');
 
 function updateWallpaperKeyRows() {
     const source = wallpaperSourceInput ? wallpaperSourceInput.value : 'default';
@@ -3019,28 +3018,13 @@ function applySettings(options = {}) {
         wallpaperRotateIntervalInput.value = settings.wallpaperRotateInterval || 'daily';
 
         if (wallpaperSrc) {
-            //imgPreview.style.display = 'block';
-            imgPreview.onload = function (e) {
-                if (settings.wallpaper) {
-                    backgroundColorContainer.style.display = "none";
-                    previewContainer.style.opacity = '1';
-                    switchesContainer.style.transform = "translateY(0)";
-
-                    //backgroundColorContainer.style.display = 'none';
-                } else {
-                    backgroundColorContainer.style.display = "flex";
-                    previewContainer.style.opacity = '0';
-                    switchesContainer.style.transform = `translateY(-${previewContainer.offsetHeight}px)`;
-                }
-            }
             imgPreview.onerror = function (e) {
                 // reset to default on error with user image
                 wallpaperSrc = DEFAULT_WALLPAPER_SRC;
                 imgPreview.setAttribute('src', wallpaperSrc);
                 chrome.storage.local.set({ wallpaperSrc });
-            }
+            };
             imgPreview.setAttribute('src', wallpaperSrc);
-            if (wallpaperDialogPreview) wallpaperDialogPreview.src = wallpaperSrc;
         }
 
     });
@@ -3627,7 +3611,7 @@ favoriteWallpaperBtn.onclick = async function () {
 };
 
 if (wallpaperSettingsBtn) wallpaperSettingsBtn.onclick = function () {
-    if (wallpaperDialogPreview) wallpaperDialogPreview.src = wallpaperSrc;
+    if (wallpaperSrc) imgPreview.setAttribute('src', wallpaperSrc);
     modalShowEffect(wallpaperSettingsModalContent, wallpaperSettingsModal);
 };
 

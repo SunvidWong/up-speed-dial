@@ -259,8 +259,17 @@
             <strong data-locale="wallpaperSettingsTitle">Wallpaper Settings</strong>
         </div>
         <div class="wpDialogBody">
-            <div class="wpDialogPreviewWrap">
-                <img id="wallpaperDialogPreview" alt="">
+            <div class="wpDialogRow" style="padding-top:2px;">
+                <label data-locale="wallpaper">Wallpaper</label>
+                <label class="wpSwitch">
+                    <input class="settingsCtl" id="wallpaper" type="checkbox" checked>
+                    <span class="wpSlider"></span>
+                </label>
+            </div>
+            <div id="previewContainer" class="wpPreviewContainer">
+                <img id="preview" src="#">
+                <div id="previewOverlay"></div>
+                <input accept="image/*" class="settingsCtl" id="file" type="file">
             </div>
             <div class="wpDialogRow">
                 <label data-locale="wallpaperSource">Wallpaper Source</label>
@@ -442,33 +451,11 @@
 
         <button id="closeSettingsBtn" class="closeBtn" title="Close Settings">&times;</button>
 
-        <div class='row'>
-            <div class='column'>
-                <label data-locale="wallpaper">Wallpaper</label>
-            </div>
-            <div class='column controls'>
-                <label class="switch">
-                    <input checked class="settingsCtl" id="wallpaper" type="checkbox">
-                    <span class="slider round settingsCtl"></span>
-                </label>
-            </div>
-        </div>
-        <div class='row' id="previewContainer">
-            <div class='column'>
-            </div>
-            <div class='column controls' style="position: relative;">
-                <img id="preview" src="#">
-                <div id="previewOverlay"></div>
-                <input accept="image/*" class="settingsCtl" id="file" type="file">
-                <!--<label for="file" class="settingsCtl" data-locale="browse">Browse...</label>-->
-                <!--<a id="resetWallpaper" href="#">Reset</a>-->
-            </div>
-        </div>
         <div id='switchesContainer'>
 
             <div class='row'>
-                <div class='column' style="align-items: flex-end;">
-                    <label id="wallpaperSettingsBtn" class="settingsLink settingsCtl" data-locale="wallpaperSettingsEntry">Wallpaper settings…</label>
+                <div class='column' style="flex:1 1 100%;">
+                    <button class="button syncMainBtn settingsCtl" id="wallpaperSettingsBtn" type="button" data-locale="wallpaperSettingsEntry">Wallpaper settings…</button>
                 </div>
             </div>
 
