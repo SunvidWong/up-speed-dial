@@ -134,7 +134,6 @@ const showTitlesInput = document.getElementById("showTitles");
 const showCreateDialInput = document.getElementById("showCreateDial");
 const showFoldersInput = document.getElementById("showFolders");
 const showClockInput = document.getElementById("showClock");
-const showSearchBtnInput = document.getElementById("showSearchBtn");
 const maxColsInput = document.getElementById("maxcols");
 const maxColsValue = document.getElementById("maxColsValue");
 const defaultSortInput = document.getElementById("defaultSort");
@@ -369,7 +368,6 @@ let defaults = {
     showAddSite: true,
     showFolders: true,
     showClock: false,
-    showSearchBtn: true,
     maxCols: '100',
     defaultSort: 'first',
     textColor: '#ffffff',
@@ -3033,11 +3031,8 @@ function applySettings(options = {}) {
         // locked away by an accidental toggle.
         settingsBtn.style.setProperty('--settings', 'block');
 
-        if (settings.showSearchBtn) {
-            searchBtn.style.setProperty('--search', 'block');
-        } else {
-            searchBtn.style.setProperty('--search', 'none');
-        }
+        // Search button is always visible; the setting toggle was removed.
+        searchBtn.style.setProperty('--search', 'block');
 
         // Position search icon based on what's visible
         updateSearchIconPosition();
@@ -3080,7 +3075,6 @@ function applySettings(options = {}) {
         largeTilesInput.checked = settings.largeTiles;
         showFoldersInput.checked = settings.showFolders;
         showClockInput.checked = settings.showClock;
-        showSearchBtnInput.checked = settings.showSearchBtn;
         maxColsInput.value = String(settings.maxCols === '100' ? 11 : Math.min(11, Math.max(3, Number(settings.maxCols) || 11)));
         updateMaxColsLabel();
         dialSizeInput.value = String(dialSizeIndexForValue(settings.dialSize));
@@ -3131,7 +3125,6 @@ function saveSettings(nextWallpaperSrc) {
     settings.largeTiles = largeTilesInput.checked;
     settings.showFolders = showFoldersInput.checked;
     settings.showClock = showClock.checked;
-    settings.showSearchBtn = showSearchBtnInput.checked;
     settings.maxCols = maxColsValueForSlider(maxColsInput.value);
     settings.dialSize = (DIAL_SIZE_OPTIONS[Number(dialSizeInput.value)] || DIAL_SIZE_OPTIONS[3]).value;
     const themeValue = dialRatioInput.value || 'wide';
@@ -3611,10 +3604,6 @@ showClockInput.oninput = function (e) {
 }
 
 rememberFolderInput.oninput = function (e) {
-    saveSettings()
-}
-
-showSearchBtnInput.oninput = function (e) {
     saveSettings()
 }
 
