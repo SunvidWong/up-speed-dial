@@ -1951,23 +1951,20 @@ body[data-hl-pos="under-name"] .tile:not(.filtered-out):is(:hover, .preview-hove
     opacity: 1;
 }
 
-/* highlight the whole dial-name bar — macOS-style gradient glass */
+/* highlight the whole dial-name bar — clean tinted gradient (no white milkiness, no blur) */
 body[data-hl-pos="name-bar"] .tile:not(.filtered-out):is(:hover, .preview-hover) .tile-title {
     background:
         linear-gradient(135deg,
-            color-mix(in srgb, var(--hover-highlight, #0a84ff) 62%, rgba(255, 255, 255, 0.38)) 0%,
-            color-mix(in srgb, var(--hover-highlight, #0a84ff) 30%, rgba(255, 255, 255, 0.12)) 48%,
-            color-mix(in srgb, var(--hover-highlight, #0a84ff) 46%, rgba(255, 255, 255, 0.22)) 100%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    backdrop-filter: blur(16px) saturate(180%);
+            color-mix(in srgb, var(--hover-highlight, #0a84ff) 85%, transparent) 0%,
+            color-mix(in srgb, var(--hover-highlight, #0a84ff) 42%, transparent) 52%,
+            color-mix(in srgb, var(--hover-highlight, #0a84ff) 65%, transparent) 100%);
     color: var(--hover-highlight-contrast, #ffffff);
     border-radius: 9px;
-    border: 1px solid color-mix(in srgb, var(--hover-highlight, #0a84ff) 48%, rgba(255, 255, 255, 0.45));
+    border: 1px solid color-mix(in srgb, var(--hover-highlight, #0a84ff) 70%, transparent);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.10),
-        0 6px 18px color-mix(in srgb, var(--hover-highlight, #0a84ff) 40%, transparent),
-        0 0 14px 1px color-mix(in srgb, var(--hover-highlight, #0a84ff) 50%, transparent);
+        inset 0 1px 0 color-mix(in srgb, var(--hover-highlight, #0a84ff) 38%, transparent),
+        0 4px 14px color-mix(in srgb, var(--hover-highlight, #0a84ff) 30%, transparent),
+        0 0 10px color-mix(in srgb, var(--hover-highlight, #0a84ff) 32%, transparent);
 }
 
 
@@ -2058,10 +2055,10 @@ body[data-hl-pos="name-bar"] .tile:not(.filtered-out):is(:hover, .preview-hover)
     height: 11px;
     border-radius: 4px;
     background: linear-gradient(135deg,
-        color-mix(in srgb, var(--hover-highlight, #0a84ff) 62%, rgba(255, 255, 255, 0.40)),
-        color-mix(in srgb, var(--hover-highlight, #0a84ff) 28%, rgba(255, 255, 255, 0.12)));
-    border: 1px solid rgba(255, 255, 255, 0.42);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 8px color-mix(in srgb, var(--hover-highlight, #0a84ff) 60%, transparent);
+        color-mix(in srgb, var(--hover-highlight, #0a84ff) 85%, transparent),
+        color-mix(in srgb, var(--hover-highlight, #0a84ff) 42%, transparent));
+    border: 1px solid color-mix(in srgb, var(--hover-highlight, #0a84ff) 70%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--hover-highlight, #0a84ff) 38%, transparent), 0 0 8px color-mix(in srgb, var(--hover-highlight, #0a84ff) 40%, transparent);
 }
 .macPickerFooter { display: flex; justify-content: flex-end; padding: 6px 16px 14px 16px; }
 .macPickerCancel {
