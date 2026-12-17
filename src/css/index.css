@@ -2000,8 +2000,6 @@ body[data-hl-pos="name-bar"] .tile:not(.filtered-out):is(:hover, .preview-hover)
 .macTraffic i { width: 12px; height: 12px; border-radius: 50%; display: block; }
 .macTraffic .traffic-close { background: #ff5f57; cursor: pointer; transition: filter 120ms ease, box-shadow 120ms ease; }
 .macTraffic .traffic-close:hover { filter: brightness(1.18); box-shadow: 0 0 0 1px rgba(255,255,255,0.45), 0 0 8px rgba(255,95,87,0.6); }
-.macTraffic .traffic-min { background: #febc2e; }
-.macTraffic .traffic-zoom { background: #28c840; }
 .macPickerOptions {
     display: grid;
     grid-template-columns: 1fr 1fr;
