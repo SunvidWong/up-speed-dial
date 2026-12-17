@@ -3028,6 +3028,15 @@ document.addEventListener("contextmenu", function (e) {
     if (e.target.type === 'text' && (e.target.id === 'modalTitle' || e.target.id === 'modalURL' || e.target.id === 'modalImageURLInput' || e.target.id === 'createDialModalURL')) {
         return;
     }
+    // Right-clicking inside the settings panel: allow the native context menu
+    // (copy / paste) in editable controls, and never close the panel.
+    if (e.target.closest?.('#sidenav, #settingsDiv')) {
+        if (e.target.closest?.('input, textarea, select')) {
+            return;
+        }
+        e.preventDefault();
+        return;
+    }
     e.preventDefault();
     // prevent settings from being opened and immediately hidden when right-clicking the gear icon
     if (e.target.id === 'settingsDiv') {
