@@ -5554,3 +5554,16 @@ updateWebSearchEngineWidth();
 if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(updateWebSearchEngineWidth);
 }
+
+
+// Settings dialogs: clicking the empty area outside the window saves and closes it.
+['appearanceSettingsModal', 'layoutSettingsModal', 'wallpaperSettingsModal',
+ 'highlightPositionModal', 'syncSettingsModal', 'dataSettingsModal'].forEach(function (id) {
+    const modalEl = document.getElementById(id);
+    if (!modalEl) return;
+    modalEl.addEventListener('click', function (e) {
+        if (e.target !== modalEl) return; // click inside the dialog content
+        if (typeof saveSettings === 'function') saveSettings();
+        hideModals();
+    });
+});
