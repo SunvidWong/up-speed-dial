@@ -643,5 +643,8 @@
   },
   "syncTabAdvanced": {
     "message": "Gelişmiş"
+  },
+  "webSearchPlaceholder": {
+    "message": "Webde ara…"
   }
 }

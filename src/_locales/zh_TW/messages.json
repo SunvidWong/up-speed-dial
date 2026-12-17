@@ -643,5 +643,8 @@
   },
   "syncTabAdvanced": {
     "message": "進階"
+  },
+  "webSearchPlaceholder": {
+    "message": "搜尋網頁…"
   }
 }

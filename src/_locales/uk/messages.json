@@ -643,5 +643,8 @@
   },
   "syncTabAdvanced": {
     "message": "Додатково"
+  },
+  "webSearchPlaceholder": {
+    "message": "Пошук в інтернеті…"
   }
 }

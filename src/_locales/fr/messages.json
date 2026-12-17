@@ -643,5 +643,8 @@
   },
   "syncTabAdvanced": {
     "message": "Avancé"
+  },
+  "webSearchPlaceholder": {
+    "message": "Rechercher sur le Web…"
   }
 }

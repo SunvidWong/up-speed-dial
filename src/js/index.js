@@ -236,6 +236,18 @@ const undoRestoreBtn = document.getElementById('undoRestoreBtn');
 const searchInput = document.getElementById('searchInput');
 const searchContainer = document.getElementById('searchContainer');
 const searchBtn = document.getElementById('searchBtn');
+const webSearchForm = document.getElementById('webSearchForm');
+const webSearchEngine = document.getElementById('webSearchEngine');
+const webSearchInput = document.getElementById('webSearchInput');
+
+const WEB_SEARCH_ENGINES = {
+    baidu: 'https://www.baidu.com/s?wd=',
+    sogou: 'https://www.sogou.com/web?query=',
+    so360: 'https://www.so.com/s?q=',
+    bing: 'https://www.bing.com/search?q=',
+    duckduckgo: 'https://duckduckgo.com/?q=',
+    google: 'https://www.google.com/search?q='
+};
 
 // clock
 const clock = document.getElementById('clock');
@@ -357,6 +369,7 @@ let defaults = {
     macosTheme: false,
     wallpaperSource: 'default',
     dialogPosition: 'center',
+    webSearchEngine: 'baidu',
 };
 
 // Create an invisible overlay to absorb outside clicks when Coloris is open
@@ -3068,6 +3081,7 @@ function applySettings(options = {}) {
         updateWallpaperKeyRows();
         wallpaperRotateIntervalInput.value = settings.wallpaperRotateInterval || 'daily';
         if (dialogPositionInput) dialogPositionInput.value = settings.dialogPosition || 'center';
+        if (webSearchEngine) webSearchEngine.value = settings.webSearchEngine || 'baidu';
 
         if (wallpaperSrc) {
             imgPreview.onerror = function (e) {
@@ -3113,6 +3127,7 @@ function saveSettings(nextWallpaperSrc) {
     settings.wallpaperSource = wallpaperSourceInput.value;
     settings.wallpaperRotateInterval = wallpaperRotateIntervalInput.value;
     if (dialogPositionInput) settings.dialogPosition = dialogPositionInput.value || 'center';
+    if (webSearchEngine) settings.webSearchEngine = webSearchEngine.value || 'baidu';
 
     applySettings({
         scaleTiles: !showTitlesChanged,
@@ -5619,3 +5634,30 @@ document.querySelectorAll('.modal-content').forEach(function (content) {
     };
     content.appendChild(dot);
 });
+
+
+// fixed header web search
+if (webSearchEngine) {
+    webSearchEngine.addEventListener('change', function () {
+        saveSettings();
+        webSearchInput.focus();
+    });
+}
+if (webSearchForm) {
+    webSearchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const q = webSearchInput ? webSearchInput.value.trim() : '';
+        if (!q) {
+            if (webSearchInput) webSearchInput.focus();
+            return;
+        }
+        const engine = webSearchEngine ? webSearchEngine.value : 'baidu';
+        const base = WEB_SEARCH_ENGINES[engine] || WEB_SEARCH_ENGINES.baidu;
+        const url = base + encodeURIComponent(q);
+        if (e.ctrlKey || e.metaKey) {
+            window.open(url, '_blank');
+        } else {
+            window.location.href = url;
+        }
+    });
+}

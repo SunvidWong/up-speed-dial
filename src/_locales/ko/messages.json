@@ -643,5 +643,8 @@
   },
   "syncTabAdvanced": {
     "message": "고급"
+  },
+  "webSearchPlaceholder": {
+    "message": "웹 검색…"
   }
 }

@@ -643,5 +643,8 @@
   },
   "syncTabAdvanced": {
     "message": "詳細設定"
+  },
+  "webSearchPlaceholder": {
+    "message": "ウェブを検索…"
   }
 }

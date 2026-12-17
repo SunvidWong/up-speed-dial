@@ -640,5 +640,8 @@
   },
   "syncTabAdvanced": {
     "message": "高级"
+  },
+  "webSearchPlaceholder": {
+    "message": "搜索网页…"
   }
 }
