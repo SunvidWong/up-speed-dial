@@ -432,21 +432,24 @@
   </svg>
     <span id="toastContent"></span></div>
 
-<!-- settings nav -->
-<div class="sidenav" id="sidenav">
-    <div class="settings" id="settingsDiv">
-        <h1 data-locale="settingsTitle">Settings</h1>
-
-        <button id="closeSettingsBtn" class="closeBtn" title="Close Settings">&times;</button>
-
-        <div id='switchesContainer' class="settingsCategoryList">
-            <button class="button syncMainBtn settingsCtl" id="openAppearanceBtn" type="button" data-locale="settingsAppearance">Appearance &amp; Theme</button>
-            <button class="button syncMainBtn settingsCtl" id="openLayoutBtn" type="button" data-locale="settingsLayout">Layout &amp; Content</button>
-            <button class="button syncMainBtn settingsCtl" id="wallpaperSettingsBtn" type="button" data-locale="wallpaperSettingsEntry">Wallpaper settings</button>
-            <button class="button syncMainBtn settingsCtl" id="hoverHighlightPositionBtn" type="button" data-locale="highlightSettingsEntry">Highlight Style</button>
-            <button class="button syncMainBtn settingsCtl" id="openSyncSettingsBtn" type="button" data-locale="settingsSync">Google Drive Sync</button>
-            <button class="button syncMainBtn settingsCtl" id="openDataSettingsBtn" type="button" data-locale="settingsData">Data &amp; About</button>
+<!-- settings dialog (macOS-style) -->
+<div class="modal" id="sidenav">
+    <div class="modal-content mac-picker settingsDialog" id="settingsDiv">
+        <div class="macPickerTitlebar">
+            <span class="macTraffic"><i class="traffic-close" role="button" title="Close"></i></span>
+            <strong data-locale="settingsTitle">Settings</strong>
         </div>
+        <div class="macDialogBody">
+            <div id='switchesContainer' class="settingsCategoryList">
+                <button class="button syncMainBtn settingsCtl" id="openAppearanceBtn" type="button" data-locale="settingsAppearance">Appearance &amp; Theme</button>
+                <button class="button syncMainBtn settingsCtl" id="openLayoutBtn" type="button" data-locale="settingsLayout">Layout &amp; Content</button>
+                <button class="button syncMainBtn settingsCtl" id="wallpaperSettingsBtn" type="button" data-locale="wallpaperSettingsEntry">Wallpaper settings</button>
+                <button class="button syncMainBtn settingsCtl" id="hoverHighlightPositionBtn" type="button" data-locale="highlightSettingsEntry">Highlight Style</button>
+                <button class="button syncMainBtn settingsCtl" id="openSyncSettingsBtn" type="button" data-locale="settingsSync">Google Drive Sync</button>
+                <button class="button syncMainBtn settingsCtl" id="openDataSettingsBtn" type="button" data-locale="settingsData">Data &amp; About</button>
+            </div>
+        </div>
+        <div class="macPickerFooter"><button id="closeSettingsBtn" class="close macPickerCancel settingsCtl" type="button" data-locale="doneButton">Done</button></div>
     </div>
 </div>
 

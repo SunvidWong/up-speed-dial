@@ -89,6 +89,7 @@ const toastContent = document.getElementById('toastContent');
 const closeModal = document.getElementsByClassName("close");
 const modalSave = document.getElementById('modalSave');
 const sidenav = document.getElementById("sidenav");
+const settingsDiv = document.getElementById("settingsDiv");
 const modalTitle = document.getElementById("modalTitle");
 const modalURL = document.getElementById("modalURL");
 const modalImgContainer = document.getElementById("modalImgContainer");
@@ -1540,14 +1541,31 @@ function hideMenus() {
     }
 }
 
+let settingsHideTimer = null;
+
 function openSettings() {
-    sidenav.style.boxShadow = "0px 2px 8px 0px rgba(0,0,0,0.5)";
+    if (settingsHideTimer) {
+        clearTimeout(settingsHideTimer);
+        settingsHideTimer = null;
+    }
+    sidenav.style.display = "flex";
+    sidenav.style.pointerEvents = "";
+    sidenav.style.opacity = "1";
     sidenav.style.transform = "translateX(0%)";
+    settingsDiv.style.transform = "scale(1)";
+    settingsDiv.style.opacity = "1";
 }
 
 function hideSettings() {
-    sidenav.style.transform = "translateX(100%)";
-    sidenav.style.boxShadow = "none";
+    settingsDiv.style.transform = "scale(0.8)";
+    settingsDiv.style.opacity = "0";
+    sidenav.style.opacity = "0";
+    sidenav.style.pointerEvents = "none";
+    if (settingsHideTimer) clearTimeout(settingsHideTimer);
+    settingsHideTimer = setTimeout(function () {
+        sidenav.style.transform = "translateX(100%)";
+        settingsHideTimer = null;
+    }, 160);
 }
 
 function hideModals() {
@@ -3363,6 +3381,7 @@ document.addEventListener("click", function (e) {
 window.addEventListener("keydown", event => {
     if (event.code === "Escape") {
         if (cancelActiveDialDrag(event)) return;
+        hideSettings();
         hideMenus();
         hideModals();
     }
@@ -5570,3 +5589,21 @@ if (document.fonts && document.fonts.ready) {
         hideModals();
     });
 });
+
+
+// settings home dialog: click outside closes it; red dot closes it
+if (sidenav) {
+    sidenav.addEventListener('click', function (e) {
+        if (e.target !== sidenav) return;
+        if (typeof saveSettings === 'function') saveSettings();
+        hideSettings();
+    });
+    const settingsRedDot = sidenav.querySelector('.macTraffic .traffic-close');
+    if (settingsRedDot) {
+        settingsRedDot.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            hideSettings();
+        });
+    }
+}

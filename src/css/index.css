@@ -2510,3 +2510,12 @@ body[data-dialog-pos="right-bottom"] .modal .modal-content { margin: 0 22px 22px
 .folderStyleToggleIcon:hover svg { filter: opacity(1); }
 .folderStyleToggleIcon[data-style="dials"] .folderStyleIconFolder { display: block; }
 .folderStyleToggleIcon[data-style="tabs"] .folderStyleIconList { display: block; }
+
+
+/* settings home dialog */
+#settingsDiv.settingsDialog {
+    width: 360px;
+    max-width: 92vw;
+}
+#settingsDiv .macDialogBody { padding-top: 6px; }
+#settingsDiv .settingsCategoryList { padding-top: 0; }
