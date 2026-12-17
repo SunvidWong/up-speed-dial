@@ -1742,26 +1742,6 @@ body.macos-theme .sidenav input:checked + .slider {
 }
 
 /* ---- header sync button ---- */
-.syncIcon {
-    display: flex;
-    align-items: center;
-    line-height: 1;
-    cursor: default;
-}
-.syncIcon svg {
-    height: 24px;
-    width: 24px;
-    fill: var(--color);
-    filter: opacity(0.7);
-    display: block;
-    transition: opacity 160ms ease;
-}
-.syncIcon:hover svg { filter: opacity(1); }
-.syncIcon.syncing svg { animation: syncSpin 0.9s linear infinite; }
-.syncIcon.synced svg { fill: #34d399; filter: none; }
-.syncIcon.error svg { fill: #ff5f57; filter: none; }
-@keyframes syncSpin { to { transform: rotate(360deg); } }
-
 /* ---- speed dial hover: slight scale + bright highlight frame ---- */
 .tile:not(.filtered-out):is(:hover, .preview-hover) .tile-main {
     transform: scale(1.05) translateY(-2px);

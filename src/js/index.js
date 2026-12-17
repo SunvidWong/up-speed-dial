@@ -225,7 +225,6 @@ const encryptBackupsInput = document.getElementById('encryptBackups');
 const backupPasswordInput = document.getElementById('backupPassword');
 const keepBackupsInput = document.getElementById('keepBackups');
 const syncNowBtn = document.getElementById('syncNowBtn');
-const syncBtn = document.getElementById('syncBtn');
 const folderStyleToggleBtn = document.getElementById('folderStyleToggleBtn');
 const syncStatusEl = document.getElementById('syncStatus');
 const syncAccountLabel = document.getElementById('syncAccountLabel');
@@ -3763,7 +3762,6 @@ keepBackupsInput.onchange = function () {
 function setSyncBusy(busy) {
     syncUiRunning = busy;
     if (syncNowBtn) syncNowBtn.disabled = busy;
-    if (syncBtn) syncBtn.classList.toggle('syncing', busy);
 }
 
 async function runGoogleSync(trigger) {
@@ -3779,11 +3777,6 @@ async function runGoogleSync(trigger) {
     if (res && res.ok) {
         driveConnected = true;
         updateConnectButton();
-        if (syncBtn) {
-            syncBtn.classList.remove('error');
-            syncBtn.classList.add('synced');
-            setTimeout(() => syncBtn.classList.remove('synced'), 2500);
-        }
         let text;
         if (res.conflicts > 0) text = msg('syncDoneConflicts', 'Synced ({n} conflicts kept local)').replace('{n}', String(res.conflicts));
         else if (res.uploaded || res.applied) text = msg('syncDone', 'Synced');
@@ -3791,11 +3784,6 @@ async function runGoogleSync(trigger) {
         setSyncStatus(text);
         if (trigger === 'header') showToast(text);
     } else {
-        if (syncBtn) {
-            syncBtn.classList.remove('synced');
-            syncBtn.classList.add('error');
-            setTimeout(() => syncBtn.classList.remove('error'), 4000);
-        }
         const err = (res && res.error) || 'sync-failed';
         setSyncStatus(msg('syncFailed', 'Sync failed') + ': ' + err);
         if (trigger === 'header') showToast(msg('syncFailed', 'Sync failed'));
@@ -3804,7 +3792,6 @@ async function runGoogleSync(trigger) {
 }
 
 if (syncNowBtn) syncNowBtn.onclick = () => runGoogleSync('settings');
-if (syncBtn) syncBtn.onclick = () => runGoogleSync('header');
 
 function setSyncStatus(text, sticky = true) {
     if (sticky) syncStatusStickyUntil = Date.now() + 5000;
