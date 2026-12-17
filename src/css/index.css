@@ -1882,6 +1882,10 @@ body.macos-theme .sidenav input:checked + .slider {
 }
 .tile:hover {
     z-index: 3;
+    /* .tile carries content-visibility:auto (paint containment), which clips the
+       highlight bars placed outside the dial box. On hover the tile is on screen,
+       so drop the containment for this one tile to let the outside bars paint. */
+    content-visibility: visible;
 }
 .tile-main {
     transition: opacity 0.3s ease,
@@ -1932,16 +1936,16 @@ body[data-hl-pos="right"] .tile:not(.filtered-out):hover .tile-content::after {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 3px;
-    border-radius: 3px;
+    height: 5px;
+    border-radius: 4px;
     background: var(--hover-highlight, #0a84ff);
-    box-shadow: 0 0 12px 1px color-mix(in srgb, var(--hover-highlight, #0a84ff) 65%, transparent);
+    box-shadow: 0 0 15px 2px color-mix(in srgb, var(--hover-highlight, #0a84ff) 75%, transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity 150ms ease;
 }
 body[data-hl-pos="under-name"] .tile:not(.filtered-out) .tile-title {
-    padding-bottom: 4px;
+    padding-bottom: 7px;
 }
 body[data-hl-pos="under-name"] .tile:not(.filtered-out):hover .tile-title::after {
     opacity: 1;
@@ -2033,7 +2037,7 @@ body[data-hl-pos="name-bar"] .tile:not(.filtered-out):hover .tile-title {
 .macPickerPreview.preview-bottom i { bottom: 0; left: 16%; right: 16%; height: 3px; }
 .macPickerPreview.preview-left i { top: 16%; bottom: 16%; left: 0; width: 3px; }
 .macPickerPreview.preview-right i { top: 16%; bottom: 16%; right: 0; width: 3px; }
-.macPickerPreview.preview-under-name i { left: 22%; right: 22%; bottom: 1px; height: 3px; }
+.macPickerPreview.preview-under-name i { left: 22%; right: 22%; bottom: 1px; height: 4px; }
 .macPickerPreview.preview-name-bar i { left: 12%; right: 12%; bottom: 5px; height: 9px; border-radius: 3px; }
 .macPickerFooter { display: flex; justify-content: flex-end; padding: 6px 16px 14px 16px; }
 .macPickerCancel {
