@@ -589,5 +589,14 @@
   },
   "highlightOpacity": {
     "message": "Deckkraft"
+  },
+  "wallpaperSettingsEntry": {
+    "message": "Hintergrundbild-Einstellungen…"
+  },
+  "wallpaperSettingsTitle": {
+    "message": "Hintergrundbild-Einstellungen"
+  },
+  "doneButton": {
+    "message": "Fertig"
   }
 }

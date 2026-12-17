@@ -589,5 +589,14 @@
   },
   "highlightOpacity": {
     "message": "Opaklık"
+  },
+  "wallpaperSettingsEntry": {
+    "message": "Duvar kâğıdı ayarları…"
+  },
+  "wallpaperSettingsTitle": {
+    "message": "Duvar kâğıdı ayarları"
+  },
+  "doneButton": {
+    "message": "Tamam"
   }
 }

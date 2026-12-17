@@ -589,5 +589,14 @@
   },
   "highlightOpacity": {
     "message": "不透明度"
+  },
+  "wallpaperSettingsEntry": {
+    "message": "桌布設定…"
+  },
+  "wallpaperSettingsTitle": {
+    "message": "桌布設定"
+  },
+  "doneButton": {
+    "message": "完成"
   }
 }

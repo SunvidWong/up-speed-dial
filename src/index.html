@@ -251,6 +251,59 @@
     </div>
 </div>
 
+<!-- wallpaper settings macOS-style dialog -->
+<div class="modal" id="wallpaperSettingsModal">
+    <div class="modal-content mac-picker" id="wallpaperSettingsModalContent">
+        <div class="macPickerTitlebar">
+            <span class="macTraffic"><i class="traffic-close"></i><i class="traffic-min"></i><i class="traffic-zoom"></i></span>
+            <strong data-locale="wallpaperSettingsTitle">Wallpaper Settings</strong>
+        </div>
+        <div class="wpDialogBody">
+            <div class="wpDialogPreviewWrap">
+                <img id="wallpaperDialogPreview" alt="">
+            </div>
+            <div class="wpDialogRow">
+                <label data-locale="wallpaperSource">Wallpaper Source</label>
+                <select class="settingsCtl wpSelect" id="wallpaperSource" name="wallpaperSource">
+                    <option value="default" data-locale="wallpaperSourceDefault">Default</option>
+                    <option value="custom" data-locale="wallpaperSourceCustom">Custom Image</option>
+                    <option value="picsum" data-locale="wallpaperSourcePicsum">Open (Picsum)</option>
+                    <option value="unsplash" data-locale="wallpaperSourceUnsplash">Unsplash</option>
+                    <option value="pexels" data-locale="wallpaperSourcePexels">Pexels</option>
+                </select>
+            </div>
+            <div class="wpDialogRow" id="wallpaperKeysRow" style="display:none">
+                <label data-locale="unsplashKey">Unsplash API Key</label>
+                <input class="settingsCtl wpInput" id="unsplashKey" type="text" autocomplete="off" data-locale-placeholder="apiKeyPlaceholder" placeholder="API key (optional)">
+            </div>
+            <div class="wpDialogRow" id="wallpaperPexelsKeyRow" style="display:none">
+                <label data-locale="pexelsKey">Pexels API Key</label>
+                <input class="settingsCtl wpInput" id="pexelsKey" type="text" autocomplete="off" data-locale-placeholder="apiKeyPlaceholder" placeholder="API key (optional)">
+            </div>
+            <div class="wpDialogRow">
+                <label data-locale="wallpaperRotate">Auto-rotate Wallpaper</label>
+                <label class="wpSwitch">
+                    <input class="settingsCtl" id="wallpaperRotate" type="checkbox">
+                    <span class="wpSlider"></span>
+                </label>
+            </div>
+            <div class="wpDialogRow">
+                <label data-locale="wallpaperRotateInterval">Rotate Interval</label>
+                <select class="settingsCtl wpSelect" id="wallpaperRotateInterval" name="wallpaperRotateInterval">
+                    <option value="hourly" data-locale="wallpaperIntervalHourly">Hourly</option>
+                    <option value="daily" data-locale="wallpaperIntervalDaily">Daily</option>
+                    <option value="newtab" data-locale="wallpaperIntervalNewTab">Each new tab</option>
+                </select>
+            </div>
+            <div class="wpDialogActions">
+                <button class="button syncMainBtn settingsCtl" id="rotateWallpaperBtn" type="button" data-locale="rotateWallpaperNow">New Wallpaper Now</button>
+                <button class="button syncMainBtn settingsCtl" id="favoriteWallpaperBtn" type="button" data-locale="favoriteWallpaper">Favorite Current Wallpaper</button>
+            </div>
+        </div>
+        <div class="macPickerFooter"><button class="close macPickerCancel settingsCtl" type="button" data-locale="doneButton">Done</button></div>
+    </div>
+</div>
+
 <!-- backup versions modal window -->
 <div class="modal" id="versionsModal">
     <div class="modal-content" id="versionsModalContent">
@@ -412,6 +465,12 @@
             </div>
         </div>
         <div id='switchesContainer'>
+
+            <div class='row'>
+                <div class='column' style="align-items: flex-end;">
+                    <label id="wallpaperSettingsBtn" class="settingsLink settingsCtl" data-locale="wallpaperSettingsEntry">Wallpaper settings…</label>
+                </div>
+            </div>
 
             <div class='row' id="backgroundColorContainer">
                 <div class='column'>
@@ -608,73 +667,6 @@
                 </div>
             </div>
 
-            <hr>
-
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="wallpaperSource">Wallpaper Source</label>
-                </div>
-                <div class='column controls'>
-                    <select class="settingsCtl" id="wallpaperSource" name="wallpaperSource">
-                        <option value="default" data-locale="wallpaperSourceDefault">Default</option>
-                        <option value="custom" data-locale="wallpaperSourceCustom">Custom Image</option>
-                        <option value="picsum" data-locale="wallpaperSourcePicsum">Open (Picsum)</option>
-                        <option value="unsplash" data-locale="wallpaperSourceUnsplash">Unsplash</option>
-                        <option value="pexels" data-locale="wallpaperSourcePexels">Pexels</option>
-                    </select>
-                </div>
-            </div>
-            <div class='row' id="wallpaperKeysRow" style="display:none">
-                <div class='column'>
-                    <label data-locale="unsplashKey">Unsplash API Key</label>
-                </div>
-                <div class='column controls'>
-                    <input class="settingsCtl" id="unsplashKey" type="text" autocomplete="off" data-locale-placeholder="apiKeyPlaceholder" placeholder="API key (optional)">
-                </div>
-            </div>
-            <div class='row' id="wallpaperPexelsKeyRow" style="display:none">
-                <div class='column'>
-                    <label data-locale="pexelsKey">Pexels API Key</label>
-                </div>
-                <div class='column controls'>
-                    <input class="settingsCtl" id="pexelsKey" type="text" autocomplete="off" data-locale-placeholder="apiKeyPlaceholder" placeholder="API key (optional)">
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="wallpaperRotate">Auto-rotate Wallpaper</label>
-                </div>
-                <div class='column controls'>
-                    <label class="switch">
-                        <input class="settingsCtl" id="wallpaperRotate" type="checkbox">
-                        <span class="slider round settingsCtl"></span>
-                    </label>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'>
-                    <label data-locale="wallpaperRotateInterval">Rotate Interval</label>
-                </div>
-                <div class='column controls'>
-                    <select class="settingsCtl" id="wallpaperRotateInterval" name="wallpaperRotateInterval">
-                        <option value="hourly" data-locale="wallpaperIntervalHourly">Hourly</option>
-                        <option value="daily" data-locale="wallpaperIntervalDaily">Daily</option>
-                        <option value="newtab" data-locale="wallpaperIntervalNewTab">Each new tab</option>
-                    </select>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'></div>
-                <div class='column controls'>
-                    <button class="button settingsCtl" id="rotateWallpaperBtn" type="button" data-locale="rotateWallpaperNow">New Wallpaper Now</button>
-                </div>
-            </div>
-            <div class='row'>
-                <div class='column'></div>
-                <div class='column controls'>
-                    <button class="button settingsCtl" id="favoriteWallpaperBtn" type="button" data-locale="favoriteWallpaper">Favorite Current Wallpaper</button>
-                </div>
-            </div>
 
             <hr>
             <div class='row'>

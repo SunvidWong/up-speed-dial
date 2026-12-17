@@ -589,5 +589,14 @@
   },
   "highlightOpacity": {
     "message": "Непрозрачность"
+  },
+  "wallpaperSettingsEntry": {
+    "message": "Настройки обоев…"
+  },
+  "wallpaperSettingsTitle": {
+    "message": "Настройки обоев"
+  },
+  "doneButton": {
+    "message": "Готово"
   }
 }

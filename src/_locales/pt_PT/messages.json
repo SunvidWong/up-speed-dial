@@ -589,5 +589,14 @@
   },
   "highlightOpacity": {
     "message": "Opacidade"
+  },
+  "wallpaperSettingsEntry": {
+    "message": "Definições do papel de parede…"
+  },
+  "wallpaperSettingsTitle": {
+    "message": "Definições do papel de parede"
+  },
+  "doneButton": {
+    "message": "Concluído"
   }
 }

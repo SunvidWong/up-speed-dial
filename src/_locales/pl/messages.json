@@ -589,5 +589,14 @@
   },
   "highlightOpacity": {
     "message": "Krycie"
+  },
+  "wallpaperSettingsEntry": {
+    "message": "Ustawienia tapety…"
+  },
+  "wallpaperSettingsTitle": {
+    "message": "Ustawienia tapety"
+  },
+  "doneButton": {
+    "message": "Gotowe"
   }
 }

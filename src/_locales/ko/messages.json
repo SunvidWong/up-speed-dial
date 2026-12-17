@@ -589,5 +589,14 @@
   },
   "highlightOpacity": {
     "message": "불투명도"
+  },
+  "wallpaperSettingsEntry": {
+    "message": "배경화면 설정…"
+  },
+  "wallpaperSettingsTitle": {
+    "message": "배경화면 설정"
+  },
+  "doneButton": {
+    "message": "완료"
   }
 }

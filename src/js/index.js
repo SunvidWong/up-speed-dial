@@ -154,6 +154,10 @@ const macosThemeInput = document.getElementById('macosTheme');
 const wallpaperSourceInput = document.getElementById('wallpaperSource');
 const wallpaperKeysRow = document.getElementById('wallpaperKeysRow');
 const wallpaperPexelsKeyRow = document.getElementById('wallpaperPexelsKeyRow');
+const wallpaperSettingsBtn = document.getElementById('wallpaperSettingsBtn');
+const wallpaperSettingsModal = document.getElementById('wallpaperSettingsModal');
+const wallpaperSettingsModalContent = document.getElementById('wallpaperSettingsModalContent');
+const wallpaperDialogPreview = document.getElementById('wallpaperDialogPreview');
 
 function updateWallpaperKeyRows() {
     const source = wallpaperSourceInput ? wallpaperSourceInput.value : 'default';
@@ -1490,8 +1494,8 @@ function hideSettings() {
 }
 
 function hideModals() {
-    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, versionsModal, highlightPositionModal];
-    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, versionsModalContent, highlightPositionModalContent]
+    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, versionsModal, highlightPositionModal, wallpaperSettingsModal];
+    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, versionsModalContent, highlightPositionModalContent, wallpaperSettingsModalContent]
 
     for (let button of document.getElementsByTagName('button')) {
         button.blur();
@@ -3036,6 +3040,7 @@ function applySettings(options = {}) {
                 chrome.storage.local.set({ wallpaperSrc });
             }
             imgPreview.setAttribute('src', wallpaperSrc);
+            if (wallpaperDialogPreview) wallpaperDialogPreview.src = wallpaperSrc;
         }
 
     });
@@ -3611,6 +3616,11 @@ rotateWallpaperBtn.onclick = function () {
 favoriteWallpaperBtn.onclick = async function () {
     const res = await requestFromBackground('toggleWallpaperFavorite', {});
     setSyncStatus(chrome.i18n.getMessage(res && res.isFavorite ? 'wallpaperFavorited' : 'wallpaperUnfavorited') || 'Updated');
+};
+
+if (wallpaperSettingsBtn) wallpaperSettingsBtn.onclick = function () {
+    if (wallpaperDialogPreview) wallpaperDialogPreview.src = wallpaperSrc;
+    modalShowEffect(wallpaperSettingsModalContent, wallpaperSettingsModal);
 };
 
 let driveConnected = false;

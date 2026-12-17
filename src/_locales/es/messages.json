@@ -589,5 +589,14 @@
   },
   "highlightOpacity": {
     "message": "Opacidad"
+  },
+  "wallpaperSettingsEntry": {
+    "message": "Ajustes de fondo…"
+  },
+  "wallpaperSettingsTitle": {
+    "message": "Ajustes de fondo"
+  },
+  "doneButton": {
+    "message": "Hecho"
   }
 }

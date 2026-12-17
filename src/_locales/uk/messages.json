@@ -589,5 +589,14 @@
   },
   "highlightOpacity": {
     "message": "Непрозорість"
+  },
+  "wallpaperSettingsEntry": {
+    "message": "Налаштування шпалер…"
+  },
+  "wallpaperSettingsTitle": {
+    "message": "Налаштування шпалер"
+  },
+  "doneButton": {
+    "message": "Готово"
   }
 }

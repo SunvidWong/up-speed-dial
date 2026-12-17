@@ -596,5 +596,14 @@
   },
   "highlightOpacity": {
     "message": "Opacity"
+  },
+  "wallpaperSettingsEntry": {
+    "message": "Wallpaper settings…"
+  },
+  "wallpaperSettingsTitle": {
+    "message": "Wallpaper Settings"
+  },
+  "doneButton": {
+    "message": "Done"
   }
 }
