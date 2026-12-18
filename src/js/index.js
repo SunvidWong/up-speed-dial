@@ -202,6 +202,9 @@ const syncSettingsModal = document.getElementById('syncSettingsModal');
 const syncSettingsModalContent = document.getElementById('syncSettingsModalContent');
 const dataSettingsModal = document.getElementById('dataSettingsModal');
 const dataSettingsModalContent = document.getElementById('dataSettingsModalContent');
+const resetConfirmModal = document.getElementById('resetConfirmModal');
+const resetConfirmModalContent = document.getElementById('resetConfirmModalContent');
+const resetConfirmYesBtn = document.getElementById('resetConfirmYesBtn');
 const openAppearanceBtn = document.getElementById('openAppearanceBtn');
 const openLayoutBtn = document.getElementById('openLayoutBtn');
 const openSyncSettingsBtn = document.getElementById('openSyncSettingsBtn');
@@ -1580,8 +1583,8 @@ function hideSettings() {
 }
 
 function hideModals() {
-    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, highlightPositionModal, wallpaperSettingsModal, appearanceSettingsModal, layoutSettingsModal, syncSettingsModal, dataSettingsModal];
-    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, highlightPositionModalContent, wallpaperSettingsModalContent, appearanceSettingsModalContent, layoutSettingsModalContent, syncSettingsModalContent, dataSettingsModalContent]
+    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, highlightPositionModal, wallpaperSettingsModal, appearanceSettingsModal, layoutSettingsModal, syncSettingsModal, dataSettingsModal, resetConfirmModal];
+    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, highlightPositionModalContent, wallpaperSettingsModalContent, appearanceSettingsModalContent, layoutSettingsModalContent, syncSettingsModalContent, dataSettingsModalContent, resetConfirmModalContent]
 
     for (let button of document.getElementsByTagName('button')) {
         button.blur();
@@ -4245,15 +4248,30 @@ helpBtn.onclick = function () {
     chrome.tabs.create({ url: helpUrl });
 }
 
-resetSettingsBtn.onclick = function () {
-    if (confirm('Are you sure you want to reset all settings to their defaults? This will not modify your site thumbnails.')) {
-        settings = JSON.parse(JSON.stringify(defaults));
-        wallpaperSrc = DEFAULT_WALLPAPER_SRC;
-        chrome.storage.local.set({ settings, wallpaperSrc }).then(() => {
-            applySettings().then(() => processRefresh());
+function performResetSettings() {
+    settings = JSON.parse(JSON.stringify(defaults));
+    wallpaperSrc = DEFAULT_WALLPAPER_SRC;
+    chrome.storage.local.set({ settings, wallpaperSrc })
+        .then(() => applySettings())
+        .then(() => {
+            processRefresh();
+            showToast(msg('resetSettingsDone', 'Settings restored to defaults'));
         });
-    }
 }
+
+resetSettingsBtn.onclick = function () {
+    modalShowEffect(resetConfirmModalContent, resetConfirmModal);
+};
+
+if (resetConfirmYesBtn) resetConfirmYesBtn.onclick = function () {
+    hideModals();
+    performResetSettings();
+};
+
+if (resetConfirmModal) resetConfirmModal.addEventListener('click', function (e) {
+    if (e.target !== resetConfirmModal) return;
+    hideModals();
+});
 
 function parseJson(event) {
     try {

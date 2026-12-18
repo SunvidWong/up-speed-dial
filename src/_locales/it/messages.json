@@ -646,5 +646,11 @@
   },
   "webSearchPlaceholder": {
     "message": "Cerca sul web…"
+  },
+  "resetSettingsConfirmMessage": {
+    "message": "Reset all settings to defaults? This will not modify your dials, thumbnails, or bookmarks."
+  },
+  "resetSettingsDone": {
+    "message": "Settings restored to defaults"
   }
 }

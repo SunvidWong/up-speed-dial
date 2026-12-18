@@ -646,5 +646,11 @@
   },
   "webSearchPlaceholder": {
     "message": "搜尋網頁…"
+  },
+  "resetSettingsConfirmMessage": {
+    "message": "確定要恢復所有設定到預設值嗎？這不會修改你的撥號、縮圖或書籤。"
+  },
+  "resetSettingsDone": {
+    "message": "已恢復預設設定"
   }
 }

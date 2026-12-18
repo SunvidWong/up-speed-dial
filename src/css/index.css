@@ -2598,3 +2598,18 @@ body[data-dialog-pos="right-bottom"] .modal .modal-content { margin: 0 22px 22px
     font-size: 18px;
     line-height: 1;
 }
+
+
+/* reset confirmation dialog */
+#resetConfirmModalContent.mac-picker { width: 360px; }
+.macConfirmText { margin: 6px 2px 10px; line-height: 1.55; font-size: 14px; color: #e8e8ed; }
+.macConfirmYes {
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 7px 16px !important;
+    border-radius: 8px !important;
+    background: #ff453a !important;
+    font-size: 13px !important;
+}
+.macConfirmYes:hover { background: #ff5f57 !important; }
+.macPickerFooter { gap: 8px; align-items: center; }

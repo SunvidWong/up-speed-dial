@@ -643,5 +643,11 @@
   },
   "webSearchPlaceholder": {
     "message": "搜索网页…"
+  },
+  "resetSettingsConfirmMessage": {
+    "message": "确定要恢复所有设置到默认值吗？这不会修改你的拨号、缩略图或书签。"
+  },
+  "resetSettingsDone": {
+    "message": "已恢复默认设置"
   }
 }
