@@ -48,7 +48,7 @@ Google OAuth Client ID 是**维护者一次性配置**的，不是每个下载�
 - 任何用户下载安装同一个包、点击「连接…」，用**自己的 Google 账号**登录授权即可把备份同步到**自己的 Google Drive**，不需要创建 OAuth Client，也不需要加入测试用户，数据不经过维护者服务器；
 - 如果要换用另一个 Google Cloud 项目，按 [docs/GOOGLE_OAUTH_SETUP.md](docs/GOOGLE_OAUTH_SETUP.md) 重新创建 Client；未连接时本地备份和导出仍可使用。
 
-> **迁移旧备份**：如果升级或更换 OAuth Client 后，历史备份列表里找不到旧备份，可以从 Google Drive 网页打开 `Up Speed Dial Backups` 文件夹，下载最新的备份 `.json` 文件，再在扩展「设置 → 数据与关于 → 导入和导出」中选择该 JSON 导入。导入后新版会继续用自己的 Client 同步，旧备份文件仍保留在 Drive 中。若旧备份启用了加密，请先在「Google Drive 同步 → 高级」里填入原备份密码再导入。
+> **多设备同步规则**：凡是用同一个 Google 账号登录本扩展的设备，都读写同一个 Google Drive 备份文件夹，并双向同步同一份数据。扩展 ID 与 OAuth 配置由维护者固定，用户不需要关心 OAuth Client 或设备路径；换设备后只需登录同一个 Google 账号。
 
 ### Firefox
 
