@@ -670,5 +670,8 @@
   },
   "confirmAction": {
     "message": "确认"
+  },
+  "backupPasswordRequired": {
+    "message": "该备份已加密，请先在「高级」里填写备份密码。"
   }
 }

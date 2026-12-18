@@ -3910,8 +3910,9 @@ async function runGoogleSync(trigger) {
         if (trigger === 'header') showToast(text);
     } else {
         const err = (res && res.error) || 'sync-failed';
-        setSyncStatus(msg('syncFailed', 'Sync failed') + ': ' + err);
-        if (trigger === 'header') showToast(msg('syncFailed', 'Sync failed'));
+        const msgText = msg('syncFailed', 'Sync failed') + ': ' + err;
+        setSyncStatus(msgText);
+        showTransientToast(msgText, 6000);
     }
     refreshSyncStatus();
 }
@@ -4023,6 +4024,10 @@ async function refreshVersionsList() {
         const actions = document.createElement('div');
         actions.className = 'versionActions';
         actions.appendChild(makeVersionButton(msg('restoreButton', 'Restore'), '', async () => {
+            if (v.encrypted && !backupPasswordInput.value.trim()) {
+                showTransientToast(msg('backupPasswordRequired', 'This backup is encrypted. Enter the backup password in Advanced first.'), 4500);
+                return;
+            }
             showActionConfirm(
                 msg('restoreConfirm', 'Restore this backup? A new Up Speed Dial folder will be created and your current dials are kept.'),
                 async () => {
@@ -4031,7 +4036,10 @@ async function refreshVersionsList() {
                     if (!r || !r.ok) {
                         const err = msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : '');
                         setSyncStatus(err);
-                        alert(err);
+                        showTransientToast(err, 6000);
+                    } else {
+                        setSyncStatus(msg('syncRestored', 'Restored'));
+                        setTimeout(() => location.reload(), 250);
                     }
                 },
                 msg('restoreButton', 'Restore')
@@ -4047,7 +4055,7 @@ async function refreshVersionsList() {
                 async () => {
                     const r = await requestFromBackground('deleteBackupVersion', { fileId: v.id });
                     if (r && r.ok) refreshVersionsList();
-                    else alert(msg('deleteVersionFailed', 'Delete failed') + (r && r.error ? ': ' + r.error : ''));
+                    else showTransientToast(msg('deleteVersionFailed', 'Delete failed') + (r && r.error ? ': ' + r.error : ''), 5000);
                 },
                 msg('delete', 'Delete')
             );
@@ -4063,7 +4071,14 @@ if (undoRestoreBtn) undoRestoreBtn.onclick = async function () {
         async () => {
             setSyncStatus(msg('syncRestoring', 'Restoring…'));
             const r = await requestFromBackground('undoLastRestore', {});
-            if (!r || !r.ok) alert(msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : ''));
+            if (!r || !r.ok) {
+                const err = msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : '');
+                setSyncStatus(err);
+                showTransientToast(err, 6000);
+            } else {
+                setSyncStatus(msg('syncRestored', 'Restored'));
+                setTimeout(() => location.reload(), 250);
+            }
         },
         msg('undoLastRestore', 'Undo last restore')
     );

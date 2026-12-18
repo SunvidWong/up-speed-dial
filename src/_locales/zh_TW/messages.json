@@ -673,5 +673,8 @@
   },
   "confirmAction": {
     "message": "確認"
+  },
+  "backupPasswordRequired": {
+    "message": "此備份已加密，請先在「進階」中填寫備份密碼。"
   }
 }

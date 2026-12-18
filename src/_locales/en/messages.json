@@ -680,5 +680,8 @@
   },
   "confirmAction": {
     "message": "Confirm"
+  },
+  "backupPasswordRequired": {
+    "message": "This backup is encrypted. Enter the backup password in Advanced first."
   }
 }
