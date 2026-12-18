@@ -369,6 +369,7 @@ const imageRatio = 1.54;
 const helpUrl = 'https://github.com/SunvidWong/up-speed-dial';
 let isToastVisible = false;
 let toastAutoHideTimer = null;
+let toastIsTransient = false;
 
 let defaults = {
     wallpaper: true,
@@ -1628,7 +1629,10 @@ function modalShowEffect(contentEl, modalEl) {
     contentEl.style.opacity = "1";
 }
 
-function hideToast() {
+function hideToast(force = false) {
+    // Background refresh messages call hideToast() to end loading toasts; keep a
+    // transient completion message visible for its full duration unless forced.
+    if (toastIsTransient && !force) return;
     if (toastAutoHideTimer) {
         clearTimeout(toastAutoHideTimer);
         toastAutoHideTimer = null;
@@ -1639,10 +1643,12 @@ function hideToast() {
         toastContent.innerText = '';
         isToastVisible = false;
     }
+    toastIsTransient = false;
 }
 
 function showToast(message) {
     if (!isToastVisible) {
+        toastIsTransient = false;
         toastContent.innerText = message;
         toast.classList.add('visible');
         toast.style.transform = "translateX(0%)";
@@ -1656,14 +1662,15 @@ function showTransientToast(message, duration = 2500) {
         clearTimeout(toastAutoHideTimer);
         toastAutoHideTimer = null;
     }
-    if (isToastVisible) hideToast();
+    if (isToastVisible) hideToast(true);
+    toastIsTransient = true;
     toastContent.innerText = message;
     toast.classList.add('visible', 'transient');
     toast.style.transform = "translateX(0%)";
     isToastVisible = true;
     toastAutoHideTimer = setTimeout(function () {
         toastAutoHideTimer = null;
-        hideToast();
+        hideToast(true);
     }, duration);
 }
 
@@ -5616,7 +5623,10 @@ function init() {
             if (result.settings) {
                 settings = Object.assign({}, defaults, result.settings);
             } else {
-                settings = defaults;
+                // Never alias the defaults object: saveSettings mutates `settings`,
+                // and an aliased defaults would make Reset Settings restore the
+                // session's changed values instead of the real defaults.
+                settings = Object.assign({}, defaults);
             }
 
             const hasLegacyWallpaper = Object.prototype.hasOwnProperty.call(settings, 'wallpaperSrc');
