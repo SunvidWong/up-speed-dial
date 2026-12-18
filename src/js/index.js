@@ -3753,15 +3753,36 @@ function updateConnectButton() {
     }
 }
 
+let lastDriveConnectError = '';
+
+function requestGoogleAuthTokenInteractive() {
+    return new Promise((resolve, reject) => {
+        if (!chrome.identity || !chrome.identity.getAuthToken) {
+            reject(new Error('chrome.identity.getAuthToken unavailable'));
+            return;
+        }
+        chrome.identity.getAuthToken({ interactive: true }, token => {
+            const err = chrome.runtime.lastError;
+            if (err || !token) {
+                reject(new Error(err ? err.message : 'no-token'));
+                return;
+            }
+            resolve(token);
+        });
+    });
+}
+
 async function ensureDriveConnected() {
     if (driveConnected) return true;
     setSyncStatus(msg('syncConnecting', 'Connecting…'));
     const res = await requestFromBackground('connectDrive', {});
     if (res && res.ok) {
         driveConnected = true;
+        lastDriveConnectError = '';
         updateConnectButton();
         return true;
     }
+    lastDriveConnectError = res && res.error ? String(res.error) : 'no-response';
     return false;
 }
 
@@ -3774,8 +3795,21 @@ connectDriveBtn.onclick = async function () {
         refreshSyncStatus();
         return;
     }
+    setSyncStatus(msg('syncConnecting', 'Connecting…'));
+    try {
+        // Trigger Google account sign-in directly from this click (extension page),
+        // so Chrome shows the account chooser / OAuth consent window.
+        await requestGoogleAuthTokenInteractive();
+    } catch (err) {
+        setSyncStatus(msg('syncConnectFailed', 'Connect failed') + ': ' + (err && err.message ? err.message : String(err)));
+        return;
+    }
     const ok = await ensureDriveConnected();
-    setSyncStatus(ok ? msg('syncConnected', 'Connected to Google Drive') : msg('syncConnectFailed', 'Connect failed'));
+    if (ok) {
+        setSyncStatus(msg('syncConnected', 'Connected to Google Drive'));
+    } else {
+        setSyncStatus(msg('syncConnectFailed', 'Connect failed') + (lastDriveConnectError ? ': ' + lastDriveConnectError : ''));
+    }
     refreshSyncStatus();
 };
 
