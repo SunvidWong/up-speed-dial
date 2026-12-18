@@ -698,5 +698,11 @@
   },
   "restoreEmptyBackup": {
     "message": "This backup is empty — nothing to restore."
+  },
+  "deviceNameLabel": {
+    "message": "This device name"
+  },
+  "deviceNamePlaceholder": {
+    "message": "e.g. Mac mini"
   }
 }

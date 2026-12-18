@@ -688,5 +688,11 @@
   },
   "restoreEmptyBackup": {
     "message": "这是空白备份，没有可恢复的拨号。"
+  },
+  "deviceNameLabel": {
+    "message": "此设备名称"
+  },
+  "deviceNamePlaceholder": {
+    "message": "例如 Mac mini"
   }
 }

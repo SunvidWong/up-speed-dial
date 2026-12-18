@@ -122,6 +122,9 @@ async function handleMessages(message, sender, sendResponse) {
 		case 'getSyncStatus':
 			getSyncStatus().then(r => respond(sendResponse, r));
 			break;
+		case 'setDeviceName':
+			setDeviceName(message.data).then(r => respond(sendResponse, r));
+			break;
 		case 'listBackupVersions':
 			listBackupVersions().then(r => respond(sendResponse, r));
 			break;
@@ -882,6 +885,7 @@ const SYNC_STATE_KEY = 'syncState';             // { lastSyncedAt, fileId, hash,
 const SYNC_BASE_KEY = 'syncBase';               // { tree, settings, thumbnails, prefs }
 const PRE_RESTORE_KEY = 'preRestoreBackup';     // 上一次恢复前的本地快照
 const DEVICE_ID_KEY = 'deviceId';
+const DEVICE_NAME_KEY = 'deviceName';
 const SNAPSHOT_FORMAT_VERSION = 4;
 const MAX_LOCAL_BACKUPS = 10;
 const AUTO_SYNC_PERIOD_MINUTES = 15;
@@ -926,7 +930,11 @@ async function getDeviceId() {
     return id;
 }
 
-function getDeviceName() {
+async function getDeviceName() {
+    const stored = await chrome.storage.local.get(DEVICE_NAME_KEY);
+    const custom = typeof stored[DEVICE_NAME_KEY] === 'string' ? stored[DEVICE_NAME_KEY].trim() : '';
+    if (custom) return custom;
+
     const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
     let os = 'Unknown OS';
     if (/Mac OS X|Macintosh/.test(ua)) os = 'macOS';
@@ -938,6 +946,21 @@ function getDeviceName() {
     else if (/Firefox\//.test(ua)) browser = 'Firefox';
     else if (/OPR\//.test(ua)) browser = 'Opera';
     return `${os} · ${browser}`;
+}
+
+async function setDeviceName(data = {}) {
+    const name = String(data.name || '').trim().slice(0, 60);
+    if (name) await chrome.storage.local.set({ [DEVICE_NAME_KEY]: name });
+    else await chrome.storage.local.remove(DEVICE_NAME_KEY);
+    return { ok: true, deviceName: await getDeviceName() };
+}
+
+function sanitizeBackupDeviceName(name) {
+    return String(name || 'device').normalize('NFKC')
+        .replace(/[\\/:*?"<>|\s]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48) || 'device';
 }
 
 // ---------------------------------------------------------------------------
@@ -1133,7 +1156,7 @@ async function buildLocalSnapshot() {
         formatVersion: SNAPSHOT_FORMAT_VERSION,
         createdAt: getNowIso(),
         deviceId: await getDeviceId(),
-        deviceName: getDeviceName(),
+        deviceName: await getDeviceName(),
         settings,
         tree,
         thumbnails,
@@ -1630,7 +1653,8 @@ async function getDriveFileText(fileId) {
 
 async function uploadPayloadToDrive(payload, exportedAt, props = {}) {
     const folderId = await ensureDriveBackupFolder();
-    const filename = `${DRIVE_BACKUP_FILE_PREFIX}${String(exportedAt).replace(/[:.]/g, '-')}.json`;
+    const deviceSlug = sanitizeBackupDeviceName(props.deviceName);
+    const filename = `${DRIVE_BACKUP_FILE_PREFIX}${deviceSlug}-${String(exportedAt).replace(/[:.]/g, '-')}.json`;
     const appProperties = {};
     for (const [k, v] of Object.entries(props)) {
         if (v !== undefined && v !== null) appProperties[k] = String(v).slice(0, 120);
@@ -1700,8 +1724,8 @@ async function uploadSnapshotToCloud(snapshot, hash, cfg) {
     const { payload, encrypted, exportedAt } = await prepareBackupPayload(snapshot);
     const counts = countSnapshot(snapshot);
     return uploadPayloadToDrive(payload, exportedAt, {
-        deviceId: snapshot.deviceId || await getDeviceId(),
-        deviceName: snapshot.deviceName || getDeviceName(),
+        deviceId: await getDeviceId(),
+        deviceName: await getDeviceName(),
         dials: counts.dials,
         folders: counts.folders,
         formatVersion: SNAPSHOT_FORMAT_VERSION,
@@ -1785,25 +1809,6 @@ async function doSyncNow() {
                 return { ok: false, error: '无法读取云端最新备份：' + (err.message || err) + '（请检查备份密码）' };
             }
 
-            // A new/empty device should not let a previously-created empty backup
-            // hide the newest real backup. Prefer the newest non-empty version.
-            if (localIsEmpty) {
-                const counts = countSnapshot(read.snapshot);
-                if (counts.dials === 0 && counts.folders === 0) {
-                    for (let i = 1; i < files.length; i++) {
-                        try {
-                            const candidate = await readRemoteFile(files[i]);
-                            const candidateCounts = countSnapshot(candidate.snapshot);
-                            if (candidateCounts.dials > 0 || candidateCounts.folders > 0) {
-                                latest = files[i];
-                                read = candidate;
-                                break;
-                            }
-                        } catch (err) { /* skip unreadable older versions */ }
-                    }
-                }
-            }
-
             remote = read.snapshot;
             remoteHash = read.hash;
             remoteNeedUpload = read.needUpload;
@@ -1817,10 +1822,12 @@ async function doSyncNow() {
         let stats = { conflicts: 0 };
         if (!remote) {
             merged = local;
+        } else if (localIsEmpty) {
+            // Rule: a blank device downloads the latest cloud backup as-is.
+            // Older backups can be chosen manually from History.
+            merged = remote;
         } else {
-            // An empty local folder on a new device is not a set of deletions.
-            // Ignore any stale base in that case and merge as a fresh device.
-            const res = mergeSnapshots(local, remote, localIsEmpty ? null : baseSnapshot);
+            const res = mergeSnapshots(local, remote, baseSnapshot);
             merged = res.snapshot;
             stats = res.stats;
         }
@@ -1917,7 +1924,7 @@ async function getSyncStatus() {
         cfg,
         lastBackup: stored[LAST_BACKUP_KEY] || null,
         lastSyncedAt: state.lastSyncedAt || null,
-        deviceName: getDeviceName(),
+        deviceName: await getDeviceName(),
     };
 }
 
@@ -2033,7 +2040,8 @@ async function downloadBackupVersion(data = {}) {
     try {
         if (!data.fileId) throw new Error('missing fileId');
         const text = await getDriveFileText(data.fileId);
-        const filename = `up-speed-dial-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        const deviceSlug = sanitizeBackupDeviceName(data.deviceName);
+        const filename = `${DRIVE_BACKUP_FILE_PREFIX}${deviceSlug}-${new Date().toISOString().slice(0, 10)}.json`;
         const url = 'data:application/json;charset=utf-8,' + encodeURIComponent(text);
         await chrome.downloads.download({ url, filename, saveAs: true });
         return { ok: true };

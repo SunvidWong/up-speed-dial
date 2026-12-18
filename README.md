@@ -49,6 +49,10 @@ Google OAuth Client ID 是**维护者一次性配置**的，不是每个下载�
 - 如果要换用另一个 Google Cloud 项目，按 [docs/GOOGLE_OAUTH_SETUP.md](docs/GOOGLE_OAUTH_SETUP.md) 重新创建 Client；未连接时本地备份和导出仍可使用。
 
 > **多设备同步规则**：凡是用同一个 Google 账号登录本扩展的设备，都读写同一个 Google Drive 备份文件夹，并双向同步同一份数据。扩展 ID 与 OAuth 配置由维护者固定，用户不需要关心 OAuth Client 或设备路径；换设备后只需登录同一个 Google 账号。
+>
+> - 每台设备可以在「Google Drive 同步 → 高级」里设置「此设备名称」（例如 `Mac mini`、`MacBook Air M4`）；上传的备份文件名和历史记录都会带上传设备名；
+> - 本地为空时，「立即同步」只会下载云端**最新**一份备份；想恢复其他时间点，请在「历史备份」里手动选择并恢复；
+> - A 设备下载了 B 设备的备份后新增/修改拨号，再同步时会生成一份新的、标记为 A 设备上传的备份；B 设备的旧备份仍保留在历史里（超过保留数量才按设置清理）。
 
 ### Firefox
 

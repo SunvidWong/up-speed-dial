@@ -237,6 +237,7 @@ const autoSyncInput = document.getElementById('autoSync');
 const encryptBackupsInput = document.getElementById('encryptBackups');
 const backupPasswordInput = document.getElementById('backupPassword');
 const keepBackupsInput = document.getElementById('keepBackups');
+const deviceNameInput = document.getElementById('deviceNameInput');
 const syncNowBtn = document.getElementById('syncNowBtn');
 const folderStyleToggleBtn = document.getElementById('folderStyleToggleBtn');
 const syncStatusEl = document.getElementById('syncStatus');
@@ -3887,6 +3888,14 @@ keepBackupsInput.onchange = function () {
     sendToBackground('setAutoBackup', { keepBackups: Number(keepBackupsInput.value) || 30 });
 };
 
+if (deviceNameInput) deviceNameInput.onchange = async function () {
+    const res = await requestFromBackground('setDeviceName', { name: deviceNameInput.value });
+    if (res && res.ok) {
+        deviceNameInput.value = res.deviceName || '';
+        refreshSyncStatus();
+    }
+};
+
 function setSyncBusy(busy) {
     syncUiRunning = busy;
     if (syncNowBtn) syncNowBtn.disabled = busy;
@@ -3941,6 +3950,7 @@ async function refreshSyncStatus() {
         keepBackupsInput.value = ['10', '30', '60'].includes(String(keep)) ? String(keep) : '30';
     }
     driveConnected = !!res.authorized;
+    if (deviceNameInput) deviceNameInput.value = res.deviceName || '';
     if (syncAccountLabel) {
         syncAccountLabel.textContent = driveConnected
             ? msg('syncAccountConnected', 'Google Drive connected')
@@ -4058,7 +4068,7 @@ async function refreshVersionsList() {
             );
         }));
         actions.appendChild(makeVersionButton(msg('downloadButton', 'Download'), '', async () => {
-            const r = await requestFromBackground('downloadBackupVersion', { fileId: v.id });
+            const r = await requestFromBackground('downloadBackupVersion', { fileId: v.id, deviceName: v.deviceName });
             if (!r || !r.ok) alert(msg('downloadFailed', 'Download failed') + (r && r.error ? ': ' + r.error : ''));
         }));
         actions.appendChild(makeVersionButton(msg('delete', 'Delete'), 'danger', async () => {

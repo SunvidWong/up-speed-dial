@@ -691,5 +691,11 @@
   },
   "restoreEmptyBackup": {
     "message": "這是空白備份，沒有可還原的撥號。"
+  },
+  "deviceNameLabel": {
+    "message": "此裝置名稱"
+  },
+  "deviceNamePlaceholder": {
+    "message": "例如 Mac mini"
   }
 }
