@@ -279,7 +279,6 @@ let lastAppliedWallpaperSrc = null;
 // storage key holding the id of a bookmarks folder adopted as the speed dial root
 const SPEED_DIAL_FOLDER_KEY = 'speedDialFolderId';
 const SPEED_DIAL_FOLDER_TITLE = 'Up Speed Dial';
-const LEGACY_SPEED_DIAL_FOLDER_TITLE = 'Speed Dial';
 let speedDialId = null;
 let speedDialRootRevision = 0;
 let speedDialSyncRequest = 0;
@@ -5283,30 +5282,10 @@ async function getSpeedDialId() {
 }
 
 async function getDefaultSpeedDialFolderId() {
-    const results = await chrome.bookmarks.search({ title: SPEED_DIAL_FOLDER_TITLE });
-    let match = (results || []).find(isBookmarkFolder);
-
-    // Migrate the old default "Speed Dial" folder for existing profiles; on a fresh
-    // profile (or a synced folder from another extension) never adopt or rename it.
-    if (!match) {
-        const legacy = (await chrome.bookmarks.search({ title: LEGACY_SPEED_DIAL_FOLDER_TITLE }) || []).find(isBookmarkFolder);
-        if (legacy) {
-            const prior = await chrome.storage.local.get(null);
-            if (prior && Object.keys(prior).length > 0) {
-                try {
-                    match = await chrome.bookmarks.update(legacy.id, { title: SPEED_DIAL_FOLDER_TITLE });
-                } catch (err) {
-                    match = legacy;
-                }
-            }
-        }
-    }
-
-    if (match) {
-        return match.id;
-    }
-
+    // Always create a fresh empty folder for a profile that has none stored;
+    // never auto-adopt an existing bookmarks folder by title.
     const created = await chrome.bookmarks.create({ title: SPEED_DIAL_FOLDER_TITLE });
+    await chrome.storage.local.set({ [SPEED_DIAL_FOLDER_KEY]: created.id });
     return created.id;
 }
 

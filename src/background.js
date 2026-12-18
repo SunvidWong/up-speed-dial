@@ -10,7 +10,6 @@ const THUMBNAIL_CANDIDATES_KEY_PREFIX = 'thumbnailCandidates:';
 // storage key holding the id of a bookmarks folder adopted as the speed dial root
 const SPEED_DIAL_FOLDER_KEY = 'speedDialFolderId';
 const SPEED_DIAL_FOLDER_TITLE = 'Up Speed Dial';
-const LEGACY_SPEED_DIAL_FOLDER_TITLE = 'Speed Dial';
 
 // guard: bookmark events triggered by our own sync/restore must not re-enter handlers
 let isApplyingSync = false;
@@ -485,11 +484,9 @@ async function handleRefreshAll(data) {
 }
 
 async function captureMissingSpeedDialThumbnails() {
-    const bookmarks = await chrome.bookmarks.search({ title: SPEED_DIAL_FOLDER_TITLE });
-    const folder = (bookmarks || []).find(isBookmarkFolder);
-    if (!folder) return;
-
-    const [root] = await chrome.bookmarks.getSubTree(folder.id);
+    const folderId = await getSpeedDialFolderId();
+    const [root] = await chrome.bookmarks.getSubTree(folderId).catch(() => []);
+    if (!root) return;
     const dials = [];
     const seenUrls = new Set();
 
@@ -532,32 +529,13 @@ async function getSpeedDialFolderId() {
 		}
 	}
 
-	const bookmarks = await chrome.bookmarks.search({ title: SPEED_DIAL_FOLDER_TITLE });
-    let match = (bookmarks || []).find(isBookmarkFolder);
+	// Fresh profiles always start with a brand-new empty folder. Never adopt an
+	// existing bookmarks folder by name (it may be owned by another extension or
+	// synced from another device with personal dials).
+	const created = await chrome.bookmarks.create({ title: SPEED_DIAL_FOLDER_TITLE });
+	await chrome.storage.local.set({ [SPEED_DIAL_FOLDER_KEY]: created.id });
 
-    // Migrate the old default bookmark folder (created by earlier versions) to the
-    // project-specific name, but only if this extension has been used in this profile.
-    if (!match) {
-        const legacy = (await chrome.bookmarks.search({ title: LEGACY_SPEED_DIAL_FOLDER_TITLE }) || []).find(isBookmarkFolder);
-        if (legacy) {
-            const prior = await chrome.storage.local.get(null);
-            if (prior && Object.keys(prior).length > 0) {
-                try {
-                    match = await chrome.bookmarks.update(legacy.id, { title: SPEED_DIAL_FOLDER_TITLE });
-                } catch (err) {
-                    match = legacy;
-                }
-            }
-        }
-    }
-	const folderId = match ? match.id : (await chrome.bookmarks.create({ title: SPEED_DIAL_FOLDER_TITLE })).id;
-
-	// only reached when an adopted folder is gone
-	if (adoptedId) {
-		await chrome.storage.local.remove(SPEED_DIAL_FOLDER_KEY);
-	}
-
-	return folderId;
+	return created.id;
 }
 
 async function isFolderInSpeedDial(folderId) {
@@ -622,8 +600,6 @@ async function handleInstalled(details) {
     } else if (details.reason === 'update') {
         // perform any migrations here...
         await runMigrations(details.previousVersion);
-        // migrate the legacy default bookmark folder name to the project-specific one
-        await getSpeedDialFolderId().catch(err => console.log(err));
 
         // manually specify the version to show release notes for
         if (isPreviousVersion(details.previousVersion, '3.15.0')) {
