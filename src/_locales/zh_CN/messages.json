@@ -655,5 +655,17 @@
   },
   "folderStyleSwitchToDials": {
     "message": "文件夹模式"
+  },
+  "clearLocalDials": {
+    "message": "清除本地所有拨号"
+  },
+  "clearDialsMessage": {
+    "message": "将清除当前 Up Speed Dial 书签文件夹内的所有拨号和子文件夹；不会删除其他浏览器书签或 Google Drive 备份。请输入“确认”以继续。"
+  },
+  "clearLocalDialsDone": {
+    "message": "已清除本地所有拨号"
+  },
+  "clearLocalDialsFailed": {
+    "message": "清除拨号失败"
   }
 }

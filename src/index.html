@@ -752,6 +752,11 @@
                     </div>
         <div class='row'>
                         <div class='column'>
+                            <label id="clearDialsBtn" data-locale="clearLocalDials" class="settingsCtl settingsLink settingsLinkDanger">Clear Local Dials</label>
+                        </div>
+                    </div>
+        <div class='row'>
+                        <div class='column'>
                             <label id="resetSettingsBtn" data-locale="resetSettings" class="settingsCtl settingsLink">Reset Settings</label>
                         </div>
                     </div>
@@ -779,6 +784,24 @@
         <div class="macPickerFooter">
             <button class="close macPickerCancel settingsCtl" type="button" data-locale="cancel">Cancel</button>
             <button id="resetConfirmYesBtn" class="button syncMainBtn settingsCtl macConfirmYes" type="button" data-locale="resetSettings">Reset</button>
+        </div>
+    </div>
+</div>
+
+<!-- clear local dials confirmation (macOS-style) -->
+<div class="modal" id="clearDialsModal">
+    <div class="modal-content mac-picker" id="clearDialsModalContent">
+        <div class="macPickerTitlebar">
+            <span class="macTraffic"><i class="traffic-close" role="button" title="Close"></i></span>
+            <strong data-locale="clearLocalDials">Clear Local Dials</strong>
+        </div>
+        <div class="macDialogBody">
+            <p class="macConfirmText" data-locale="clearDialsMessage">This will delete all dials and subfolders inside the current Up Speed Dial bookmark folder. Other browser bookmarks and Google Drive backups are not deleted. Type 确认 to confirm.</p>
+            <input class="settingsCtl clearDialsInput" id="clearDialsConfirmInput" type="text" autocomplete="off" spellcheck="false" placeholder="确认" aria-label="确认">
+        </div>
+        <div class="macPickerFooter">
+            <button class="close macPickerCancel settingsCtl" type="button" data-locale="cancel">Cancel</button>
+            <button id="clearDialsConfirmBtn" class="button syncMainBtn settingsCtl macConfirmYes" type="button" data-locale="clearLocalDials" disabled>Clear</button>
         </div>
     </div>
 </div>

@@ -2613,3 +2613,17 @@ body[data-dialog-pos="right-bottom"] .modal .modal-content { margin: 0 22px 22px
 }
 .macConfirmYes:hover { background: #ff5f57 !important; }
 .macPickerFooter { gap: 8px; align-items: center; }
+
+
+/* clear local dials confirmation */
+#clearDialsModalContent.mac-picker { width: 380px; }
+.clearDialsInput {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
+    margin-top: 4px;
+}
+.macConfirmYes:disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed;
+}

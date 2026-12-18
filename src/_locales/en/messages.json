@@ -665,5 +665,17 @@
   },
   "folderStyleSwitchToDials": {
     "message": "Folder Mode"
+  },
+  "clearLocalDials": {
+    "message": "Clear Local Dials"
+  },
+  "clearDialsMessage": {
+    "message": "This will delete all dials and subfolders inside the current Up Speed Dial bookmark folder. Other browser bookmarks and Google Drive backups are not deleted. Type 确认 to confirm."
+  },
+  "clearLocalDialsDone": {
+    "message": "Local dials cleared"
+  },
+  "clearLocalDialsFailed": {
+    "message": "Failed to clear dials"
   }
 }

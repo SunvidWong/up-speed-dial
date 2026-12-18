@@ -205,6 +205,11 @@ const dataSettingsModalContent = document.getElementById('dataSettingsModalConte
 const resetConfirmModal = document.getElementById('resetConfirmModal');
 const resetConfirmModalContent = document.getElementById('resetConfirmModalContent');
 const resetConfirmYesBtn = document.getElementById('resetConfirmYesBtn');
+const clearDialsBtn = document.getElementById('clearDialsBtn');
+const clearDialsModal = document.getElementById('clearDialsModal');
+const clearDialsModalContent = document.getElementById('clearDialsModalContent');
+const clearDialsConfirmInput = document.getElementById('clearDialsConfirmInput');
+const clearDialsConfirmBtn = document.getElementById('clearDialsConfirmBtn');
 const openAppearanceBtn = document.getElementById('openAppearanceBtn');
 const openLayoutBtn = document.getElementById('openLayoutBtn');
 const openSyncSettingsBtn = document.getElementById('openSyncSettingsBtn');
@@ -1584,8 +1589,8 @@ function hideSettings() {
 }
 
 function hideModals() {
-    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, highlightPositionModal, wallpaperSettingsModal, appearanceSettingsModal, layoutSettingsModal, syncSettingsModal, dataSettingsModal, resetConfirmModal];
-    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, highlightPositionModalContent, wallpaperSettingsModalContent, appearanceSettingsModalContent, layoutSettingsModalContent, syncSettingsModalContent, dataSettingsModalContent, resetConfirmModalContent]
+    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, highlightPositionModal, wallpaperSettingsModal, appearanceSettingsModal, layoutSettingsModal, syncSettingsModal, dataSettingsModal, resetConfirmModal, clearDialsModal];
+    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, highlightPositionModalContent, wallpaperSettingsModalContent, appearanceSettingsModalContent, layoutSettingsModalContent, syncSettingsModalContent, dataSettingsModalContent, resetConfirmModalContent, clearDialsModalContent]
 
     for (let button of document.getElementsByTagName('button')) {
         button.blur();
@@ -5663,7 +5668,7 @@ if (document.fonts && document.fonts.ready) {
 
 // Settings dialogs: clicking the empty area outside the window saves and closes it.
 ['appearanceSettingsModal', 'layoutSettingsModal', 'wallpaperSettingsModal',
- 'highlightPositionModal', 'syncSettingsModal', 'dataSettingsModal'].forEach(function (id) {
+ 'highlightPositionModal', 'syncSettingsModal', 'dataSettingsModal', 'clearDialsModal'].forEach(function (id) {
     const modalEl = document.getElementById(id);
     if (!modalEl) return;
     modalEl.addEventListener('click', function (e) {
@@ -5693,3 +5698,45 @@ if (sidenav) {
         });
     }
 }
+
+
+// Clear all local dials (children of the current speed dial bookmark folder)
+if (clearDialsBtn) clearDialsBtn.onclick = function () {
+    if (clearDialsConfirmInput) clearDialsConfirmInput.value = '';
+    if (clearDialsConfirmBtn) clearDialsConfirmBtn.disabled = true;
+    modalShowEffect(clearDialsModalContent, clearDialsModal);
+    setTimeout(() => { if (clearDialsConfirmInput) clearDialsConfirmInput.focus(); }, 30);
+};
+
+if (clearDialsConfirmInput) clearDialsConfirmInput.addEventListener('input', function () {
+    clearDialsConfirmBtn.disabled = clearDialsConfirmInput.value.trim() !== '确认';
+});
+
+if (clearDialsConfirmInput) clearDialsConfirmInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && clearDialsConfirmInput.value.trim() === '确认') {
+        e.preventDefault();
+        clearDialsConfirmBtn.click();
+    }
+});
+
+if (clearDialsConfirmBtn) clearDialsConfirmBtn.addEventListener('click', async function () {
+    if (clearDialsConfirmInput.value.trim() !== '确认') return;
+    const rootId = speedDialId;
+    clearDialsConfirmBtn.disabled = true;
+    try {
+        if (!rootId) throw new Error('no speed dial folder');
+        const children = await chrome.bookmarks.getChildren(rootId);
+        for (const child of children) {
+            await chrome.bookmarks.removeTree(child.id);
+        }
+        settings.currentFolder = rootId;
+        await chrome.storage.local.set({ settings });
+        currentFolder = rootId;
+        hideModals();
+        await openFolder(rootId);
+        showToast(msg('clearLocalDialsDone', 'Local dials cleared'));
+    } catch (err) {
+        hideModals();
+        showToast(msg('clearLocalDialsFailed', 'Failed to clear dials') + ': ' + ((err && err.message) || err));
+    }
+});
