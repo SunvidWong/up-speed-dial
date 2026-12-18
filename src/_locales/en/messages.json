@@ -692,5 +692,11 @@
   },
   "syncBackupImportFailed": {
     "message": "Backup import failed"
+  },
+  "versionEmptyLabel": {
+    "message": "empty"
+  },
+  "restoreEmptyBackup": {
+    "message": "This backup is empty — nothing to restore."
   }
 }

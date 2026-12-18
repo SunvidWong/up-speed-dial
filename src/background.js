@@ -1738,9 +1738,12 @@ async function doSyncNow() {
         const state = await getSyncState();
         const local = await buildLocalSnapshot();
         const localHash = await computeSnapshotHash(local);
+        const localCounts = countSnapshot(local);
+        const localIsEmpty = localCounts.dials === 0 && localCounts.folders === 0;
 
-        // after a restore: push local as canonical without merging old remote back
-        if (state.forceUpload) {
+        // after a restore: push local as canonical without merging old remote back.
+        // Never let an empty local snapshot replace a readable remote backup.
+        if (state.forceUpload && !localIsEmpty) {
             const result = await uploadSnapshotToCloud(local, localHash, cfg);
             if (state.hash !== localHash) await saveLocalSnapshot(local);
             await chrome.storage.local.set({
@@ -1754,24 +1757,56 @@ async function doSyncNow() {
         }
 
         const files = await listDriveBackupFiles();
-        const latest = files[0] || null;
+        let latest = files[0] || null;
         let remote = null;
         let remoteHash = null;
         let remoteNeedUpload = false;
+
+        async function readRemoteFile(file) {
+            const text = await getDriveFileText(file.id);
+            const payload = JSON.parse(text);
+            const snapshotRaw = await parseBackupPayload(payload, cfg.backupPassword);
+            const snapshot = await parseSnapshot(snapshotRaw);
+            const hash = file.appProperties?.payloadHash || await computeSnapshotHash(snapshot);
+            const encrypted = file.appProperties?.encrypted === 'true';
+            const wantEncrypted = !!(cfg.encryptBackups && cfg.backupPassword);
+            return {
+                snapshot,
+                hash,
+                needUpload: encrypted !== wantEncrypted,
+            };
+        }
+
         if (latest) {
-            const text = await getDriveFileText(latest.id);
-            let snapshotRaw;
+            let read;
             try {
-                const payload = JSON.parse(text);
-                snapshotRaw = await parseBackupPayload(payload, cfg.backupPassword);
+                read = await readRemoteFile(latest);
             } catch (err) {
                 return { ok: false, error: '无法读取云端最新备份：' + (err.message || err) + '（请检查备份密码）' };
             }
-            remote = await parseSnapshot(snapshotRaw);
-            remoteHash = latest.appProperties?.payloadHash || await computeSnapshotHash(remote);
-            const remoteEncrypted = latest.appProperties?.encrypted === 'true';
-            const wantEncrypted = !!(cfg.encryptBackups && cfg.backupPassword);
-            remoteNeedUpload = remoteEncrypted !== wantEncrypted;
+
+            // A new/empty device should not let a previously-created empty backup
+            // hide the newest real backup. Prefer the newest non-empty version.
+            if (localIsEmpty) {
+                const counts = countSnapshot(read.snapshot);
+                if (counts.dials === 0 && counts.folders === 0) {
+                    for (let i = 1; i < files.length; i++) {
+                        try {
+                            const candidate = await readRemoteFile(files[i]);
+                            const candidateCounts = countSnapshot(candidate.snapshot);
+                            if (candidateCounts.dials > 0 || candidateCounts.folders > 0) {
+                                latest = files[i];
+                                read = candidate;
+                                break;
+                            }
+                        } catch (err) { /* skip unreadable older versions */ }
+                    }
+                }
+            }
+
+            remote = read.snapshot;
+            remoteHash = read.hash;
+            remoteNeedUpload = read.needUpload;
         }
 
         const storedBase = await chrome.storage.local.get(SYNC_BASE_KEY);
@@ -1783,7 +1818,9 @@ async function doSyncNow() {
         if (!remote) {
             merged = local;
         } else {
-            const res = mergeSnapshots(local, remote, baseSnapshot);
+            // An empty local folder on a new device is not a set of deletions.
+            // Ignore any stale base in that case and merge as a fresh device.
+            const res = mergeSnapshots(local, remote, localIsEmpty ? null : baseSnapshot);
             merged = res.snapshot;
             stats = res.stats;
         }
@@ -1798,7 +1835,12 @@ async function doSyncNow() {
         }
 
         const latestIsLegacy = latest && !latest.appProperties;
-        if (!remote || mergedHash !== remoteHash || latestIsLegacy || remoteNeedUpload) {
+        const remoteIsEmpty = remote && (() => {
+            const c = countSnapshot(remote);
+            return c.dials === 0 && c.folders === 0;
+        })();
+        if (!(localIsEmpty && (!remote || remoteIsEmpty)) &&
+            (!remote || mergedHash !== remoteHash || latestIsLegacy || remoteNeedUpload)) {
             uploadedFile = await uploadSnapshotToCloud(merged, mergedHash, cfg);
             uploaded = true;
         }

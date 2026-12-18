@@ -685,5 +685,11 @@
   },
   "syncBackupImportFailed": {
     "message": "匯入備份失敗"
+  },
+  "versionEmptyLabel": {
+    "message": "空"
+  },
+  "restoreEmptyBackup": {
+    "message": "這是空白備份，沒有可還原的撥號。"
   }
 }

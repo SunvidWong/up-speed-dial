@@ -4027,10 +4027,15 @@ async function refreshVersionsList() {
         if (v.size) parts.push(formatBytes(v.size));
         if (v.encrypted) parts.push(msg('versionEncrypted', 'encrypted'));
         if (v.legacy) parts.push(msg('versionLegacy', 'legacy'));
+        if (!v.legacy && v.dials === 0 && v.folders === 0) parts.push(msg('versionEmptyLabel', 'empty'));
         meta.textContent = parts.join(' · ');
         const actions = document.createElement('div');
         actions.className = 'versionActions';
         actions.appendChild(makeVersionButton(msg('restoreButton', 'Restore'), '', async () => {
+            if (!v.legacy && v.dials === 0 && v.folders === 0) {
+                showTransientToast(msg('restoreEmptyBackup', 'This backup is empty — nothing to restore.'), 4500);
+                return;
+            }
             if (v.encrypted && !backupPasswordInput.value.trim()) {
                 showTransientToast(msg('backupPasswordRequired', 'This backup is encrypted. Enter the backup password in Advanced first.'), 4500);
                 return;
