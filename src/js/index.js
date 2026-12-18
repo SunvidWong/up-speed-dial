@@ -3507,8 +3507,14 @@ dialRatioInput.oninput = function (e) {
 
 function updateFolderStyleToggleIcon() {
     if (!folderStyleToggleBtn) return;
-    folderStyleToggleBtn.dataset.style = settings.folderStyle === 'dials' ? 'dials' : 'tabs';
-    const label = chrome.i18n.getMessage('folderStyle') || 'Folder Style';
+    // The button shows the mode it will switch TO (an action button):
+    // current dials/folder mode -> list icon + "List Mode"
+    // current tabs/list mode   -> folder icon + "Folder Mode"
+    const nextIsList = settings.folderStyle === 'dials';
+    folderStyleToggleBtn.dataset.style = nextIsList ? 'tabs' : 'dials';
+    const label = nextIsList
+        ? (chrome.i18n.getMessage('folderStyleSwitchToTabs') || 'List Mode')
+        : (chrome.i18n.getMessage('folderStyleSwitchToDials') || 'Folder Mode');
     folderStyleToggleBtn.title = label;
     folderStyleToggleBtn.setAttribute('aria-label', label);
 }

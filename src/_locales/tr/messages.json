@@ -652,5 +652,11 @@
   },
   "resetSettingsDone": {
     "message": "Settings restored to defaults"
+  },
+  "folderStyleSwitchToTabs": {
+    "message": "List Mode"
+  },
+  "folderStyleSwitchToDials": {
+    "message": "Folder Mode"
   }
 }

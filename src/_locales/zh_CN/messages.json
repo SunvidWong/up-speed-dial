@@ -649,5 +649,11 @@
   },
   "resetSettingsDone": {
     "message": "已恢复默认设置"
+  },
+  "folderStyleSwitchToTabs": {
+    "message": "列表模式"
+  },
+  "folderStyleSwitchToDials": {
+    "message": "文件夹模式"
   }
 }

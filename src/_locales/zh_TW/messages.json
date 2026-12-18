@@ -652,5 +652,11 @@
   },
   "resetSettingsDone": {
     "message": "已恢復預設設定"
+  },
+  "folderStyleSwitchToTabs": {
+    "message": "列表模式"
+  },
+  "folderStyleSwitchToDials": {
+    "message": "資料夾模式"
   }
 }
