@@ -2627,3 +2627,14 @@ body[data-dialog-pos="right-bottom"] .modal .modal-content { margin: 0 22px 22px
     opacity: 0.45 !important;
     cursor: not-allowed;
 }
+
+
+/* transient completion toast: no loading spinner, auto-dismiss */
+#toast.transient svg { display: none; }
+#toast.transient #toastContent { padding-left: 0; }
+#toast.transient {
+    opacity: 1;
+    border-radius: 12px;
+    background-color: rgba(28, 28, 30, 0.9);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}

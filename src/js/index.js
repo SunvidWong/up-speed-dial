@@ -364,6 +364,7 @@ const locale = navigator.language;
 const imageRatio = 1.54;
 const helpUrl = 'https://github.com/SunvidWong/up-speed-dial';
 let isToastVisible = false;
+let toastAutoHideTimer = null;
 
 let defaults = {
     wallpaper: true,
@@ -1624,9 +1625,13 @@ function modalShowEffect(contentEl, modalEl) {
 }
 
 function hideToast() {
+    if (toastAutoHideTimer) {
+        clearTimeout(toastAutoHideTimer);
+        toastAutoHideTimer = null;
+    }
     if (isToastVisible) {
         toast.style.transform = "translateX(100%)";
-        toast.classList.remove('visible');
+        toast.classList.remove('visible', 'transient');
         toastContent.innerText = '';
         isToastVisible = false;
     }
@@ -1639,6 +1644,23 @@ function showToast(message) {
         toast.style.transform = "translateX(0%)";
         isToastVisible = true;
     }
+}
+
+// A short-lived completion message (no spinner, disappears automatically).
+function showTransientToast(message, duration = 2500) {
+    if (toastAutoHideTimer) {
+        clearTimeout(toastAutoHideTimer);
+        toastAutoHideTimer = null;
+    }
+    if (isToastVisible) hideToast();
+    toastContent.innerText = message;
+    toast.classList.add('visible', 'transient');
+    toast.style.transform = "translateX(0%)";
+    isToastVisible = true;
+    toastAutoHideTimer = setTimeout(function () {
+        toastAutoHideTimer = null;
+        hideToast();
+    }, duration);
 }
 
 function buildCreateDialModal(parentId) {
@@ -4316,7 +4338,7 @@ function performResetSettings() {
         .then(() => applySettings())
         .then(() => {
             processRefresh();
-            showToast(msg('resetSettingsDone', 'Settings restored to defaults'));
+            showTransientToast(msg('resetSettingsDone', 'Settings restored to defaults'));
         });
 }
 
@@ -5734,9 +5756,9 @@ if (clearDialsConfirmBtn) clearDialsConfirmBtn.addEventListener('click', async f
         currentFolder = rootId;
         hideModals();
         await openFolder(rootId);
-        showToast(msg('clearLocalDialsDone', 'Local dials cleared'));
+        showTransientToast(msg('clearLocalDialsDone', 'Local dials cleared'));
     } catch (err) {
         hideModals();
-        showToast(msg('clearLocalDialsFailed', 'Failed to clear dials') + ': ' + ((err && err.message) || err));
+        showTransientToast(msg('clearLocalDialsFailed', 'Failed to clear dials') + ': ' + ((err && err.message) || err));
     }
 });
