@@ -4,10 +4,10 @@
 > `cohcimpfeiccdnedmcldencchakindhl`。
 > 创建 OAuth Client ID 时，**Item ID / Extension ID 必须填这个值**（不是本机路径生成的临时 ID）。
 > 只有同一个 OAuth Client ID 对应这个固定扩展 ID，多台电脑才能共用 Google Drive 登录。
-> 当前 `oauth2.client_id` 已重置为占位符，需要按下面步骤重新创建 Client ID 并填入。
+> 仓库的 `oauth2.client_id` 已填入与这个固定扩展 ID 对应的 Client ID，并且 OAuth 同意屏幕已发布为「正式版」；其他用户直接下载安装、点连接并登录自己的 Google 账号即可。以下步骤仅在你要换用自己的 Google Cloud 项目或 Client 时需要。
 
 本扩展的「自动备份到 Google Drive」依赖 Chrome 的 `chrome.identity` + Google OAuth。
-manifest.json 里的 `oauth2.client_id` 目前是占位符，必须替换成你自己创建的 Client ID，否则备份会走「下载文件」降级路径。
+manifest.json 里的 `oauth2.client_id` 已配置为这个固定扩展 ID 对应的 Client ID。若你 fork 并换用自己的 Google Cloud 项目，请替换成用相同 Item ID 创建的新 Client ID。
 
 ## 一、创建 Google Cloud 项目并启用 Drive API
 

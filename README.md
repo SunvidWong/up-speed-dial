@@ -44,10 +44,9 @@
 
 Google OAuth Client ID 是**维护者一次性配置**的，不是每个下载用户都要配置。`src/manifest.json` 已通过固定 `key` 锁定扩展 ID 为 `cohcimpfeiccdnedmcldencchakindhl`：
 
-- 维护者在 Google Cloud 创建「Chrome 扩展」类型 OAuth Client，Item ID 填上面的固定扩展 ID，并把 Client ID 填入 `oauth2.client_id`；步骤见 [docs/GOOGLE_OAUTH_SETUP.md](docs/GOOGLE_OAUTH_SETUP.md)；
-- 之后任何用户下载安装同一个包、点击「连接…」，登录**自己的 Google 账号**即可把备份同步到**自己的 Google Drive**，不需要创建 OAuth Client，也不需要加入测试用户；
-- 当前仓库里的 `oauth2.client_id` 还是占位符时，点「连接…」会失败，维护者需按上述文档配置一次；
-- OAuth 同意屏幕需发布为「正式/In production」，否则只有测试用户能登录。未配置/未连接时，本地备份和导出仍可使用。
+- 维护者已在 Google Cloud 创建对应的「Chrome 扩展」类型 OAuth Client（Item ID = 上述固定扩展 ID）并填入 `oauth2.client_id`；OAuth 同意屏幕已发布为「正式/In production」；
+- 任何用户下载安装同一个包、点击「连接…」，用**自己的 Google 账号**登录授权即可把备份同步到**自己的 Google Drive**，不需要创建 OAuth Client，也不需要加入测试用户，数据不经过维护者服务器；
+- 如果要换用另一个 Google Cloud 项目，按 [docs/GOOGLE_OAUTH_SETUP.md](docs/GOOGLE_OAUTH_SETUP.md) 重新创建 Client；未连接时本地备份和导出仍可使用。
 
 ### Firefox
 
