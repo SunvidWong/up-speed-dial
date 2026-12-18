@@ -68,7 +68,7 @@
   },
   "folderPickerReset": {
     "description": "Link that switches back to the default Speed Dial bookmarks folder, creating it if needed",
-    "message": "使用默认 Speed Dial 文件夹"
+    "message": "使用默认 Up Speed Dial 文件夹"
   },
   "folderPickerCurrentFolder": {
     "description": "Badge shown next to the folder that is already the speed dial folder",
@@ -474,7 +474,7 @@
     "message": "历史备份"
   },
   "backupVersionsHint": {
-    "message": "恢复会创建一个新的 Speed Dial 文件夹并保留原有拨号，支持撤销上次恢复。"
+    "message": "恢复会创建一个新的 Up Speed Dial 文件夹并保留原有拨号，支持撤销上次恢复。"
   },
   "undoLastRestore": {
     "message": "撤销上次恢复"
@@ -534,7 +534,7 @@
     "message": "恢复"
   },
   "restoreConfirm": {
-    "message": "恢复这个备份？会创建新的 Speed Dial 文件夹并保留当前拨号。"
+    "message": "恢复这个备份？会创建新的 Up Speed Dial 文件夹并保留当前拨号。"
   },
   "downloadButton": {
     "message": "下载"

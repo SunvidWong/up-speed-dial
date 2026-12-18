@@ -9,6 +9,8 @@ import { encryptJson, decryptJson, isEncryptedEnvelope } from './shared/backup-c
 const THUMBNAIL_CANDIDATES_KEY_PREFIX = 'thumbnailCandidates:';
 // storage key holding the id of a bookmarks folder adopted as the speed dial root
 const SPEED_DIAL_FOLDER_KEY = 'speedDialFolderId';
+const SPEED_DIAL_FOLDER_TITLE = 'Up Speed Dial';
+const LEGACY_SPEED_DIAL_FOLDER_TITLE = 'Speed Dial';
 
 // guard: bookmark events triggered by our own sync/restore must not re-enter handlers
 let isApplyingSync = false;
@@ -483,7 +485,7 @@ async function handleRefreshAll(data) {
 }
 
 async function captureMissingSpeedDialThumbnails() {
-    const bookmarks = await chrome.bookmarks.search({ title: 'Speed Dial' });
+    const bookmarks = await chrome.bookmarks.search({ title: SPEED_DIAL_FOLDER_TITLE });
     const folder = (bookmarks || []).find(isBookmarkFolder);
     if (!folder) return;
 
@@ -530,9 +532,25 @@ async function getSpeedDialFolderId() {
 		}
 	}
 
-	const bookmarks = await chrome.bookmarks.search({ title: 'Speed Dial' });
-    const match = (bookmarks || []).find(isBookmarkFolder);
-	const folderId = match ? match.id : (await chrome.bookmarks.create({ title: 'Speed Dial' })).id;
+	const bookmarks = await chrome.bookmarks.search({ title: SPEED_DIAL_FOLDER_TITLE });
+    let match = (bookmarks || []).find(isBookmarkFolder);
+
+    // Migrate the old default bookmark folder (created by earlier versions) to the
+    // project-specific name, but only if this extension has been used in this profile.
+    if (!match) {
+        const legacy = (await chrome.bookmarks.search({ title: LEGACY_SPEED_DIAL_FOLDER_TITLE }) || []).find(isBookmarkFolder);
+        if (legacy) {
+            const prior = await chrome.storage.local.get(null);
+            if (prior && Object.keys(prior).length > 0) {
+                try {
+                    match = await chrome.bookmarks.update(legacy.id, { title: SPEED_DIAL_FOLDER_TITLE });
+                } catch (err) {
+                    match = legacy;
+                }
+            }
+        }
+    }
+	const folderId = match ? match.id : (await chrome.bookmarks.create({ title: SPEED_DIAL_FOLDER_TITLE })).id;
 
 	// only reached when an adopted folder is gone
 	if (adoptedId) {
@@ -604,6 +622,8 @@ async function handleInstalled(details) {
     } else if (details.reason === 'update') {
         // perform any migrations here...
         await runMigrations(details.previousVersion);
+        // migrate the legacy default bookmark folder name to the project-specific one
+        await getSpeedDialFolderId().catch(err => console.log(err));
 
         // manually specify the version to show release notes for
         if (isPreviousVersion(details.previousVersion, '3.15.0')) {
@@ -1008,7 +1028,7 @@ function countSnapshot(snapshot) {
 
 function snapshotContent(snapshot) {
     return {
-        tree: snapshot.tree || { type: 'folder', title: 'Speed Dial', children: [] },
+        tree: snapshot.tree || { type: 'folder', title: SPEED_DIAL_FOLDER_TITLE, children: [] },
         settings: snapshot.settings || {},
         thumbnails: snapshot.thumbnails || {},
         prefs: snapshot.prefs || {},
@@ -1027,7 +1047,7 @@ function normalizeSnapshotObject(snapshot) {
         deviceId: snapshot.deviceId || '',
         deviceName: snapshot.deviceName || '',
         settings: snapshot.settings && typeof snapshot.settings === 'object' ? snapshot.settings : {},
-        tree: snapshot.tree && typeof snapshot.tree === 'object' ? snapshot.tree : { type: 'folder', title: 'Speed Dial', children: [] },
+        tree: snapshot.tree && typeof snapshot.tree === 'object' ? snapshot.tree : { type: 'folder', title: SPEED_DIAL_FOLDER_TITLE, children: [] },
         thumbnails: snapshot.thumbnails && typeof snapshot.thumbnails === 'object' ? snapshot.thumbnails : {},
         prefs: snapshot.prefs && typeof snapshot.prefs === 'object' ? snapshot.prefs : {},
     };
@@ -1076,7 +1096,7 @@ function convertLegacyYasdToV4(yasd) {
         formatVersion: SNAPSHOT_FORMAT_VERSION,
         createdAt: yasd.exportedAt || getNowIso(),
         settings: yasd.settings || {},
-        tree: { type: 'folder', title: 'Speed Dial', children: buildChildren('ROOT') },
+        tree: { type: 'folder', title: SPEED_DIAL_FOLDER_TITLE, children: buildChildren('ROOT') },
         thumbnails: {},
         prefs: {},
     };
@@ -1111,7 +1131,7 @@ async function buildLocalSnapshot() {
     const folderId = await getSpeedDialFolderId();
     const [root] = await chrome.bookmarks.getSubTree(folderId).catch(() => []);
     const children = (root?.children || []).map(bookmarkNodeToTree).filter(Boolean);
-    const tree = { type: 'folder', title: root?.title || 'Speed Dial', children };
+    const tree = { type: 'folder', title: root?.title || SPEED_DIAL_FOLDER_TITLE, children };
     const items = await chrome.storage.local.get(null);
     const urls = new Set();
     collectUrlsFromTree(tree, urls);
@@ -1237,7 +1257,7 @@ function buildMergedTree(bookmarks, folders, orderMaps) {
         const path = f ? f.path : [];
         return { type: 'folder', title: path[path.length - 1] || '', children: orderedChildren(path).map(nodeFor) };
     }
-    return { type: 'folder', title: 'Speed Dial', children: orderedChildren([]).map(nodeFor) };
+    return { type: 'folder', title: SPEED_DIAL_FOLDER_TITLE, children: orderedChildren([]).map(nodeFor) };
 }
 
 function merge3Value(baseVal, localVal, remoteVal, stats, countConflicts = true) {
@@ -1886,7 +1906,7 @@ async function listBackupVersions() {
 function makeRestoreFolderTitle() {
     const d = new Date();
     const pad = n => String(n).padStart(2, '0');
-    return `Speed Dial (restored ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())})`;
+    return `Up Speed Dial (restored ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())})`;
 }
 
 async function writeTreeToFolder(folderId, tree) {

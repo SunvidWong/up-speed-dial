@@ -72,7 +72,7 @@
   },
   "folderPickerReset": {
     "description": "Link that switches back to the default Speed Dial bookmarks folder, creating it if needed",
-    "message": "Use default Speed Dial folder"
+    "message": "Use default Up Speed Dial folder"
   },
   "folderPickerCurrentFolder": {
     "description": "Badge shown next to the folder that is already the speed dial folder",
@@ -148,7 +148,7 @@
     "message": "Up Speed Dial!"
   },
   "newInstall2": {
-    "message": "Just add bookmarks to the Speed Dial folder and they will appear here"
+    "message": "Just add bookmarks to the Up Speed Dial folder and they will appear here"
   },
   "newInstall3": {
     "message": "You can organize your bookmarks into subfolders"
@@ -484,7 +484,7 @@
     "message": "Backup History"
   },
   "backupVersionsHint": {
-    "message": "Restore saves a new Speed Dial folder and keeps your old dials. You can undo the last restore."
+    "message": "Restore saves a new Up Speed Dial folder and keeps your old dials. You can undo the last restore."
   },
   "undoLastRestore": {
     "message": "Undo last restore"
@@ -544,7 +544,7 @@
     "message": "Restore"
   },
   "restoreConfirm": {
-    "message": "Restore this backup? A new Speed Dial folder will be created and your current dials are kept."
+    "message": "Restore this backup? A new Up Speed Dial folder will be created and your current dials are kept."
   },
   "downloadButton": {
     "message": "Download"
