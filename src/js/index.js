@@ -4419,6 +4419,33 @@ if (resetConfirmModal) resetConfirmModal.addEventListener('click', function (e) 
     hideModals();
 });
 
+function isSyncBackupPayload(value) {
+    if (!value || typeof value !== 'object') return false;
+    // plain v4 snapshot
+    if (value.app === 'up-speed-dial' && value.tree) return true;
+    // encrypted envelope produced by src/shared/backup-crypto.mjs
+    return value.v === 1 && typeof value.salt === 'string' && typeof value.iv === 'string' && typeof value.ct === 'string';
+}
+
+async function importFromSyncBackup(payload) {
+    importExportStatus.innerText = chrome.i18n.getMessage('syncBackupImporting') || 'Importing backup...';
+    try {
+        const password = backupPasswordInput ? backupPasswordInput.value : '';
+        const res = await requestFromBackground('restoreVersion', { snapshot: payload, password });
+        if (!res || !res.ok) {
+            const err = (res && res.error) || 'unknown error';
+            importExportStatus.innerText = (chrome.i18n.getMessage('syncBackupImportFailed') || 'Backup import failed') + ': ' + err;
+            showTransientToast(importExportStatus.innerText, 6000);
+            return;
+        }
+        importExportStatus.innerText = chrome.i18n.getMessage('syncBackupImportDone') || 'Backup imported.';
+        // background broadcasts syncApplied/reload after applying the snapshot
+    } catch (err) {
+        importExportStatus.innerText = (chrome.i18n.getMessage('syncBackupImportFailed') || 'Backup import failed') + ': ' + ((err && err.message) || err);
+        showTransientToast(importExportStatus.innerText, 6000);
+    }
+}
+
 function parseJson(event) {
     try {
         return JSON.parse(event.target.result);
@@ -4453,6 +4480,13 @@ importFileInput.onchange = function (event) {
 
         let json = parseJson(event);
         if (!json) return;
+
+        // A JSON backup downloaded from Google Drive (or exported by an older
+        // OAuth client): restore it through the same safe snapshot path.
+        if (isSyncBackupPayload(json)) {
+            importFromSyncBackup(json);
+            return;
+        }
 
         // quiet the listeners so yasd doesnt go crazy
         chrome.runtime.sendMessage({ target: 'background', type: 'toggleBookmarkCreatedListener', data: { enable: false } });

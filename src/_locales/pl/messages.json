@@ -676,5 +676,14 @@
   },
   "backupPasswordRequired": {
     "message": "This backup is encrypted. Enter the backup password in Advanced first."
+  },
+  "syncBackupImporting": {
+    "message": "Importing backup..."
+  },
+  "syncBackupImportDone": {
+    "message": "Backup imported."
+  },
+  "syncBackupImportFailed": {
+    "message": "Backup import failed"
   }
 }

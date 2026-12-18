@@ -48,6 +48,8 @@ Google OAuth Client ID 是**维护者一次性配置**的，不是每个下载�
 - 任何用户下载安装同一个包、点击「连接…」，用**自己的 Google 账号**登录授权即可把备份同步到**自己的 Google Drive**，不需要创建 OAuth Client，也不需要加入测试用户，数据不经过维护者服务器；
 - 如果要换用另一个 Google Cloud 项目，按 [docs/GOOGLE_OAUTH_SETUP.md](docs/GOOGLE_OAUTH_SETUP.md) 重新创建 Client；未连接时本地备份和导出仍可使用。
 
+> **从旧版 OAuth Client 迁移备份**：Google Drive 的 `drive.file` 权限按 OAuth Client ID 隔离。旧版扩展（旧 Client ID）上传到 Drive 的备份，新版固定 Client ID 无法直接列出，这是 Google 的限制，不是双向同步坏了。迁移方法：打开 Google Drive 网页 → 进入 `Up Speed Dial Backups` 文件夹 → 下载最新备份 `.json` 文件 → 在扩展「设置 → 数据与关于 → 导入和导出」中选择该 JSON 导入一次。导入后，新版会用自己的 Client 继续同步；旧备份文件保留在 Drive 中不会丢失。若旧备份启用了加密，请先在「Google Drive 同步 → 高级」里填入原备份密码再导入。
+
 ### Firefox
 
 当前发行包**不支持直接安装到 Firefox**。本包使用 Chromium 专用能力（`chrome.offscreen`、`chrome.identity.getAuthToken`、`background.service_worker` 等），需要单独制作 Firefox 适配版本后才能使用。`manifest.json` 中保留的 `browser_specific_settings.gecko.id` 仅供后续适配参考。

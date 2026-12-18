@@ -676,5 +676,14 @@
   },
   "backupPasswordRequired": {
     "message": "此備份已加密，請先在「進階」中填寫備份密碼。"
+  },
+  "syncBackupImporting": {
+    "message": "正在匯入備份…"
+  },
+  "syncBackupImportDone": {
+    "message": "備份已匯入。"
+  },
+  "syncBackupImportFailed": {
+    "message": "匯入備份失敗"
   }
 }

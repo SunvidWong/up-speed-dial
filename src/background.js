@@ -1953,7 +1953,11 @@ async function applyRestoreSnapshot(snapshot) {
 async function restoreVersion(data = {}) {
     try {
         let snapshotRaw;
-        if (data.fileId) {
+        if (data.snapshot) {
+            // Migration path: a JSON backup downloaded from Google Drive (created
+            // by an older OAuth client) is posted here as a raw payload.
+            snapshotRaw = await parseBackupPayload(data.snapshot, data.password);
+        } else if (data.fileId) {
             const text = await getDriveFileText(data.fileId);
             const payload = JSON.parse(text);
             snapshotRaw = await parseBackupPayload(payload, data.password);
