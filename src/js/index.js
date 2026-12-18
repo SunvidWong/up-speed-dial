@@ -3512,9 +3512,20 @@ function updateFolderStyleToggleIcon() {
     // current tabs/list mode   -> folder icon + "Folder Mode"
     const nextIsList = settings.folderStyle === 'dials';
     folderStyleToggleBtn.dataset.style = nextIsList ? 'tabs' : 'dials';
-    const label = nextIsList
-        ? (chrome.i18n.getMessage('folderStyleSwitchToTabs') || 'List Mode')
-        : (chrome.i18n.getMessage('folderStyleSwitchToDials') || 'Folder Mode');
+
+    const uiLang = (chrome.i18n.getUILanguage && chrome.i18n.getUILanguage()) || navigator.language || '';
+    const isZh = /^zh/i.test(uiLang);
+    const isZhTw = /-(tw|hk|mo)$/i.test(uiLang) || /^zh_(tw|hk|mo)$/i.test(uiLang);
+    let label = nextIsList
+        ? chrome.i18n.getMessage('folderStyleSwitchToTabs')
+        : chrome.i18n.getMessage('folderStyleSwitchToDials');
+    // Guarantee the tooltip follows the browser UI language for Chinese users,
+    // even if the message catalog lookup falls back to the default locale.
+    if (isZh) {
+        label = nextIsList ? '列表模式' : (isZhTw ? '資料夾模式' : '文件夹模式');
+    } else if (!label) {
+        label = nextIsList ? 'List Mode' : 'Folder Mode';
+    }
     folderStyleToggleBtn.title = label;
     folderStyleToggleBtn.setAttribute('aria-label', label);
 }
