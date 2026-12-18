@@ -667,5 +667,8 @@
   },
   "clearLocalDialsFailed": {
     "message": "清除拨号失败"
+  },
+  "confirmAction": {
+    "message": "确认"
   }
 }

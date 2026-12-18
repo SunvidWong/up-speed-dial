@@ -677,5 +677,8 @@
   },
   "clearLocalDialsFailed": {
     "message": "Failed to clear dials"
+  },
+  "confirmAction": {
+    "message": "Confirm"
   }
 }

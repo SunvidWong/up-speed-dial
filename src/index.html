@@ -806,6 +806,23 @@
     </div>
 </div>
 
+<!-- generic action confirmation (macOS-style) -->
+<div class="modal" id="actionConfirmModal">
+    <div class="modal-content mac-picker" id="actionConfirmModalContent">
+        <div class="macPickerTitlebar">
+            <span class="macTraffic"><i class="traffic-close" role="button" title="Close"></i></span>
+            <strong data-locale="confirmAction">Confirm</strong>
+        </div>
+        <div class="macDialogBody">
+            <p class="macConfirmText" id="actionConfirmMessage"></p>
+        </div>
+        <div class="macPickerFooter">
+            <button class="close macPickerCancel settingsCtl" type="button" data-locale="cancel">Cancel</button>
+            <button id="actionConfirmYesBtn" class="button syncMainBtn settingsCtl macConfirmYes" type="button">Confirm</button>
+        </div>
+    </div>
+</div>
+
 <script src="js/lib/Sortable.min.js"></script>
 <script src="js/lib/jquery-4.0.0.slim.min.js"></script>
 <script src="js/lib/flexCarousel.min.js"></script>

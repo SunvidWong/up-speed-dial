@@ -1512,13 +1512,27 @@ async function removeCachedToken(token) {
 }
 
 async function revokeDriveAccessToken() {
-    return new Promise((resolve) => {
-        chrome.identity.getAuthToken({ interactive: false }, token => {
-            if (token) {
-                chrome.identity.removeCachedAuthToken({ token }, () => resolve());
-            } else resolve();
-        });
-    });
+    let token = null;
+    try {
+        token = await getDriveAccessToken(false);
+    } catch (err) {
+        token = null;
+    }
+    if (token) {
+        // Revoke the OAuth grant at Google; removing only the cached token lets
+        // chrome.identity silently mint a new one and the UI looks still connected.
+        try {
+            await fetch('https://oauth2.googleapis.com/revoke?token=' + encodeURIComponent(token), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+            });
+        } catch (err) { /* best effort */ }
+        await removeCachedToken(token);
+    }
+    // Also clear any cached tokens Chrome keeps for this extension.
+    if (typeof chrome.identity.clearAllCachedAuthTokens === 'function') {
+        await new Promise(resolve => chrome.identity.clearAllCachedAuthTokens(() => resolve()));
+    }
 }
 
 async function driveApiFetch(path, token, options = {}) {
@@ -1798,7 +1812,7 @@ async function doSyncNow() {
         if (uploaded) await pruneDriveBackups(cfg.keepBackups);
 
         broadcastToNewtab({ type: 'syncStatus' });
-        if (applied) broadcastToNewtab({ type: 'syncApplied', data: { applied: true } });
+        if (applied) broadcastToNewtab({ type: 'syncApplied', data: { applied: true, reload: true } });
         return { ok: true, uploaded, applied, conflicts: stats.conflicts || 0 };
     } catch (err) {
         return { ok: false, error: String(err.message || err) };

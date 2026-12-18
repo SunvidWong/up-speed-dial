@@ -670,5 +670,8 @@
   },
   "clearLocalDialsFailed": {
     "message": "清除撥號失敗"
+  },
+  "confirmAction": {
+    "message": "確認"
   }
 }

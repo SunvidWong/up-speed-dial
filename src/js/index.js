@@ -210,6 +210,10 @@ const clearDialsModal = document.getElementById('clearDialsModal');
 const clearDialsModalContent = document.getElementById('clearDialsModalContent');
 const clearDialsConfirmInput = document.getElementById('clearDialsConfirmInput');
 const clearDialsConfirmBtn = document.getElementById('clearDialsConfirmBtn');
+const actionConfirmModal = document.getElementById('actionConfirmModal');
+const actionConfirmModalContent = document.getElementById('actionConfirmModalContent');
+const actionConfirmMessage = document.getElementById('actionConfirmMessage');
+const actionConfirmYesBtn = document.getElementById('actionConfirmYesBtn');
 const openAppearanceBtn = document.getElementById('openAppearanceBtn');
 const openLayoutBtn = document.getElementById('openLayoutBtn');
 const openSyncSettingsBtn = document.getElementById('openSyncSettingsBtn');
@@ -1590,8 +1594,8 @@ function hideSettings() {
 }
 
 function hideModals() {
-    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, highlightPositionModal, wallpaperSettingsModal, appearanceSettingsModal, layoutSettingsModal, syncSettingsModal, dataSettingsModal, resetConfirmModal, clearDialsModal];
-    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, highlightPositionModalContent, wallpaperSettingsModalContent, appearanceSettingsModalContent, layoutSettingsModalContent, syncSettingsModalContent, dataSettingsModalContent, resetConfirmModalContent, clearDialsModalContent]
+    let modals = [modal, createDialModal, createFolderModal, editFolderModal, deleteFolderModal, refreshAllModal, importExportModal, folderPickerModal, highlightPositionModal, wallpaperSettingsModal, appearanceSettingsModal, layoutSettingsModal, syncSettingsModal, dataSettingsModal, resetConfirmModal, clearDialsModal, actionConfirmModal];
+    let modalContents = [modalContent, createDialModalContent, createFolderModalContent, editFolderModalContent, deleteFolderModalContent, refreshAllModalContent, importExportModalContent, folderPickerModalContent, highlightPositionModalContent, wallpaperSettingsModalContent, appearanceSettingsModalContent, layoutSettingsModalContent, syncSettingsModalContent, dataSettingsModalContent, resetConfirmModalContent, clearDialsModalContent, actionConfirmModalContent]
 
     for (let button of document.getElementsByTagName('button')) {
         button.blur();
@@ -3894,6 +3898,10 @@ async function runGoogleSync(trigger) {
     if (res && res.ok) {
         driveConnected = true;
         updateConnectButton();
+        if (res.applied) {
+            location.reload();
+            return;
+        }
         let text;
         if (res.conflicts > 0) text = msg('syncDoneConflicts', 'Synced ({n} conflicts kept local)').replace('{n}', String(res.conflicts));
         else if (res.uploaded || res.applied) text = msg('syncDone', 'Synced');
@@ -3962,6 +3970,23 @@ function makeVersionButton(label, className, onClick) {
     return btn;
 }
 
+let actionConfirmCallback = null;
+
+function showActionConfirm(message, onConfirm, confirmLabel) {
+    if (!actionConfirmMessage || !actionConfirmModal) return;
+    actionConfirmMessage.textContent = message || '';
+    if (actionConfirmYesBtn) actionConfirmYesBtn.textContent = confirmLabel || msg('confirmAction', 'Confirm');
+    actionConfirmCallback = typeof onConfirm === 'function' ? onConfirm : null;
+    modalShowEffect(actionConfirmModalContent, actionConfirmModal);
+}
+
+if (actionConfirmYesBtn) actionConfirmYesBtn.onclick = function () {
+    const cb = actionConfirmCallback;
+    actionConfirmCallback = null;
+    hideModals();
+    if (cb) cb();
+};
+
 async function refreshVersionsList() {
     versionsList.textContent = '';
     if (undoRestoreBtn) undoRestoreBtn.style.display = 'none';
@@ -3998,23 +4023,34 @@ async function refreshVersionsList() {
         const actions = document.createElement('div');
         actions.className = 'versionActions';
         actions.appendChild(makeVersionButton(msg('restoreButton', 'Restore'), '', async () => {
-            if (!confirm(msg('restoreConfirm', 'Restore this backup? A new Up Speed Dial folder will be created and your current dials are kept.'))) return;
-            setSyncStatus(msg('syncRestoring', 'Restoring…'));
-            const r = await requestFromBackground('restoreVersion', { fileId: v.id, password: backupPasswordInput.value });
-            if (!r || !r.ok) {
-                setSyncStatus(msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : ''));
-                alert(msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : ''));
-            }
+            showActionConfirm(
+                msg('restoreConfirm', 'Restore this backup? A new Up Speed Dial folder will be created and your current dials are kept.'),
+                async () => {
+                    setSyncStatus(msg('syncRestoring', 'Restoring…'));
+                    const r = await requestFromBackground('restoreVersion', { fileId: v.id, password: backupPasswordInput.value });
+                    if (!r || !r.ok) {
+                        const err = msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : '');
+                        setSyncStatus(err);
+                        alert(err);
+                    }
+                },
+                msg('restoreButton', 'Restore')
+            );
         }));
         actions.appendChild(makeVersionButton(msg('downloadButton', 'Download'), '', async () => {
             const r = await requestFromBackground('downloadBackupVersion', { fileId: v.id });
             if (!r || !r.ok) alert(msg('downloadFailed', 'Download failed') + (r && r.error ? ': ' + r.error : ''));
         }));
         actions.appendChild(makeVersionButton(msg('delete', 'Delete'), 'danger', async () => {
-            if (!confirm(msg('deleteVersionConfirm', 'Delete this backup version from Google Drive?'))) return;
-            const r = await requestFromBackground('deleteBackupVersion', { fileId: v.id });
-            if (r && r.ok) refreshVersionsList();
-            else alert(msg('deleteVersionFailed', 'Delete failed') + (r && r.error ? ': ' + r.error : ''));
+            showActionConfirm(
+                msg('deleteVersionConfirm', 'Delete this backup version from Google Drive?'),
+                async () => {
+                    const r = await requestFromBackground('deleteBackupVersion', { fileId: v.id });
+                    if (r && r.ok) refreshVersionsList();
+                    else alert(msg('deleteVersionFailed', 'Delete failed') + (r && r.error ? ': ' + r.error : ''));
+                },
+                msg('delete', 'Delete')
+            );
         }));
         row.append(title, meta, actions);
         versionsList.appendChild(row);
@@ -4022,10 +4058,15 @@ async function refreshVersionsList() {
 }
 
 if (undoRestoreBtn) undoRestoreBtn.onclick = async function () {
-    if (!confirm(msg('undoRestoreConfirm', 'Undo the last restore? Your dials will be switched back to the previous snapshot.'))) return;
-    setSyncStatus(msg('syncRestoring', 'Restoring…'));
-    const r = await requestFromBackground('undoLastRestore', {});
-    if (!r || !r.ok) alert(msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : ''));
+    showActionConfirm(
+        msg('undoRestoreConfirm', 'Undo the last restore? Your dials will be switched back to the previous snapshot.'),
+        async () => {
+            setSyncStatus(msg('syncRestoring', 'Restoring…'));
+            const r = await requestFromBackground('undoLastRestore', {});
+            if (!r || !r.ok) alert(msg('syncRestoreFailed', 'Restore failed') + (r && r.error ? ': ' + r.error : ''));
+        },
+        msg('undoLastRestore', 'Undo last restore')
+    );
 };
 
 // "rotate on each new tab" fires a fresh wallpaper fetch when the source is Picsum
@@ -5493,7 +5534,7 @@ function handleMessages(message) {
     } else if (message.type === 'syncStatus') {
         refreshSyncStatus();
     } else if (message.type === 'syncApplied') {
-        if (message.data?.reload) {
+        if (message.data?.reload || message.data?.applied) {
             location.reload();
             return;
         }
