@@ -48,6 +48,33 @@
 
 当前发行包**不支持直接安装到 Firefox**。本包使用 Chromium 专用能力（`chrome.offscreen`、`chrome.identity.getAuthToken`、`background.service_worker` 等），需要单独制作 Firefox 适配版本后才能使用。`manifest.json` 中保留的 `browser_specific_settings.gecko.id` 仅供后续适配参考。
 
+## 更新本地安装
+
+未上架 Chrome Web Store 的解压扩展不会被 Chrome 自动更新。安装后可通过下面两种方式直接更新到仓库最新版本，不需要重新下载 zip、重新加载扩展：
+
+### 方法一：git pull（推荐）
+
+如果第二台电脑上是用 `git clone` 得到的源码：
+
+```bash
+cd /path/to/up-speed-dial
+git pull --ff-only origin master
+```
+
+然后打开 `chrome://extensions`，点击 Up Speed Dial 卡片上的刷新按钮（↻）一次即可。
+
+### 方法二：更新脚本
+
+如果当初是解压 zip 后「加载已解压的扩展程序」的方式安装：
+
+```bash
+bash tools/update-local.sh /path/to/extension-folder
+```
+
+脚本会自动下载最新 `up-speed-dial.zip`，替换该扩展文件夹，并把旧版本备份为 `*.backup-时间`；完成后在 `chrome://extensions` 点一次刷新按钮即可。
+
+> 如果希望完全零点击自动更新，唯一官方方式是通过 Chrome Web Store 发布（可以是 unlisted/仅链接可见），Chrome 会替你推送新版本；本地未打包/解压扩展没有可被 Chrome 信任的远程更新源。
+
 ## 开发
 
 ```bash
