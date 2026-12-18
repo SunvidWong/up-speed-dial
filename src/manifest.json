@@ -28,7 +28,7 @@
     "<all_urls>"
   ],
   "oauth2": {
-    "client_id": "23826484677-hohpact4nrcn532ekhin6fbrckoe4gt2.apps.googleusercontent.com",
+    "client_id": "REPLACE_WITH_YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com",
     "scopes": [
       "https://www.googleapis.com/auth/drive.file"
     ]
@@ -53,5 +53,6 @@
       "id": "up-speed-dial@sunvidwong.github.io",
       "strict_min_version": "59.0"
     }
-  }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAogTdaDp1GVgTRCkZX75y2ndNaOT6RHABA4opFeWm2G5wKpnB6YtCyJKZlYjxywhlvOJG4BSXNapOnFU4OIuEvpP7fTeoE+r0SX4nUw7ImevTFuWMT/yTPMj4+vAws7Dwlpm5L/umUaxseaToPhYZsqx9KPhJSuYvcqqkOpx+x20fMrtLJ4lNMFFMM3XHmQ3NBky9/+eSpwvJm8p1xM1LRBc6b4JCkL6Qy6wcwSzKmmnuHw7GruovklYpKt9PW5JOAoY7r//WDPLg3nPmRfbDAqB7dFGSlWfAfixa9tEuL5DdAMkz37LmoPBRG+bYvI+JpBXEnmOX7SPEUg0V/kVeSwIDAQAB"
 }

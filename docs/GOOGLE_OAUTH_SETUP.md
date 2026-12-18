@@ -1,5 +1,11 @@
 # Google OAuth 配置（从零到可用）
 
+> **固定扩展 ID**：`manifest.json` 现在包含固定的 `key`，因此无论把扩展解压到哪台电脑、哪个目录，扩展 ID 都是
+> `cohcimpfeiccdnedmcldencchakindhl`。
+> 创建 OAuth Client ID 时，**Item ID / Extension ID 必须填这个值**（不是本机路径生成的临时 ID）。
+> 只有同一个 OAuth Client ID 对应这个固定扩展 ID，多台电脑才能共用 Google Drive 登录。
+> 当前 `oauth2.client_id` 已重置为占位符，需要按下面步骤重新创建 Client ID 并填入。
+
 本扩展的「自动备份到 Google Drive」依赖 Chrome 的 `chrome.identity` + Google OAuth。
 manifest.json 里的 `oauth2.client_id` 目前是占位符，必须替换成你自己创建的 Client ID，否则备份会走「下载文件」降级路径。
 

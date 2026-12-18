@@ -3817,7 +3817,11 @@ connectDriveBtn.onclick = async function () {
         // so Chrome shows the account chooser / OAuth consent window.
         await requestGoogleAuthTokenInteractive();
     } catch (err) {
-        setSyncStatus(msg('syncConnectFailed', 'Connect failed') + ': ' + (err && err.message ? err.message : String(err)));
+        let errText = err && err.message ? err.message : String(err);
+        if (/bad client id|invalid_client/i.test(errText)) {
+            errText += ' | 当前扩展 ID: ' + chrome.runtime.id;
+        }
+        setSyncStatus(msg('syncConnectFailed', 'Connect failed') + ': ' + errText);
         return;
     }
     const ok = await ensureDriveConnected();
