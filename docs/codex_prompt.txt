@@ -3,7 +3,7 @@ You have computer-use available. Chrome is open and logged into the user's Googl
 The user has EXPLICITLY CONSENTED to accepting the "Google API Services User Data Policy" on their behalf. Do not stop to ask — the acceptance is authorized.
 
 CURRENT STATE (already done, do NOT redo):
-- Unpacked extension loaded. Extension ID = neahgacmfpgbfglljfifhojhhkkboalg
+- Unpacked extension loaded. Extension ID = <YOUR_EXTENSION_ID>
 - Google Cloud project "up-speed-dial" exists and is selected.
 - Google Drive API enabled.
 - Chrome is currently on the OAuth consent screen "Finish" page, with the required policy checkbox UNCHECKED.
@@ -19,12 +19,12 @@ DO EXACTLY THIS, never stopping to ask:
    - https://console.cloud.google.com/apis/credentials → "+ CREATE CREDENTIALS" → "OAuth client ID"
    - Application type = "Chrome extension"
    - Name = "up-speed-dial"
-   - Item ID / Extension ID = neahgacmfpgbfglljfifhojhhkkboalg
+   - Item ID / Extension ID = <YOUR_EXTENSION_ID>
    - Click "Create", copy the "Client ID" (ends with .apps.googleusercontent.com).
 
-3. Edit /Users/mini/Desktop/harness/浏览器快速拨号/repo/src/manifest.json: replace oauth2.client_id value "REPLACE_WITH_YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com" with the real Client ID.
+3. Edit repo/src/manifest.json: replace oauth2.client_id value "REPLACE_WITH_YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com" with the real Client ID.
 
-4. Verify: cd /Users/mini/Desktop/harness/浏览器快速拨号/repo && node tools/check_manifest_oauth.mjs → must exit 0.
+4. Verify: cd repo && node tools/check_manifest_oauth.mjs → must exit 0.
 
 5. Report clearly: the Client ID, the changed manifest line, and the full output of node tools/check_manifest_oauth.mjs.
 

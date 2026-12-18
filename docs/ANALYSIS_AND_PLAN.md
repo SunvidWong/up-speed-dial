@@ -155,9 +155,9 @@
 
 | 项 | 值 |
 |---|---|
-| 本地扩展 ID（`repo/src`，v3.16.6） | `neahgacmfpgbfglljfifhojhhkkboalg` |
+| 本地扩展 ID（`repo/src`，v3.16.6） | `<YOUR_EXTENSION_ID>` |
 | Google Cloud 项目 | `up-speed-dial` |
-| **OAuth Client ID** | `23826484677-hohpact4nrcn532ekhin6fbrckoe4gt2.apps.googleusercontent.com` |
+| **OAuth Client ID** | `<YOUR_GOOGLE_OAUTH_CLIENT_ID>.apps.googleusercontent.com` |
 | manifest 改动 | `src/manifest.json` 第 31 行 `oauth2.client_id` |
 | 校验 | `node tools/check_manifest_oauth.mjs` → 退出码 0 |
 

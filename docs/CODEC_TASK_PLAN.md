@@ -17,7 +17,7 @@
 
 ## 1. 环境前提
 
-- 本仓库根目录：`/Users/mini/Desktop/harness/浏览器快速拨号/repo`
+- 本仓库根目录：`repo`
 - 浏览器已打开，且已登录用户的 Google 账号（用户已确认）。
 - 扩展已通过「开发者模式 → 加载已解压的扩展程序」加载了 `repo/src/`。
 - 本机可用命令：`node`、`git`（无需安装依赖）。
@@ -83,7 +83,7 @@
 
 ## 3. 本地接入（codex 直接执行，无需浏览器）
 
-拿到 Client ID 后，在仓库根目录 `/Users/mini/Desktop/harness/浏览器快速拨号/repo` 执行：
+拿到 Client ID 后，在仓库根目录 `repo` 执行：
 
 1. 编辑 `src/manifest.json`：
    - 把 `"client_id": "REPLACE_WITH_YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com"`
