@@ -1801,6 +1801,40 @@ body[data-hl-pos="right"] .tile:not(.filtered-out):is(:hover, .preview-hover) .t
 }
 
 
+/* straight highlight bars follow the dial's rounded corners */
+body[data-hl-pos="top"] .tile:not(.filtered-out) .tile-content::after,
+body[data-hl-pos="bottom"] .tile:not(.filtered-out) .tile-content::after,
+body[data-hl-pos="left"] .tile:not(.filtered-out) .tile-content::after,
+body[data-hl-pos="right"] .tile:not(.filtered-out) .tile-content::after {
+    inset: -4px;
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    box-shadow: none;
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--hover-highlight, #0a84ff) 70%, transparent));
+}
+body[data-hl-pos="top"] .tile:not(.filtered-out) .tile-content::after {
+    border-top-color: var(--hover-highlight, #0a84ff);
+}
+body[data-hl-pos="bottom"] .tile:not(.filtered-out) .tile-content::after {
+    border-bottom-color: var(--hover-highlight, #0a84ff);
+}
+body[data-hl-pos="left"] .tile:not(.filtered-out) .tile-content::after {
+    border-left-color: var(--hover-highlight, #0a84ff);
+}
+body[data-hl-pos="right"] .tile:not(.filtered-out) .tile-content::after {
+    border-right-color: var(--hover-highlight, #0a84ff);
+}
+body.macos-theme[data-hl-pos="top"] .tile:not(.filtered-out) .tile-content::after,
+body.macos-theme[data-hl-pos="bottom"] .tile:not(.filtered-out) .tile-content::after,
+body.macos-theme[data-hl-pos="left"] .tile:not(.filtered-out) .tile-content::after,
+body.macos-theme[data-hl-pos="right"] .tile:not(.filtered-out) .tile-content::after,
+body.macos-theme[data-hl-pos="outline"] .tile:not(.filtered-out) .tile-content::after {
+    border-radius: 18px;
+}
+
 /* highlight ring around the whole dial edge */
 body[data-hl-pos="outline"] .tile:not(.filtered-out) .tile-content::after {
     inset: -4px;
