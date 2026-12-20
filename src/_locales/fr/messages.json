@@ -700,5 +700,35 @@
   },
   "hlPosOutline": {
     "message": "Outline Ring"
+  },
+  "feedback": {
+    "message": "Feedback"
+  },
+  "feedbackIssueTitle": {
+    "message": "[Feedback]"
+  },
+  "feedbackDescriptionLabel": {
+    "message": "Description"
+  },
+  "feedbackStepsLabel": {
+    "message": "Steps to reproduce"
+  },
+  "feedbackEnvironmentLabel": {
+    "message": "Environment"
+  },
+  "feedbackVersionLabel": {
+    "message": "Extension version"
+  },
+  "feedbackBrowserLabel": {
+    "message": "Browser"
+  },
+  "feedbackPlatformLabel": {
+    "message": "Platform"
+  },
+  "feedbackDeviceNameLabel": {
+    "message": "Device name"
+  },
+  "feedbackExtensionIdLabel": {
+    "message": "Extension ID"
   }
 }

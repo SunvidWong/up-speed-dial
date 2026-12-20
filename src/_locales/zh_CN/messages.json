@@ -697,5 +697,35 @@
   },
   "hlPosOutline": {
     "message": "一圈边缘高亮"
+  },
+  "feedback": {
+    "message": "问题反馈"
+  },
+  "feedbackIssueTitle": {
+    "message": "[问题反馈]"
+  },
+  "feedbackDescriptionLabel": {
+    "message": "问题描述"
+  },
+  "feedbackStepsLabel": {
+    "message": "复现步骤"
+  },
+  "feedbackEnvironmentLabel": {
+    "message": "环境信息"
+  },
+  "feedbackVersionLabel": {
+    "message": "扩展版本"
+  },
+  "feedbackBrowserLabel": {
+    "message": "浏览器"
+  },
+  "feedbackPlatformLabel": {
+    "message": "平台"
+  },
+  "feedbackDeviceNameLabel": {
+    "message": "设备名称"
+  },
+  "feedbackExtensionIdLabel": {
+    "message": "扩展 ID"
   }
 }

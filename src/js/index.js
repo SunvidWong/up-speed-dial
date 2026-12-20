@@ -144,6 +144,7 @@ const exportBtn = document.getElementById("exportBtn");
 const importFileInput = document.getElementById("importFile");
 const importFileLabelText = document.getElementById("importFileLabelText");
 const helpBtn = document.getElementById("help");
+const feedbackBtn = document.getElementById("feedbackBtn");
 const resetSettingsBtn = document.getElementById("resetSettingsBtn");
 const dialSizeInput = document.getElementById("dialSize");
 const dialSizeValue = document.getElementById("dialSizeValue");
@@ -4409,6 +4410,38 @@ importExportBtn.onclick = function () {
 helpBtn.onclick = function () {
     chrome.tabs.create({ url: helpUrl });
 }
+
+const FEEDBACK_REPO_URL = 'https://github.com/SunvidWong/up-speed-dial';
+
+if (feedbackBtn) feedbackBtn.onclick = async function () {
+    const manifest = chrome.runtime.getManifest ? chrome.runtime.getManifest() : {};
+    const version = (manifest && manifest.version) || '';
+    let deviceName = '';
+    try {
+        const status = await requestFromBackground('getSyncStatus', {});
+        deviceName = (status && status.deviceName) || '';
+    } catch (err) { /* feedback still works when offline or not connected */ }
+
+    const title = msg('feedbackIssueTitle', '[Feedback]');
+    const body = [
+        '### ' + msg('feedbackDescriptionLabel', 'Description'),
+        '',
+        '',
+        '### ' + msg('feedbackStepsLabel', 'Steps to reproduce'),
+        '1. ',
+        '',
+        '### ' + msg('feedbackEnvironmentLabel', 'Environment'),
+        '- ' + msg('feedbackVersionLabel', 'Extension version') + ': ' + version,
+        '- ' + msg('feedbackBrowserLabel', 'Browser') + ': ' + navigator.userAgent,
+        '- ' + msg('feedbackPlatformLabel', 'Platform') + ': ' + navigator.platform,
+        '- ' + msg('feedbackDeviceNameLabel', 'Device name') + ': ' + (deviceName || 'Unknown'),
+        '- ' + msg('feedbackExtensionIdLabel', 'Extension ID') + ': ' + chrome.runtime.id,
+    ].join('\n');
+
+    const url = FEEDBACK_REPO_URL + '/issues/new?title=' + encodeURIComponent(title) +
+        '&body=' + encodeURIComponent(body);
+    chrome.tabs.create({ url });
+};
 
 function performResetSettings() {
     settings = JSON.parse(JSON.stringify(defaults));

@@ -700,5 +700,35 @@
   },
   "hlPosOutline": {
     "message": "一圈邊緣高亮"
+  },
+  "feedback": {
+    "message": "問題回報"
+  },
+  "feedbackIssueTitle": {
+    "message": "[問題回報]"
+  },
+  "feedbackDescriptionLabel": {
+    "message": "問題描述"
+  },
+  "feedbackStepsLabel": {
+    "message": "重現步驟"
+  },
+  "feedbackEnvironmentLabel": {
+    "message": "環境資訊"
+  },
+  "feedbackVersionLabel": {
+    "message": "擴充功能版本"
+  },
+  "feedbackBrowserLabel": {
+    "message": "瀏覽器"
+  },
+  "feedbackPlatformLabel": {
+    "message": "平台"
+  },
+  "feedbackDeviceNameLabel": {
+    "message": "裝置名稱"
+  },
+  "feedbackExtensionIdLabel": {
+    "message": "擴充功能 ID"
   }
 }
