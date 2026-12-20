@@ -704,5 +704,8 @@
   },
   "deviceNamePlaceholder": {
     "message": "e.g. Mac mini"
+  },
+  "hlPosOutline": {
+    "message": "Outline Ring"
   }
 }

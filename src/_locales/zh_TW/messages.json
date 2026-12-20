@@ -697,5 +697,8 @@
   },
   "deviceNamePlaceholder": {
     "message": "例如 Mac mini"
+  },
+  "hlPosOutline": {
+    "message": "一圈邊緣高亮"
   }
 }

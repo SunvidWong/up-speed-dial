@@ -2830,10 +2830,11 @@ function addImage(image) {
 }
 
 // cross-fade the wallpaper layer between images (background-image can't transition)
-const HL_POSITIONS = ['top', 'bottom', 'left', 'right', 'under-name', 'name-bar'];
+const HL_POSITIONS = ['top', 'bottom', 'left', 'right', 'under-name', 'name-bar', 'outline'];
 const HL_POS_LABEL_KEYS = {
     'top': 'hlPosTop', 'bottom': 'hlPosBottom', 'left': 'hlPosLeft',
-    'right': 'hlPosRight', 'under-name': 'hlPosUnderName', 'name-bar': 'hlPosNameBar'
+    'right': 'hlPosRight', 'under-name': 'hlPosUnderName', 'name-bar': 'hlPosNameBar',
+    'outline': 'hlPosOutline'
 };
 
 function getHighlightContrastColor(color) {
