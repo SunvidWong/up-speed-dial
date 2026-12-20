@@ -3,7 +3,7 @@
   "name": "__MSG_extensionName__",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
-  "version": "3.16.6",
+  "version": "3.16.7",
   "author": "Up Speed Dial contributors",
   "icons": {
     "16": "icons/icon16.png",

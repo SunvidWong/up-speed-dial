@@ -90,7 +90,7 @@
   },
   "extensionDescription": {
     "description": "description of the app, displayed in store",
-    "message": "A modern new tab page: macOS-style frosted glass, open-source wallpapers, page screenshot thumbnails, encrypted Google Drive backup and sync."
+    "message": "A modern new tab page: macOS-style glass, open-source wallpapers, page screenshots, encrypted Google Drive backup and sync."
   },
   "extensionName": {
     "description": "title of the app, displayed in store",

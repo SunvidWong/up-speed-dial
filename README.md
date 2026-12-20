@@ -58,6 +58,13 @@ Google OAuth Client ID 是**维护者一次性配置**的，不是每个下载�
 
 当前发行包**不支持直接安装到 Firefox**。本包使用 Chromium 专用能力（`chrome.offscreen`、`chrome.identity.getAuthToken`、`background.service_worker` 等），需要单独制作 Firefox 适配版本后才能使用。`manifest.json` 中保留的 `browser_specific_settings.gecko.id` 仅供后续适配参考。
 
+## Chrome Web Store 发布包
+
+Chrome Web Store 不接受 manifest 中的 `key` 字段，商店条目会分配自己的扩展 ID。因此仓库提供两个打包命令：
+
+- 本地解压安装：`npm run package`，生成 `up-speed-dial.zip`（保留固定扩展 ID 与本地 OAuth Client）；
+- 商店提交：`npm run package:store`，生成 `up-speed-dial-store.zip`（移除 `key`，并使用 Chrome Web Store 条目对应的 OAuth Client，扩展 ID 为 `ambjciaiebdjogdmgeelejomeeicghpk`）。
+
 ## 更新本地安装
 
 未上架 Chrome Web Store 的解压扩展不会被 Chrome 自动更新。安装后可通过下面两种方式直接更新到仓库最新版本，不需要重新下载 zip、重新加载扩展：
